@@ -663,6 +663,117 @@
       box-shadow: 0 1px 3px rgba(0, 0, 0, 0.2);
     }
 
+    /* Step B-1: 確認項目（選択肢グリッド・評価バー） */
+    .ef-step-pill.green {
+      background-color: #dcfce7;
+      color: #166534;
+    }
+    .ef-q-block {
+      background-color: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 8px;
+      padding: 11px 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .ef-q-title {
+      font-size: 13.5px;
+      font-weight: 700;
+      color: #0f172a;
+      line-height: 1.4;
+    }
+    .ef-opt-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 6px;
+    }
+    .ef-opt-grid.cols-3 {
+      grid-template-columns: repeat(3, 1fr);
+    }
+    @media (max-width: 420px) {
+      .ef-opt-grid {
+        grid-template-columns: 1fr;
+      }
+      .ef-opt-grid.cols-3 {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+    .ef-opt-btn {
+      padding: 9px 10px;
+      border: 1.5px solid #cbd5e1;
+      border-radius: 7px;
+      background-color: #ffffff;
+      color: #1e293b;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      font-family: inherit;
+      text-align: left;
+      line-height: 1.3;
+      transition: all 0.12s ease;
+    }
+    .ef-opt-grid.cols-3 .ef-opt-btn {
+      text-align: center;
+      padding: 9px 6px;
+    }
+    .ef-opt-btn.selected {
+      background-color: #0284c7;
+      border-color: #0369a1;
+      color: #ffffff;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.2);
+    }
+    .ef-eval-box {
+      background-color: #f0fdf4;
+      border: 1.5px solid #bbf7d0;
+      border-radius: 8px;
+      padding: 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+    .ef-eval-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 4px;
+    }
+    .ef-eval-title {
+      font-size: 13px;
+      font-weight: 700;
+      color: #166534;
+    }
+    .ef-eval-criteria-note {
+      font-size: 11px;
+      color: #3f6212;
+      line-height: 1.45;
+    }
+    .ef-eval-bar {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 6px;
+    }
+    .ef-eval-btn {
+      padding: 9px 0;
+      border: 1.5px solid #cbd5e1;
+      border-radius: 7px;
+      background-color: #ffffff;
+      color: #0f172a;
+      font-size: 16px;
+      font-weight: 700;
+      cursor: pointer;
+      font-family: inherit;
+      text-align: center;
+      transition: all 0.12s ease;
+    }
+    .ef-eval-btn.selected {
+      background-color: #15803d;
+      border-color: #166534;
+      color: #ffffff;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.22);
+    }
+
     .toolbar-title {
       font-size: 12px;
       color: #cbd5e1;
@@ -3063,6 +3174,115 @@
             <span class="ef-hint">※ 携帯電話等</span>
           </div>
           <textarea id="ef-author-contact" rows="2" class="ef-textarea" style="min-height: 54px;" data-ef-field="author_contact" placeholder="例：080-9876-5432"></textarea>
+        </div>
+      </div>
+
+      <!-- セクション（１）歯科保健医療の確保 -->
+      <div class="ef-card" id="ef-card-sec1">
+        <div class="ef-card-header">
+          <div class="ef-card-title">
+            <span class="ef-step-pill green">確認項目（１）</span>
+            <span>歯科保健医療の確保</span>
+          </div>
+        </div>
+
+        <div class="ef-q-block">
+          <div class="ef-q-title">1. 受診可能な近隣の歯科診療所・歯科救護所・仮設歯科診療所等</div>
+          <div class="ef-opt-grid cols-3" role="group" aria-label="1. 受診可能な近隣の歯科診療所等">
+            <button type="button" class="ef-opt-btn" data-ef-group="q1" data-ef-val="a">a ある</button>
+            <button type="button" class="ef-opt-btn" data-ef-group="q1" data-ef-val="b">b ない</button>
+            <button type="button" class="ef-opt-btn" data-ef-group="q1" data-ef-val="c">c 不明</button>
+          </div>
+        </div>
+
+        <div class="ef-q-block">
+          <div class="ef-q-title">2. 巡回歯科チームの訪問</div>
+          <div class="ef-opt-grid" role="group" aria-label="2. 巡回歯科チームの訪問">
+            <button type="button" class="ef-opt-btn" data-ef-group="q2" data-ef-val="a1">a1 ある（定期的）</button>
+            <button type="button" class="ef-opt-btn" data-ef-group="q2" data-ef-val="a2">a2 ある（不定期）</button>
+            <button type="button" class="ef-opt-btn" data-ef-group="q2" data-ef-val="b">b ない</button>
+            <button type="button" class="ef-opt-btn" data-ef-group="q2" data-ef-val="c">c 不明</button>
+          </div>
+        </div>
+
+        <div class="ef-field">
+          <div class="ef-label-row">
+            <label class="ef-label" for="ef-note-s1">特記事項（１）</label>
+            <span class="ef-hint">※ 診療所・救護所名や時間、チームの内容や頻度など</span>
+          </div>
+          <textarea id="ef-note-s1" rows="2" class="ef-textarea" data-ef-field="note_s1" placeholder="例：近隣の〇〇歯科医院は午前のみ診療再開。巡回歯科チームは週2回訪問予定。"></textarea>
+        </div>
+
+        <div class="ef-eval-box">
+          <div class="ef-eval-header">
+            <span class="ef-eval-title">評価（１）歯科医療の受療機会</span>
+          </div>
+          <div class="ef-eval-criteria-note">
+            基準参考：◎ほぼいつでも可能 ／ ○3日に1回は可能 ／ △週に1回以下・困難 ／ ×不可能 ／ －不明
+          </div>
+          <div class="ef-eval-bar" role="group" aria-label="評価（セクション1）">
+            <button type="button" class="ef-eval-btn" data-ef-group="eval_s1" data-ef-val="◎">◎</button>
+            <button type="button" class="ef-eval-btn" data-ef-group="eval_s1" data-ef-val="○">○</button>
+            <button type="button" class="ef-eval-btn" data-ef-group="eval_s1" data-ef-val="△">△</button>
+            <button type="button" class="ef-eval-btn" data-ef-group="eval_s1" data-ef-val="×">×</button>
+            <button type="button" class="ef-eval-btn" data-ef-group="eval_s1" data-ef-val="－">－</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- セクション（２）口腔清掃等の環境 -->
+      <div class="ef-card" id="ef-card-sec2">
+        <div class="ef-card-header">
+          <div class="ef-card-title">
+            <span class="ef-step-pill green">確認項目（２）</span>
+            <span>口腔清掃等の環境</span>
+          </div>
+        </div>
+
+        <div class="ef-q-block">
+          <div class="ef-q-title">3. 歯磨き用の水</div>
+          <div class="ef-opt-grid" role="group" aria-label="3. 歯磨き用の水">
+            <button type="button" class="ef-opt-btn" data-ef-group="q3" data-ef-val="a">a 充分足りている</button>
+            <button type="button" class="ef-opt-btn" data-ef-group="q3" data-ef-val="b">b まあまあ足りている</button>
+            <button type="button" class="ef-opt-btn" data-ef-group="q3" data-ef-val="c">c やや足りない</button>
+            <button type="button" class="ef-opt-btn" data-ef-group="q3" data-ef-val="d">d 補充が必要</button>
+            <button type="button" class="ef-opt-btn" data-ef-group="q3" data-ef-val="e">e 不明</button>
+          </div>
+        </div>
+
+        <div class="ef-q-block">
+          <div class="ef-q-title">4. 歯磨き等の場所</div>
+          <div class="ef-opt-grid" role="group" aria-label="4. 歯磨き等の場所">
+            <button type="button" class="ef-opt-btn" data-ef-group="q4" data-ef-val="a">a 充分足りている</button>
+            <button type="button" class="ef-opt-btn" data-ef-group="q4" data-ef-val="b">b まあまあ足りている</button>
+            <button type="button" class="ef-opt-btn" data-ef-group="q4" data-ef-val="c">c やや足りない</button>
+            <button type="button" class="ef-opt-btn" data-ef-group="q4" data-ef-val="d">d 補充が必要</button>
+            <button type="button" class="ef-opt-btn" data-ef-group="q4" data-ef-val="e">e 不明</button>
+          </div>
+        </div>
+
+        <div class="ef-field">
+          <div class="ef-label-row">
+            <label class="ef-label" for="ef-note-s2">特記事項（２）</label>
+            <span class="ef-hint">※ 不足状況などの詳細</span>
+          </div>
+          <textarea id="ef-note-s2" rows="2" class="ef-textarea" data-ef-field="note_s2" placeholder="例：断水は一部復旧したが、洗面台が混み合い高齢者が使いにくい状況。"></textarea>
+        </div>
+
+        <div class="ef-eval-box">
+          <div class="ef-eval-header">
+            <span class="ef-eval-title">評価（２）うがい水 and/or 洗面所</span>
+          </div>
+          <div class="ef-eval-criteria-note">
+            基準参考：◎不自由ない ／ ○おおむねあるが制限あり ／ △特定用途・短時間のみ ／ ×ない・使えない ／ －不明
+          </div>
+          <div class="ef-eval-bar" role="group" aria-label="評価（セクション2）">
+            <button type="button" class="ef-eval-btn" data-ef-group="eval_s2" data-ef-val="◎">◎</button>
+            <button type="button" class="ef-eval-btn" data-ef-group="eval_s2" data-ef-val="○">○</button>
+            <button type="button" class="ef-eval-btn" data-ef-group="eval_s2" data-ef-val="△">△</button>
+            <button type="button" class="ef-eval-btn" data-ef-group="eval_s2" data-ef-val="×">×</button>
+            <button type="button" class="ef-eval-btn" data-ef-group="eval_s2" data-ef-val="－">－</button>
+          </div>
         </div>
       </div>
 
