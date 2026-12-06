@@ -392,6 +392,53 @@
       flex-shrink: 0;
     }
 
+    /* Step A-2-3: AM/PM切替ボタン＆評価時間入力欄 */
+    .ef-time-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+    .ef-seg-group {
+      display: inline-grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4px;
+      background-color: #f1f5f9;
+      border: 1px solid #cbd5e1;
+      border-radius: 7px;
+      padding: 3px;
+      min-width: 132px;
+    }
+    .ef-seg-btn {
+      padding: 8px 12px;
+      border: 1.5px solid transparent;
+      border-radius: 5px;
+      background: transparent;
+      color: #334155;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      font-family: inherit;
+      transition: all 0.12s ease;
+    }
+    .ef-seg-btn.selected {
+      background-color: #0284c7;
+      border-color: #0369a1;
+      color: #ffffff;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.2);
+    }
+    .ef-time-inputs {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      flex: 1 1 180px;
+    }
+    .ef-time-inputs .ef-input {
+      width: 68px;
+      padding: 9px 6px;
+      text-align: center;
+    }
+
     .toolbar-title {
       font-size: 12px;
       color: #cbd5e1;
@@ -2497,7 +2544,7 @@
         <div class="ef-card-header">
           <div class="ef-card-title">
             <span class="ef-step-pill">基本情報 ①</span>
-            <span>避難所等の名称・連絡先・評価年月日</span>
+            <span>避難所等の名称・連絡先・評価日時</span>
           </div>
         </div>
 
@@ -2546,6 +2593,22 @@
             </div>
           </div>
           <div class="ef-hint">※ 年・月・日を入力すると曜日が自動補完されます（手動修正も可）</div>
+        </div>
+
+        <div class="ef-field">
+          <span class="ef-label">評価時間</span>
+          <div class="ef-time-row">
+            <div class="ef-seg-group" role="group" aria-label="AM・PM選択">
+              <button type="button" class="ef-seg-btn" data-ef-group="ampm" data-ef-val="AM">AM</button>
+              <button type="button" class="ef-seg-btn" data-ef-group="ampm" data-ef-val="PM">PM</button>
+            </div>
+            <div class="ef-time-inputs">
+              <input type="text" inputmode="numeric" class="ef-input" data-ef-field="eval_hour" placeholder="10" aria-label="評価時">
+              <span class="ef-unit-text">時</span>
+              <input type="text" inputmode="numeric" class="ef-input" data-ef-field="eval_min" placeholder="30" aria-label="評価分">
+              <span class="ef-unit-text">分ごろ</span>
+            </div>
+          </div>
         </div>
       </div>
 
@@ -3367,6 +3430,15 @@
           efEl.value = nextVal;
         }
       });
+
+      formRoot.querySelectorAll('[data-ef-group]').forEach(efBtn => {
+        const grp = efBtn.dataset.efGroup;
+        const val = efBtn.dataset.efVal;
+        const sheetOpt = sheetRoot.querySelector(`[data-group="${grp}"][data-val="${val}"]`);
+        const isSelected = !!(sheetOpt && sheetOpt.classList.contains('selected'));
+        efBtn.classList.toggle('selected', isSelected);
+        efBtn.setAttribute('aria-pressed', isSelected ? 'true' : 'false');
+      });
     }
 
     function initEasyFormFields() {
@@ -3395,6 +3467,18 @@
           }
 
           saveSheetState();
+        });
+      });
+
+      formRoot.querySelectorAll('[data-ef-group]').forEach(efBtn => {
+        efBtn.addEventListener('click', () => {
+          const grp = efBtn.dataset.efGroup;
+          const val = efBtn.dataset.efVal;
+          const sheetOpt = sheetRoot.querySelector(`[data-group="${grp}"][data-val="${val}"]`);
+          if (sheetOpt) {
+            sheetOpt.click();
+            syncSheetToEasyForm(true);
+          }
         });
       });
     }
