@@ -3518,6 +3518,10 @@
         <div class="ef-eval-box">
           <div class="ef-eval-header">
             <span class="ef-eval-title">評価（３）清掃用具・義歯用品の確保割合</span>
+            <div class="ef-eval-status-group">
+              <span class="ef-eval-mode-badge auto" data-ef-eval-badge="eval_s3">⚡ 自動判定</span>
+              <button type="button" class="ef-eval-reset-btn" data-ef-eval-reset="eval_s3" onclick="resetEvalToAuto('eval_s3')" style="display: none;">自動に戻す</button>
+            </div>
           </div>
           <div class="ef-eval-criteria-note">
             基準参考（避難者数に対する割合）：◎90％以上 ／ ○70～90％ ／ △40～70％ ／ ×40％以下 ／ －不明
@@ -3596,6 +3600,10 @@
         <div class="ef-eval-box">
           <div class="ef-eval-header">
             <span class="ef-eval-title">評価（４）歯や義歯の清掃・介助の確保割合</span>
+            <div class="ef-eval-status-group">
+              <span class="ef-eval-mode-badge auto" data-ef-eval-badge="eval_s4">⚡ 自動判定</span>
+              <button type="button" class="ef-eval-reset-btn" data-ef-eval-reset="eval_s4" onclick="resetEvalToAuto('eval_s4')" style="display: none;">自動に戻す</button>
+            </div>
           </div>
           <div class="ef-eval-criteria-note">
             基準参考（避難者数に対する割合）：◎90％以上 ／ ○70～90％ ／ △40～70％ ／ ×40％以下 ／ －不明
@@ -3673,9 +3681,14 @@
         <div class="ef-eval-box">
           <div class="ef-eval-header">
             <span class="ef-eval-title">評価（５）痛み、義歯問題、食事不自由</span>
+            <div class="ef-eval-status-group">
+              <span class="ef-eval-mode-badge auto" data-ef-eval-badge="eval_s5">⚡ 自動判定</span>
+              <button type="button" class="ef-eval-reset-btn" data-ef-eval-reset="eval_s5" onclick="resetEvalToAuto('eval_s5')" style="display: none;">自動に戻す</button>
+            </div>
           </div>
           <div class="ef-eval-criteria-note">
-            基準参考（避難者数に対する割合）：◎90％以上が問題なし ／ ○70～90％ ／ △40～70％ ／ ×40％以下 ／ －不明
+            基準参考（避難者数に対する割合）：◎90％以上が問題なし ／ ○70～90％ ／ △40～70％ ／ ×40％以下 ／ －不明<br>
+            ※ 自動判定では、1項目でも「a ある」がある場合は「○」以下（3項目すべて「b ない」のときのみ「◎」）となります。
           </div>
           <div class="ef-eval-bar" role="group" aria-label="評価（セクション5）">
             <button type="button" class="ef-eval-btn" data-ef-group="eval_s5" data-ef-val="◎">◎</button>
@@ -4563,16 +4576,150 @@
       return maxScore >= 3 ? '△' : '×';
     }
 
+    function getSheetFieldVal(fieldName) {
+      const sheetRoot = document.getElementById('a4-sheet');
+      if (!sheetRoot) return '';
+      const el = sheetRoot.querySelector(`[data-field="${fieldName}"]`);
+      return el ? (el.value || '').trim() : '';
+    }
+
+    function parseHalfPositiveInt(rawStr) {
+      const half = String(rawStr || '')
+        .replace(/[０-９]/g, ch => String.fromCharCode(ch.charCodeAt(0) - 0xFEE0))
+        .replace(/[^\d]/g, '');
+      if (!half) return null;
+      const n = parseInt(half, 10);
+      return isNaN(n) ? null : n;
+    }
+
+    /* 確保割合評価の共通計算（a:約95% / b:約80% / c:約55% / d:約25% / x不要は母数除外） */
+    function computeWeightedRatioEval(groupKeys) {
+      const vals = groupKeys.map(k => getSelectedGroupVal(k));
+      if (vals.every(v => !v)) return '';
+      const activeVals = vals.filter(v => v && v !== 'x');
+      if (activeVals.length === 0) return '';
+      const pctMap = { a: 95, b: 80, c: 55, d: 25 };
+      const scored = activeVals.filter(v => pctMap[v] !== undefined).map(v => pctMap[v]);
+      if (scored.length === 0) return '－';
+      const avgPct = scored.reduce((sum, n) => sum + n, 0) / scored.length;
+      if (avgPct >= 90) return '◎';
+      if (avgPct >= 70) return '○';
+      if (avgPct > 40) return '△';
+      return '×';
+    }
+
+    /* セクション(3) 口腔清掃用具等の確保（問5〜問10 → 評価 eval_s3） */
+    function computeAutoEvalS3() {
+      return computeWeightedRatioEval(['q5', 'q6', 'q7', 'q8', 'q9', 'q10']);
+    }
+
+    /* セクション(4) 口腔清掃や介助等の状況（問11〜問14 → 評価 eval_s4） */
+    function computeAutoEvalS4() {
+      return computeWeightedRatioEval(['q11', 'q12', 'q13', 'q14']);
+    }
+
+    /* セクション(5) 歯や口の訴え・義歯・食事の問題（問15〜20＋避難者数割合 → 評価 eval_s5） */
+    function computeAutoEvalS5() {
+      const q15 = getSelectedGroupVal('q15');
+      const q17 = getSelectedGroupVal('q17');
+      const q19 = getSelectedGroupVal('q19');
+      const n16 = parseHalfPositiveInt(getSheetFieldVal('q16_num'));
+      const n18 = parseHalfPositiveInt(getSheetFieldVal('q18_num'));
+      const n20 = parseHalfPositiveInt(getSheetFieldVal('q20_num'));
+
+      if (!q15 && !q17 && !q19 && n16 === null && n18 === null && n20 === null) {
+        return '';
+      }
+
+      const hasAnyA = q15 === 'a' || q17 === 'a' || q19 === 'a'
+        || (n16 !== null && n16 > 0)
+        || (n18 !== null && n18 > 0)
+        || (n20 !== null && n20 > 0);
+
+      // 「a ある」が1つもない場合：3項目すべて回答された段階で判定（3項目とも「b ない」のときのみ◎）
+      if (!hasAnyA) {
+        const statuses = [q15, q17, q19].filter(Boolean);
+        if (statuses.length < 3) return '';
+        const bCount = statuses.filter(v => v === 'b').length;
+        const cCount = statuses.filter(v => v === 'c').length;
+        if (bCount === 3) return '◎';
+        if (cCount === 3) return '－';
+        return bCount >= 2 ? '○' : '－';
+      }
+
+      // 1つでも「a ある」がある場合は「◎」にはせず、最大でも「○」以下とする
+      const evacTotal = parseHalfPositiveInt(getSheetFieldVal('evacuee_total'));
+      const presentCount = parseHalfPositiveInt(getSheetFieldVal('present_count'));
+      const basePop = (evacTotal && evacTotal > 0) ? evacTotal : ((presentCount && presentCount > 0) ? presentCount : null);
+
+      const activeCounts = [];
+      let hasEnteredCount = false;
+      [
+        { q: q15, n: n16 },
+        { q: q17, n: n18 },
+        { q: q19, n: n20 }
+      ].forEach(pair => {
+        if (pair.q === 'a' || (pair.n !== null && pair.n > 0)) {
+          if (pair.n !== null) {
+            activeCounts.push(pair.n);
+            hasEnteredCount = true;
+          } else {
+            activeCounts.push(1);
+          }
+        }
+      });
+
+      if (basePop && hasEnteredCount) {
+        const affected = Math.min(basePop, activeCounts.reduce((s, c) => s + c, 0));
+        const problemFreePct = ((basePop - affected) / basePop) * 100;
+        if (problemFreePct >= 70) return '○';
+        if (problemFreePct > 40) return '△';
+        return '×';
+      }
+
+      // 避難者数または訴え人数が未記入の段階でも「○」以下で暫定評価を補助
+      const aCount = [
+        q15 === 'a' || (n16 !== null && n16 > 0),
+        q17 === 'a' || (n18 !== null && n18 > 0),
+        q19 === 'a' || (n20 !== null && n20 > 0)
+      ].filter(Boolean).length;
+      return aCount >= 2 ? '△' : '○';
+    }
+
     const AUTO_EVAL_COMPUTERS = {
       eval_s1: computeAutoEvalS1,
-      eval_s2: computeAutoEvalS2
+      eval_s2: computeAutoEvalS2,
+      eval_s3: computeAutoEvalS3,
+      eval_s4: computeAutoEvalS4,
+      eval_s5: computeAutoEvalS5
     };
 
     const TRIGGER_TO_EVAL_MAP = {
       q1: 'eval_s1',
       q2: 'eval_s1',
       q3: 'eval_s2',
-      q4: 'eval_s2'
+      q4: 'eval_s2',
+      q5: 'eval_s3',
+      q6: 'eval_s3',
+      q7: 'eval_s3',
+      q8: 'eval_s3',
+      q9: 'eval_s3',
+      q10: 'eval_s3',
+      q11: 'eval_s4',
+      q12: 'eval_s4',
+      q13: 'eval_s4',
+      q14: 'eval_s4',
+      q15: 'eval_s5',
+      q17: 'eval_s5',
+      q19: 'eval_s5'
+    };
+
+    const FIELD_TRIGGER_TO_EVAL_MAP = {
+      evacuee_total: 'eval_s5',
+      present_count: 'eval_s5',
+      q16_num: 'eval_s5',
+      q18_num: 'eval_s5',
+      q20_num: 'eval_s5'
     };
 
     function updateAutoEvalBadgesUI() {
@@ -4806,6 +4953,11 @@
               optA.classList.add('selected');
               optA.setAttribute('aria-checked', 'true');
             }
+          }
+
+          if (FIELD_TRIGGER_TO_EVAL_MAP[key]) {
+            applyAutoEvalSection(FIELD_TRIGGER_TO_EVAL_MAP[key], false);
+            syncSheetToEasyForm(false);
           }
 
           saveSheetState();
@@ -5114,8 +5266,8 @@
           checks: {},
           groups: {},
           multis: {},
-          manualOverrides: { ...manualEvalOverrides },
-          inkColor: currentInkColor
+          inkColor: currentInkColor,
+          manualOverrides: { ...manualEvalOverrides }
         };
 
         document.querySelectorAll('[data-field]').forEach(el => {
@@ -5150,6 +5302,7 @@
         if (state.inkColor) {
           applyInkColorUI(state.inkColor);
         }
+
         manualEvalOverrides = (state.manualOverrides && typeof state.manualOverrides === 'object')
           ? { ...state.manualOverrides }
           : {};
@@ -5225,6 +5378,7 @@
     }
 
     function clearAllFields() {
+      manualEvalOverrides = {};
       document.querySelectorAll('[data-field]').forEach(el => {
         el.value = '';
         fitField(el);
@@ -5248,7 +5402,6 @@
         // iFrame制限等でlocalStorageが使えない環境でもエラーを出さず動作継続
       }
       activeSheetId = null;
-      manualEvalOverrides = {};
       persistActiveSheetId();
       renderSheetsDrawer();
       syncSheetToEasyForm(true);
@@ -5261,6 +5414,9 @@
       document.querySelectorAll('[data-field]').forEach(el => {
         el.addEventListener('input', () => {
           fitField(el);
+          if (FIELD_TRIGGER_TO_EVAL_MAP[el.dataset.field]) {
+            applyAutoEvalSection(FIELD_TRIGGER_TO_EVAL_MAP[el.dataset.field], false);
+          }
           saveSheetState();
         });
       });
@@ -7251,6 +7407,10 @@
       initInteractiveSheet();
       initEasyFormFields();
       loadSheetState();
+      if (autoEvalEnabled && !manualEvalOverrides.eval_s5) {
+        applyAutoEvalSection('eval_s5', false);
+        saveSheetState();
+      }
       loadSavedSheets();
       updateAutoFit();
       fitAllFields();
