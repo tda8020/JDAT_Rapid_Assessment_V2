@@ -560,6 +560,73 @@
       color: #ffffff;
     }
 
+    /* Step A-4-1: 情報収集法（チェックボックス連動カード＆追加入力欄） */
+    .ef-chk-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .ef-chk-item {
+      background-color: #f8fafc;
+      border: 1.5px solid #e2e8f0;
+      border-radius: 8px;
+      padding: 8px 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      transition: border-color 0.12s ease, background-color 0.12s ease;
+    }
+    .ef-chk-item.checked-card {
+      border-color: #38bdf8;
+      background-color: #f0f9ff;
+    }
+    .ef-chk-btn {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 4px 2px;
+      border: none;
+      background: transparent;
+      color: #0f172a;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      font-family: inherit;
+      text-align: left;
+    }
+    .ef-chk-box {
+      width: 22px;
+      height: 22px;
+      border-radius: 5px;
+      border: 2px solid #94a3b8;
+      background-color: #ffffff;
+      color: transparent;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 14px;
+      font-weight: 700;
+      flex-shrink: 0;
+      transition: all 0.12s ease;
+    }
+    .ef-chk-btn.checked .ef-chk-box {
+      border-color: #0284c7;
+      background-color: #0284c7;
+      color: #ffffff;
+    }
+    .ef-chk-sub {
+      padding-left: 32px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+    }
+    .ef-chk-sub .ef-input {
+      background-color: #ffffff;
+      padding: 8px 10px;
+    }
+
     .toolbar-title {
       font-size: 12px;
       color: #cbd5e1;
@@ -2865,6 +2932,73 @@
         </div>
       </div>
 
+      <div class="ef-card" id="ef-card-basic3">
+        <div class="ef-card-header">
+          <div class="ef-card-title">
+            <span class="ef-step-pill">基本情報 ③</span>
+            <span>情報収集法</span>
+          </div>
+        </div>
+
+        <div class="ef-field">
+          <div class="ef-label-row">
+            <span class="ef-label">情報収集法（複数選択可）</span>
+            <span class="ef-hint">※ 実施した方法をすべてチェック</span>
+          </div>
+          <div class="ef-chk-list">
+            <!-- 1. 責任者等からの聞き取り -->
+            <div class="ef-chk-item">
+              <button type="button" class="ef-chk-btn" data-ef-chk="info_1" aria-pressed="false">
+                <span class="ef-chk-box">✓</span>
+                <span>責任者等からの聞き取り</span>
+              </button>
+              <div class="ef-chk-sub">
+                <input type="text" class="ef-input" data-ef-field="info_manager" placeholder="役職や氏名（例：避難所運営責任者 佐藤）" aria-label="責任者等の役職や氏名">
+              </div>
+            </div>
+
+            <!-- 2. 避難者等からの聞き取り -->
+            <div class="ef-chk-item">
+              <button type="button" class="ef-chk-btn" data-ef-chk="info_2" aria-pressed="false">
+                <span class="ef-chk-box">✓</span>
+                <span>避難者等からの聞き取り</span>
+              </button>
+              <div class="ef-chk-sub">
+                <input type="text" inputmode="numeric" class="ef-input" style="width: 108px; text-align: center;" data-ef-field="info_evac_count" placeholder="10" aria-label="聞き取りをした避難者等の人数">
+                <span class="ef-unit-text">人程度</span>
+              </div>
+            </div>
+
+            <!-- 3. 現場の観察 -->
+            <div class="ef-chk-item">
+              <button type="button" class="ef-chk-btn" data-ef-chk="info_3" aria-pressed="false">
+                <span class="ef-chk-box">✓</span>
+                <span>現場の観察</span>
+              </button>
+            </div>
+
+            <!-- 4. 支援活動等を通じて把握 -->
+            <div class="ef-chk-item">
+              <button type="button" class="ef-chk-btn" data-ef-chk="info_4" aria-pressed="false">
+                <span class="ef-chk-box">✓</span>
+                <span>支援活動等を通じて把握</span>
+              </button>
+            </div>
+
+            <!-- 5. その他 -->
+            <div class="ef-chk-item">
+              <button type="button" class="ef-chk-btn" data-ef-chk="info_5" aria-pressed="false">
+                <span class="ef-chk-box">✓</span>
+                <span>その他</span>
+              </button>
+              <div class="ef-chk-sub">
+                <input type="text" class="ef-input" data-ef-field="info_other" placeholder="その他の収集方法を入力" aria-label="その他の情報収集法">
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
       <div class="ef-foundation-actions" style="justify-content: flex-end;">
         <button type="button" class="ef-btn-preview" onclick="setViewMode('sheet')">
           📄 印刷プレビュー画面で反映を確認する
@@ -3700,6 +3834,16 @@
         efMulti.classList.toggle('selected', isSelected);
         efMulti.setAttribute('aria-pressed', isSelected ? 'true' : 'false');
       });
+
+      formRoot.querySelectorAll('[data-ef-chk]').forEach(efChk => {
+        const key = efChk.dataset.efChk;
+        const sheetChk = sheetRoot.querySelector(`[data-chk="${key}"]`);
+        const isChecked = !!(sheetChk && sheetChk.classList.contains('checked'));
+        efChk.classList.toggle('checked', isChecked);
+        efChk.setAttribute('aria-pressed', isChecked ? 'true' : 'false');
+        const parentCard = efChk.closest('.ef-chk-item');
+        if (parentCard) parentCard.classList.toggle('checked-card', isChecked);
+      });
     }
 
     function initEasyFormFields() {
@@ -3712,6 +3856,12 @@
         bd_b_num: { unit: 'bd_b_unit', label: 'bd_b_label' },
         bd_c_num: { unit: 'bd_c_unit', label: 'bd_c_label' },
         bd_d_num: { unit: 'bd_d_unit', label: 'bd_d_label' }
+      };
+
+      const infoChkMap = {
+        info_manager: 'info_1',
+        info_evac_count: 'info_2',
+        info_other: 'info_5'
       };
 
       formRoot.querySelectorAll('[data-ef-field]').forEach(efEl => {
@@ -3746,6 +3896,14 @@
             }
           }
 
+          if (infoChkMap[key] && efEl.value.trim() !== '') {
+            const targetChk = sheetRoot.querySelector(`[data-chk="${infoChkMap[key]}"]`);
+            if (targetChk && !targetChk.classList.contains('checked')) {
+              targetChk.classList.add('checked');
+              targetChk.setAttribute('aria-checked', 'true');
+            }
+          }
+
           saveSheetState();
         });
       });
@@ -3768,6 +3926,17 @@
           const sheetMulti = sheetRoot.querySelector(`[data-multi="${key}"]`);
           if (sheetMulti) {
             sheetMulti.click();
+            syncSheetToEasyForm(true);
+          }
+        });
+      });
+
+      formRoot.querySelectorAll('[data-ef-chk]').forEach(efChk => {
+        efChk.addEventListener('click', () => {
+          const key = efChk.dataset.efChk;
+          const sheetChk = sheetRoot.querySelector(`[data-chk="${key}"]`);
+          if (sheetChk) {
+            sheetChk.click();
             syncSheetToEasyForm(true);
           }
         });
