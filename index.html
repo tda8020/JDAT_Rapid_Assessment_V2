@@ -439,6 +439,127 @@
       text-align: center;
     }
 
+    /* Step A-3-1: 避難者総数・基準日・評価時在所人数 */
+    .ef-num-inline {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+    .ef-asof-group {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      background-color: #f1f5f9;
+      border: 1px solid #e2e8f0;
+      border-radius: 7px;
+      padding: 4px 8px;
+    }
+    .ef-asof-group .ef-input {
+      width: 56px;
+      padding: 7px 4px;
+      text-align: center;
+      background-color: #ffffff;
+    }
+
+    /* Step A-3-2: 避難者内訳（a〜d）の数値・単位・見出し丸囲みUI */
+    .ef-bd-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .ef-bd-item {
+      background-color: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 8px;
+      padding: 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .ef-bd-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+    }
+    .ef-multi-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 10px;
+      border-radius: 999px;
+      border: 1.5px solid #cbd5e1;
+      background-color: #ffffff;
+      color: #1e293b;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      font-family: inherit;
+      text-align: left;
+      transition: all 0.12s ease;
+    }
+    .ef-multi-chip.selected {
+      border-color: #0284c7;
+      background-color: #e0f2fe;
+      color: #0369a1;
+    }
+    .ef-multi-dot {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      border: 1.5px solid #94a3b8;
+      font-size: 10px;
+      color: transparent;
+      flex-shrink: 0;
+    }
+    .ef-multi-chip.selected .ef-multi-dot {
+      border-color: #0284c7;
+      background-color: #0284c7;
+      color: #ffffff;
+    }
+    .ef-bd-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .ef-bd-num-wrap {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+    .ef-bd-num-wrap .ef-input {
+      width: 84px;
+      padding: 8px 8px;
+      text-align: center;
+      background-color: #ffffff;
+    }
+    .ef-seg-3 {
+      display: inline-grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 4px;
+      background-color: #e2e8f0;
+      border-radius: 7px;
+      padding: 3px;
+      flex: 1 1 168px;
+      max-width: 220px;
+    }
+    .ef-seg-3 .ef-seg-btn {
+      padding: 7px 8px;
+      font-size: 13px;
+      background-color: #ffffff;
+    }
+    .ef-seg-3 .ef-seg-btn.selected {
+      background-color: #0284c7;
+      border-color: #0369a1;
+      color: #ffffff;
+    }
+
     .toolbar-title {
       font-size: 12px;
       color: #cbd5e1;
@@ -2612,6 +2733,138 @@
         </div>
       </div>
 
+      <div class="ef-card">
+        <div class="ef-card-header">
+          <div class="ef-card-title">
+            <span class="ef-step-pill">基本情報 ②</span>
+            <span>避難者等の人数・内訳・評価時在所人数</span>
+          </div>
+        </div>
+
+        <div class="ef-field">
+          <div class="ef-label-row">
+            <label class="ef-label" for="ef-evacuee-total">避難者等の人数（登録人数）</label>
+            <span class="ef-hint">※ 夜間を含む、名簿に登録されている人数</span>
+          </div>
+          <div class="ef-num-inline">
+            <div class="ef-unit-box">
+              <input type="text" id="ef-evacuee-total" inputmode="numeric" class="ef-input" style="width: 104px;" data-ef-field="evacuee_total" placeholder="120">
+              <span class="ef-unit-text">人</span>
+            </div>
+            <div class="ef-asof-group" aria-label="人数基準月日">
+              <span class="ef-unit-text" style="font-size: 12px;">（</span>
+              <input type="text" inputmode="numeric" class="ef-input" data-ef-field="asof_month" placeholder="12" aria-label="現在月">
+              <span class="ef-unit-text">月</span>
+              <input type="text" inputmode="numeric" class="ef-input" data-ef-field="asof_day" placeholder="6" aria-label="現在日">
+              <span class="ef-unit-text">日現在）</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="ef-field">
+          <div class="ef-label-row">
+            <span class="ef-label">その内訳（要配慮者の概数・割合）</span>
+            <span class="ef-hint">※「不明」を選ぶと数値は自動消去されます</span>
+          </div>
+          <div class="ef-bd-list">
+            <!-- a 乳幼児 -->
+            <div class="ef-bd-item">
+              <div class="ef-bd-top">
+                <button type="button" class="ef-multi-chip" data-ef-multi="bd_a_label" aria-pressed="false">
+                  <span class="ef-multi-dot">○</span>
+                  <span>a うち乳幼児（就学前）</span>
+                </button>
+              </div>
+              <div class="ef-bd-controls">
+                <div class="ef-bd-num-wrap">
+                  <span class="ef-unit-text">約</span>
+                  <input type="text" inputmode="numeric" class="ef-input" data-ef-field="bd_a_num" placeholder="数値" aria-label="a 乳幼児の数値">
+                </div>
+                <div class="ef-seg-3" role="group" aria-label="a 乳幼児の単位・不明">
+                  <button type="button" class="ef-seg-btn" data-ef-group="bd_a_unit" data-ef-val="人">人</button>
+                  <button type="button" class="ef-seg-btn" data-ef-group="bd_a_unit" data-ef-val="%">%</button>
+                  <button type="button" class="ef-seg-btn" data-ef-group="bd_a_unit" data-ef-val="不明">不明</button>
+                </div>
+              </div>
+            </div>
+
+            <!-- b 妊婦 -->
+            <div class="ef-bd-item">
+              <div class="ef-bd-top">
+                <button type="button" class="ef-multi-chip" data-ef-multi="bd_b_label" aria-pressed="false">
+                  <span class="ef-multi-dot">○</span>
+                  <span>b うち妊婦</span>
+                </button>
+              </div>
+              <div class="ef-bd-controls">
+                <div class="ef-bd-num-wrap">
+                  <span class="ef-unit-text">約</span>
+                  <input type="text" inputmode="numeric" class="ef-input" data-ef-field="bd_b_num" placeholder="数値" aria-label="b 妊婦の数値">
+                </div>
+                <div class="ef-seg-3" role="group" aria-label="b 妊婦の単位・不明">
+                  <button type="button" class="ef-seg-btn" data-ef-group="bd_b_unit" data-ef-val="人">人</button>
+                  <button type="button" class="ef-seg-btn" data-ef-group="bd_b_unit" data-ef-val="%">%</button>
+                  <button type="button" class="ef-seg-btn" data-ef-group="bd_b_unit" data-ef-val="不明">不明</button>
+                </div>
+              </div>
+            </div>
+
+            <!-- c 高齢者（75歳以上） -->
+            <div class="ef-bd-item">
+              <div class="ef-bd-top">
+                <button type="button" class="ef-multi-chip" data-ef-multi="bd_c_label" aria-pressed="false">
+                  <span class="ef-multi-dot">○</span>
+                  <span>c うち高齢者（75歳以上）</span>
+                </button>
+              </div>
+              <div class="ef-bd-controls">
+                <div class="ef-bd-num-wrap">
+                  <span class="ef-unit-text">約</span>
+                  <input type="text" inputmode="numeric" class="ef-input" data-ef-field="bd_c_num" placeholder="数値" aria-label="c 高齢者の数値">
+                </div>
+                <div class="ef-seg-3" role="group" aria-label="c 高齢者の単位・不明">
+                  <button type="button" class="ef-seg-btn" data-ef-group="bd_c_unit" data-ef-val="人">人</button>
+                  <button type="button" class="ef-seg-btn" data-ef-group="bd_c_unit" data-ef-val="%">%</button>
+                  <button type="button" class="ef-seg-btn" data-ef-group="bd_c_unit" data-ef-val="不明">不明</button>
+                </div>
+              </div>
+            </div>
+
+            <!-- d 障がい児者・要介護者 -->
+            <div class="ef-bd-item">
+              <div class="ef-bd-top">
+                <button type="button" class="ef-multi-chip" data-ef-multi="bd_d_label" aria-pressed="false">
+                  <span class="ef-multi-dot">○</span>
+                  <span>d うち障がい児者・要介護者</span>
+                </button>
+              </div>
+              <div class="ef-bd-controls">
+                <div class="ef-bd-num-wrap">
+                  <span class="ef-unit-text">約</span>
+                  <input type="text" inputmode="numeric" class="ef-input" data-ef-field="bd_d_num" placeholder="数値" aria-label="d 障がい児者・要介護者の数値">
+                </div>
+                <div class="ef-seg-3" role="group" aria-label="d 障がい児者・要介護者の単位・不明">
+                  <button type="button" class="ef-seg-btn" data-ef-group="bd_d_unit" data-ef-val="人">人</button>
+                  <button type="button" class="ef-seg-btn" data-ef-group="bd_d_unit" data-ef-val="%">%</button>
+                  <button type="button" class="ef-seg-btn" data-ef-group="bd_d_unit" data-ef-val="不明">不明</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="ef-field">
+          <label class="ef-label" for="ef-present-count">評価時に在所していた避難者等数（概数）</label>
+          <div class="ef-num-inline">
+            <span class="ef-unit-text">だいたい</span>
+            <div class="ef-unit-box">
+              <input type="text" id="ef-present-count" inputmode="numeric" class="ef-input" style="width: 104px;" data-ef-field="present_count" placeholder="85">
+              <span class="ef-unit-text">人くらい</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
       <div class="ef-foundation-actions" style="justify-content: flex-end;">
         <button type="button" class="ef-btn-preview" onclick="setViewMode('sheet')">
           📄 印刷プレビュー画面で反映を確認する
@@ -3439,12 +3692,27 @@
         efBtn.classList.toggle('selected', isSelected);
         efBtn.setAttribute('aria-pressed', isSelected ? 'true' : 'false');
       });
+
+      formRoot.querySelectorAll('[data-ef-multi]').forEach(efMulti => {
+        const key = efMulti.dataset.efMulti;
+        const sheetMulti = sheetRoot.querySelector(`[data-multi="${key}"]`);
+        const isSelected = !!(sheetMulti && sheetMulti.classList.contains('selected'));
+        efMulti.classList.toggle('selected', isSelected);
+        efMulti.setAttribute('aria-pressed', isSelected ? 'true' : 'false');
+      });
     }
 
     function initEasyFormFields() {
       const formRoot = document.getElementById('easy-form-container');
       const sheetRoot = document.getElementById('a4-sheet');
       if (!formRoot || !sheetRoot) return;
+
+      const bdMap = {
+        bd_a_num: { unit: 'bd_a_unit', label: 'bd_a_label' },
+        bd_b_num: { unit: 'bd_b_unit', label: 'bd_b_label' },
+        bd_c_num: { unit: 'bd_c_unit', label: 'bd_c_label' },
+        bd_d_num: { unit: 'bd_d_unit', label: 'bd_d_label' }
+      };
 
       formRoot.querySelectorAll('[data-ef-field]').forEach(efEl => {
         efEl.addEventListener('input', () => {
@@ -3466,6 +3734,18 @@
             }
           }
 
+          if (bdMap[key] && efEl.value.trim() !== '') {
+            const unknownOpt = sheetRoot.querySelector(`[data-group="${bdMap[key].unit}"][data-val="不明"]`);
+            if (unknownOpt && unknownOpt.classList.contains('selected')) {
+              unknownOpt.classList.remove('selected');
+              unknownOpt.setAttribute('aria-checked', 'false');
+            }
+            const labelMulti = sheetRoot.querySelector(`[data-multi="${bdMap[key].label}"]`);
+            if (labelMulti) {
+              labelMulti.classList.add('selected');
+            }
+          }
+
           saveSheetState();
         });
       });
@@ -3477,6 +3757,17 @@
           const sheetOpt = sheetRoot.querySelector(`[data-group="${grp}"][data-val="${val}"]`);
           if (sheetOpt) {
             sheetOpt.click();
+            syncSheetToEasyForm(true);
+          }
+        });
+      });
+
+      formRoot.querySelectorAll('[data-ef-multi]').forEach(efMulti => {
+        efMulti.addEventListener('click', () => {
+          const key = efMulti.dataset.efMulti;
+          const sheetMulti = sheetRoot.querySelector(`[data-multi="${key}"]`);
+          if (sheetMulti) {
+            sheetMulti.click();
             syncSheetToEasyForm(true);
           }
         });
