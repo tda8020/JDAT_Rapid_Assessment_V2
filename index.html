@@ -774,6 +774,29 @@
       box-shadow: 0 1px 3px rgba(0, 0, 0, 0.22);
     }
 
+    /* Step B-4: 確認項目（５）の概数入力行＆その他の問題ピル */
+    .ef-s5-num-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+      margin-top: 2px;
+      padding: 8px 10px;
+      background-color: #ffffff;
+      border: 1px dashed #cbd5e1;
+      border-radius: 7px;
+    }
+    .ef-s5-num-row .ef-input {
+      width: 92px;
+      padding: 7px 8px;
+      text-align: center;
+      background-color: #f8fafc;
+    }
+    .ef-step-pill.slate {
+      background-color: #e2e8f0;
+      color: #1e293b;
+    }
+
     .toolbar-title {
       font-size: 12px;
       color: #cbd5e1;
@@ -3468,6 +3491,100 @@
         </div>
       </div>
 
+      <!-- セクション（５）歯や口の訴え・義歯の問題・食事等の問題 -->
+      <div class="ef-card" id="ef-card-sec5">
+        <div class="ef-card-header">
+          <div class="ef-card-title">
+            <span class="ef-step-pill green">確認項目（５）</span>
+            <span>歯や口の訴え・義歯・食事等の問題</span>
+          </div>
+          <span class="ef-hint">※ 重なる場合は複数の項目に含めてください</span>
+        </div>
+
+        <div class="ef-q-block">
+          <div class="ef-q-title">15. 痛みがある者</div>
+          <div class="ef-opt-grid cols-3" role="group" aria-label="15. 痛みがある者">
+            <button type="button" class="ef-opt-btn" data-ef-group="q15" data-ef-val="a">a ある</button>
+            <button type="button" class="ef-opt-btn" data-ef-group="q15" data-ef-val="b">b ない</button>
+            <button type="button" class="ef-opt-btn" data-ef-group="q15" data-ef-val="c">c 不明</button>
+          </div>
+          <div class="ef-s5-num-row">
+            <span class="ef-unit-text">16.（「a ある」の場合）約</span>
+            <input type="text" inputmode="numeric" class="ef-input" data-ef-field="q16_num" placeholder="人数" aria-label="16. 痛みがある者の概数">
+            <span class="ef-unit-text">人</span>
+          </div>
+        </div>
+
+        <div class="ef-q-block">
+          <div class="ef-q-title">17. 義歯紛失や義歯破折</div>
+          <div class="ef-opt-grid cols-3" role="group" aria-label="17. 義歯紛失や義歯破折">
+            <button type="button" class="ef-opt-btn" data-ef-group="q17" data-ef-val="a">a ある</button>
+            <button type="button" class="ef-opt-btn" data-ef-group="q17" data-ef-val="b">b ない</button>
+            <button type="button" class="ef-opt-btn" data-ef-group="q17" data-ef-val="c">c 不明</button>
+          </div>
+          <div class="ef-s5-num-row">
+            <span class="ef-unit-text">18.（「a ある」の場合）約</span>
+            <input type="text" inputmode="numeric" class="ef-input" data-ef-field="q18_num" placeholder="人数" aria-label="18. 義歯紛失や義歯破折の概数">
+            <span class="ef-unit-text">人</span>
+          </div>
+        </div>
+
+        <div class="ef-q-block">
+          <div class="ef-q-title">19. 食事等で不自由な者 <span style="font-size: 11.5px; font-weight: 500; color: #475569;">（咀嚼や嚥下の機能低下等による）</span></div>
+          <div class="ef-opt-grid cols-3" role="group" aria-label="19. 食事等で不自由な者">
+            <button type="button" class="ef-opt-btn" data-ef-group="q19" data-ef-val="a">a ある</button>
+            <button type="button" class="ef-opt-btn" data-ef-group="q19" data-ef-val="b">b ない</button>
+            <button type="button" class="ef-opt-btn" data-ef-group="q19" data-ef-val="c">c 不明</button>
+          </div>
+          <div class="ef-s5-num-row">
+            <span class="ef-unit-text">20.（「a ある」の場合）約</span>
+            <input type="text" inputmode="numeric" class="ef-input" data-ef-field="q20_num" placeholder="人数" aria-label="20. 食事等で不自由な者の概数">
+            <span class="ef-unit-text">人</span>
+          </div>
+        </div>
+
+        <div class="ef-field">
+          <div class="ef-label-row">
+            <label class="ef-label" for="ef-note-s5">特記事項（５）</label>
+            <span class="ef-hint">※ 要対応者の詳細情報（応急対応した場合はあわせて記載）</span>
+          </div>
+          <textarea id="ef-note-s5" rows="2" class="ef-textarea" data-ef-field="note_s5" placeholder="例：右下奥歯の咬合痛1名（鎮痛薬処方済）、上顎総義歯紛失1名・破折2名。"></textarea>
+        </div>
+
+        <div class="ef-eval-box">
+          <div class="ef-eval-header">
+            <span class="ef-eval-title">評価（５）痛み、義歯問題、食事不自由</span>
+          </div>
+          <div class="ef-eval-criteria-note">
+            基準参考（避難者数に対する割合）：◎90％以上が問題なし ／ ○70～90％ ／ △40～70％ ／ ×40％以下 ／ －不明
+          </div>
+          <div class="ef-eval-bar" role="group" aria-label="評価（セクション5）">
+            <button type="button" class="ef-eval-btn" data-ef-group="eval_s5" data-ef-val="◎">◎</button>
+            <button type="button" class="ef-eval-btn" data-ef-group="eval_s5" data-ef-val="○">○</button>
+            <button type="button" class="ef-eval-btn" data-ef-group="eval_s5" data-ef-val="△">△</button>
+            <button type="button" class="ef-eval-btn" data-ef-group="eval_s5" data-ef-val="×">×</button>
+            <button type="button" class="ef-eval-btn" data-ef-group="eval_s5" data-ef-val="－">－</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- 最下段：その他の問題 -->
+      <div class="ef-card" id="ef-card-other">
+        <div class="ef-card-header">
+          <div class="ef-card-title">
+            <span class="ef-step-pill slate">その他</span>
+            <span>その他の問題・他チームへの伝達事項</span>
+          </div>
+        </div>
+
+        <div class="ef-field">
+          <div class="ef-hint" style="margin-bottom: 2px;">
+            例）歯科保健医療に関するその他の事項、避難所のインフラ・衛生状況等に関する事項、医師や保健師等の他チームに伝達すべき事項
+          </div>
+          <textarea id="ef-other-issues" rows="3" class="ef-textarea" data-ef-field="other_issues" placeholder="例：誤嚥性肺炎予防のため、保健師チームと連携し要配慮者リストを共有済み。軟菜食・とろみ調整食品の確保を要請予定。"></textarea>
+        </div>
+      </div>
+
       <div class="ef-foundation-actions" style="justify-content: flex-end;">
         <button type="button" class="ef-btn-preview" onclick="setViewMode('sheet')">
           📄 印刷プレビュー画面で反映を確認する
@@ -4333,6 +4450,12 @@
         info_other: 'info_5'
       };
 
+      const s5NumToGroup = {
+        q16_num: 'q15',
+        q18_num: 'q17',
+        q20_num: 'q19'
+      };
+
       formRoot.querySelectorAll('[data-ef-field]').forEach(efEl => {
         efEl.addEventListener('input', () => {
           const key = efEl.dataset.efField;
@@ -4382,6 +4505,19 @@
               });
               roleOtherOpt.classList.add('selected');
               roleOtherOpt.setAttribute('aria-checked', 'true');
+            }
+          }
+
+          if (s5NumToGroup[key] && efEl.value.trim() !== '') {
+            const grp = s5NumToGroup[key];
+            const optA = sheetRoot.querySelector(`[data-group="${grp}"][data-val="a"]`);
+            if (optA && !optA.classList.contains('selected')) {
+              sheetRoot.querySelectorAll(`[data-group="${grp}"]`).forEach(peer => {
+                peer.classList.remove('selected');
+                peer.setAttribute('aria-checked', 'false');
+              });
+              optA.classList.add('selected');
+              optA.setAttribute('aria-checked', 'true');
             }
           }
 
