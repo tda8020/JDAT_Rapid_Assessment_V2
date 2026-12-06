@@ -797,6 +797,107 @@
       color: #1e293b;
     }
 
+    /* Step C-1: 自動評価ON/OFFバー＆手動固定バッジ・「自動に戻す」ボタン */
+    .ef-auto-bar {
+      background-color: #f0fdf4;
+      border: 1.5px solid #86efac;
+      border-radius: 10px;
+      padding: 10px 14px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .ef-auto-bar.off {
+      background-color: #f8fafc;
+      border-color: #cbd5e1;
+    }
+    .ef-auto-bar-info {
+      flex: 1 1 240px;
+      min-width: 0;
+    }
+    .ef-auto-bar-title {
+      font-size: 13.5px;
+      font-weight: 700;
+      color: #14532d;
+    }
+    .ef-auto-bar.off .ef-auto-bar-title {
+      color: #334155;
+    }
+    .ef-auto-bar-desc {
+      font-size: 11.5px;
+      color: #166534;
+      margin-top: 2px;
+      line-height: 1.4;
+    }
+    .ef-auto-bar.off .ef-auto-bar-desc {
+      color: #64748b;
+    }
+    .ef-auto-toggle-btn {
+      padding: 8px 14px;
+      border-radius: 999px;
+      border: 1.5px solid #64748b;
+      background-color: #ffffff;
+      color: #334155;
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+      font-family: inherit;
+      transition: all 0.15s ease;
+    }
+    .ef-auto-toggle-btn.on {
+      background-color: #16a34a;
+      border-color: #15803d;
+      color: #ffffff;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.18);
+    }
+    .ef-eval-status-group {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    .ef-eval-mode-badge {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+    .ef-eval-mode-badge.auto {
+      background-color: #dcfce7;
+      border: 1px solid #86efac;
+      color: #166534;
+    }
+    .ef-eval-mode-badge.manual {
+      background-color: #fef3c7;
+      border: 1px solid #fcd34d;
+      color: #92400e;
+    }
+    .ef-eval-mode-badge.off {
+      background-color: #e2e8f0;
+      border: 1px solid #cbd5e1;
+      color: #475569;
+    }
+    .ef-eval-reset-btn {
+      padding: 3px 9px;
+      border-radius: 999px;
+      border: 1px solid #0284c7;
+      background-color: #ffffff;
+      color: #0369a1;
+      font-size: 11px;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+      font-family: inherit;
+    }
+    .ef-eval-reset-btn:hover {
+      background-color: #e0f2fe;
+    }
+
     .toolbar-title {
       font-size: 12px;
       color: #cbd5e1;
@@ -2898,6 +2999,16 @@
         </button>
       </div>
 
+      <div id="ef-auto-eval-bar" class="ef-auto-bar">
+        <div class="ef-auto-bar-info">
+          <div class="ef-auto-bar-title">⚡ 確認項目からの自動評価</div>
+          <div class="ef-auto-bar-desc">確認項目を選ぶと評価（◎〜－）を自動判定します。手動で評価を選んだ箇所は上書きされず保護されます。</div>
+        </div>
+        <button type="button" id="btn-auto-eval-toggle" class="ef-auto-toggle-btn on" onclick="toggleAutoEval()" aria-pressed="true">
+          自動評価: ON
+        </button>
+      </div>
+
       <div class="ef-card">
         <div class="ef-card-header">
           <div class="ef-card-title">
@@ -3239,6 +3350,10 @@
         <div class="ef-eval-box">
           <div class="ef-eval-header">
             <span class="ef-eval-title">評価（１）歯科医療の受療機会</span>
+            <div class="ef-eval-status-group">
+              <span class="ef-eval-mode-badge auto" data-ef-eval-badge="eval_s1">⚡ 自動判定</span>
+              <button type="button" class="ef-eval-reset-btn" data-ef-eval-reset="eval_s1" onclick="resetEvalToAuto('eval_s1')" style="display: none;">自動に戻す</button>
+            </div>
           </div>
           <div class="ef-eval-criteria-note">
             基準参考：◎ほぼいつでも可能 ／ ○3日に1回は可能 ／ △週に1回以下・困難 ／ ×不可能 ／ －不明
@@ -3295,6 +3410,10 @@
         <div class="ef-eval-box">
           <div class="ef-eval-header">
             <span class="ef-eval-title">評価（２）うがい水 and/or 洗面所</span>
+            <div class="ef-eval-status-group">
+              <span class="ef-eval-mode-badge auto" data-ef-eval-badge="eval_s2">⚡ 自動判定</span>
+              <button type="button" class="ef-eval-reset-btn" data-ef-eval-reset="eval_s2" onclick="resetEvalToAuto('eval_s2')" style="display: none;">自動に戻す</button>
+            </div>
           </div>
           <div class="ef-eval-criteria-note">
             基準参考：◎不自由ない ／ ○おおむねあるが制限あり ／ △特定用途・短時間のみ ／ ×ない・使えない ／ －不明
@@ -4340,6 +4459,7 @@
     const SAVED_SHEETS_KEY = 'saishi_2_1_saved_sheets_v1';
     const ACTIVE_SHEET_KEY = 'saishi_2_1_active_sheet_id_v1';
     const INK_COLOR_KEY = 'saishi_2_1_ink_color_v1';
+    const AUTO_EVAL_KEY = 'saishi_2_1_auto_eval_v1';
     const MIN_FONT_SIZE = 4.0;
     const ORIGINAL_DOC_TITLE = document.title;
 
@@ -4353,6 +4473,9 @@
     let pendingDeleteId = null;
     let toastTimer = null;
     let currentViewMode = 'sheet';
+    let autoEvalEnabled = true;
+    let manualEvalOverrides = {};
+    let isApplyingAutoEval = false;
 
     function setViewMode(mode) {
       const nextMode = mode === 'form' ? 'form' : 'sheet';
@@ -4387,6 +4510,168 @@
         return null;
       }
       return ['日', '月', '火', '水', '木', '金', '土'][dt.getDay()];
+    }
+
+    /* =========================================================
+       Step C-1: 自動評価エンジン＆セクション（１）・（２）判定ロジック
+       ========================================================= */
+    function getSelectedGroupVal(group) {
+      const sheetRoot = document.getElementById('a4-sheet');
+      if (!sheetRoot) return '';
+      const sel = sheetRoot.querySelector(`[data-group="${group}"].selected`);
+      return sel ? (sel.dataset.val || '') : '';
+    }
+
+    function setSelectedGroupVal(group, val) {
+      const sheetRoot = document.getElementById('a4-sheet');
+      if (!sheetRoot) return;
+      sheetRoot.querySelectorAll(`[data-group="${group}"]`).forEach(el => {
+        const match = val !== '' && el.dataset.val === val;
+        el.classList.toggle('selected', match);
+        if (el.getAttribute('role') === 'radio') {
+          el.setAttribute('aria-checked', match ? 'true' : 'false');
+        }
+      });
+    }
+
+    /* セクション(1) 歯科保健医療の確保（問1・問2 → 評価 eval_s1） */
+    function computeAutoEvalS1() {
+      const q1 = getSelectedGroupVal('q1');
+      const q2 = getSelectedGroupVal('q2');
+      if (!q1 && !q2) return '';
+      if (q1 === 'a') return '◎';
+      if (q2 === 'a1') return '○';
+      if (q2 === 'a2') return '△';
+      if (q1 === 'b' && (q2 === 'b' || q2 === 'c' || !q2)) return '×';
+      if (!q1 && q2 === 'b') return '×';
+      return '－';
+    }
+
+    /* セクション(2) 口腔清掃等の環境（問3・問4 → 評価 eval_s2） */
+    function computeAutoEvalS2() {
+      const q3 = getSelectedGroupVal('q3');
+      const q4 = getSelectedGroupVal('q4');
+      if (!q3 && !q4) return '';
+      const scoreMap = { a: 4, b: 3, c: 2, d: 1 };
+      const known = [q3, q4].filter(v => scoreMap[v] !== undefined).map(v => scoreMap[v]);
+      if (known.length === 0) return '－';
+      const minScore = Math.min(...known);
+      const maxScore = Math.max(...known);
+      if (minScore === 4) return '◎';
+      if (minScore === 3) return '○';
+      if (minScore === 2) return '△';
+      return maxScore >= 3 ? '△' : '×';
+    }
+
+    const AUTO_EVAL_COMPUTERS = {
+      eval_s1: computeAutoEvalS1,
+      eval_s2: computeAutoEvalS2
+    };
+
+    const TRIGGER_TO_EVAL_MAP = {
+      q1: 'eval_s1',
+      q2: 'eval_s1',
+      q3: 'eval_s2',
+      q4: 'eval_s2'
+    };
+
+    function updateAutoEvalBadgesUI() {
+      const bar = document.getElementById('ef-auto-eval-bar');
+      if (bar) bar.classList.toggle('off', !autoEvalEnabled);
+
+      const toggleBtn = document.getElementById('btn-auto-eval-toggle');
+      if (toggleBtn) {
+        toggleBtn.textContent = autoEvalEnabled ? '自動評価: ON' : '自動評価: OFF';
+        toggleBtn.classList.toggle('on', autoEvalEnabled);
+        toggleBtn.setAttribute('aria-pressed', autoEvalEnabled ? 'true' : 'false');
+      }
+
+      document.querySelectorAll('[data-ef-eval-badge]').forEach(badge => {
+        const grp = badge.dataset.efEvalBadge;
+        const resetBtn = document.querySelector(`[data-ef-eval-reset="${grp}"]`);
+        if (!autoEvalEnabled) {
+          badge.textContent = '手動モード';
+          badge.className = 'ef-eval-mode-badge off';
+          if (resetBtn) resetBtn.style.display = 'none';
+        } else if (manualEvalOverrides[grp]) {
+          badge.textContent = '手動固定中';
+          badge.className = 'ef-eval-mode-badge manual';
+          if (resetBtn) resetBtn.style.display = '';
+        } else {
+          badge.textContent = '⚡ 自動判定';
+          badge.className = 'ef-eval-mode-badge auto';
+          if (resetBtn) resetBtn.style.display = 'none';
+        }
+      });
+    }
+
+    function applyAutoEvalSection(evalGroup, forceOverride = false) {
+      const computer = AUTO_EVAL_COMPUTERS[evalGroup];
+      if (!computer) return;
+      if (!forceOverride && (!autoEvalEnabled || manualEvalOverrides[evalGroup])) {
+        updateAutoEvalBadgesUI();
+        return;
+      }
+      const nextVal = computer();
+      isApplyingAutoEval = true;
+      setSelectedGroupVal(evalGroup, nextVal);
+      isApplyingAutoEval = false;
+      updateAutoEvalBadgesUI();
+    }
+
+    function persistAutoEvalPref() {
+      try {
+        localStorage.setItem(AUTO_EVAL_KEY, autoEvalEnabled ? '1' : '0');
+      } catch (e) {
+        // localStorage制限環境でも動作継続
+      }
+    }
+
+    function loadAutoEvalPreference() {
+      try {
+        const raw = localStorage.getItem(AUTO_EVAL_KEY);
+        if (raw === '0') autoEvalEnabled = false;
+        else if (raw === '1') autoEvalEnabled = true;
+      } catch (e) {
+        // デフォルトONのまま継続
+      }
+    }
+
+    function toggleAutoEval() {
+      autoEvalEnabled = !autoEvalEnabled;
+      persistAutoEvalPref();
+      if (autoEvalEnabled) {
+        Object.keys(AUTO_EVAL_COMPUTERS).forEach(evalGrp => {
+          if (!manualEvalOverrides[evalGrp]) {
+            applyAutoEvalSection(evalGrp, false);
+          }
+        });
+        saveSheetState();
+        syncSheetToEasyForm(true);
+        showToast('自動評価をONにしました');
+      } else {
+        updateAutoEvalBadgesUI();
+        showToast('自動評価をOFFにしました（手動選択モード）');
+      }
+    }
+
+    function resetEvalToAuto(evalGroup) {
+      delete manualEvalOverrides[evalGroup];
+      if (!autoEvalEnabled) {
+        autoEvalEnabled = true;
+        persistAutoEvalPref();
+      }
+      applyAutoEvalSection(evalGroup, true);
+      saveSheetState();
+      syncSheetToEasyForm(true);
+      const labelMap = {
+        eval_s1: '評価（１）',
+        eval_s2: '評価（２）',
+        eval_s3: '評価（３）',
+        eval_s4: '評価（４）',
+        eval_s5: '評価（５）'
+      };
+      showToast(`${labelMap[evalGroup] || '評価'}を自動判定に戻しました`);
     }
 
     function syncSheetToEasyForm(forceAll = false) {
@@ -4430,6 +4715,8 @@
         const parentCard = efChk.closest('.ef-chk-item');
         if (parentCard) parentCard.classList.toggle('checked-card', isChecked);
       });
+
+      updateAutoEvalBadgesUI();
     }
 
     function initEasyFormFields() {
@@ -4822,7 +5109,14 @@
 
     function saveSheetState() {
       try {
-        const state = { fields: {}, checks: {}, groups: {}, multis: {}, inkColor: currentInkColor };
+        const state = {
+          fields: {},
+          checks: {},
+          groups: {},
+          multis: {},
+          manualOverrides: { ...manualEvalOverrides },
+          inkColor: currentInkColor
+        };
 
         document.querySelectorAll('[data-field]').forEach(el => {
           if (el.value) state.fields[el.dataset.field] = el.value;
@@ -4856,6 +5150,9 @@
         if (state.inkColor) {
           applyInkColorUI(state.inkColor);
         }
+        manualEvalOverrides = (state.manualOverrides && typeof state.manualOverrides === 'object')
+          ? { ...state.manualOverrides }
+          : {};
 
         if (state.fields) {
           document.querySelectorAll('[data-field]').forEach(el => {
@@ -4951,6 +5248,7 @@
         // iFrame制限等でlocalStorageが使えない環境でもエラーを出さず動作継続
       }
       activeSheetId = null;
+      manualEvalOverrides = {};
       persistActiveSheetId();
       renderSheetsDrawer();
       syncSheetToEasyForm(true);
@@ -5045,6 +5343,13 @@
                 fitField(s5NumInput);
               }
             }
+          }
+          if (!isApplyingAutoEval && AUTO_EVAL_COMPUTERS[group]) {
+            manualEvalOverrides[group] = true;
+            updateAutoEvalBadgesUI();
+          }
+          if (TRIGGER_TO_EVAL_MAP[group]) {
+            applyAutoEvalSection(TRIGGER_TO_EVAL_MAP[group], false);
           }
           saveSheetState();
         };
@@ -6422,6 +6727,7 @@
         version: 'saishi_2_1_step4_v1',
         exportedAt: new Date().toISOString(),
         inkColor: currentInkColor,
+        manualOverrides: { ...manualEvalOverrides },
         fields: {},
         checks: {},
         groups: {},
@@ -6447,6 +6753,9 @@
       if (state && state.inkColor) {
         applyInkColorUI(state.inkColor);
       }
+      manualEvalOverrides = (state && state.manualOverrides && typeof state.manualOverrides === 'object')
+        ? { ...state.manualOverrides }
+        : {};
 
       document.querySelectorAll('[data-field]').forEach(el => {
         const val = (state.fields && state.fields[el.dataset.field] !== undefined)
@@ -6937,6 +7246,7 @@
       document.body.classList.toggle('show-guides', guidesEnabled);
       syncMobilePrintClasses();
       loadInkColorPreference();
+      loadAutoEvalPreference();
       initFieldMetrics();
       initInteractiveSheet();
       initEasyFormFields();
