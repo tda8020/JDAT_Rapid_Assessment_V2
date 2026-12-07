@@ -898,6 +898,98 @@
       background-color: #e0f2fe;
     }
 
+    /* Step D: セクション移動チップバー・下部固定ショートカット・ジャンプハイライト */
+    .ef-jump-nav {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      overflow-x: auto;
+      padding: 4px 2px 6px;
+      scrollbar-width: none;
+      -webkit-overflow-scrolling: touch;
+    }
+    .ef-jump-nav::-webkit-scrollbar {
+      display: none;
+    }
+    .ef-jump-chip {
+      flex-shrink: 0;
+      padding: 6px 11px;
+      border-radius: 999px;
+      border: 1px solid #cbd5e1;
+      background-color: #ffffff;
+      color: #1e293b;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+      font-family: inherit;
+      box-shadow: 0 1px 2px rgba(0, 0, 0, 0.08);
+      transition: background-color 0.12s ease, border-color 0.12s ease;
+    }
+    .ef-jump-chip:hover {
+      background-color: #e0f2fe;
+      border-color: #38bdf8;
+      color: #0369a1;
+    }
+
+    .ef-sticky-actions {
+      position: sticky;
+      bottom: 8px;
+      z-index: 40;
+      background-color: rgba(15, 23, 42, 0.95);
+      border: 1px solid #475569;
+      border-radius: 10px;
+      padding: 8px;
+      display: grid;
+      grid-template-columns: 1fr 1.25fr 1fr;
+      gap: 6px;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.38);
+    }
+    .ef-act-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      padding: 10px 6px;
+      border-radius: 7px;
+      border: 1px solid transparent;
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+      font-family: inherit;
+      transition: opacity 0.15s ease, transform 0.1s ease;
+    }
+    .ef-act-btn:active {
+      transform: scale(0.98);
+    }
+    .ef-act-btn.check {
+      background-color: #f59e0b;
+      color: #020617;
+    }
+    .ef-act-btn.preview {
+      background-color: #0284c7;
+      border-color: #38bdf8;
+      color: #ffffff;
+    }
+    .ef-act-btn.pdf {
+      background-color: #e11d48;
+      color: #ffffff;
+    }
+    @media (max-width: 380px) {
+      .ef-act-btn {
+        font-size: 11px;
+        padding: 9px 4px;
+      }
+    }
+
+    .ef-jump-highlight {
+      background-color: #fef3c7 !important;
+      box-shadow: 0 0 0 3px rgba(245, 158, 11, 0.45) !important;
+      border-radius: 8px;
+      transition: background-color 0.3s ease, box-shadow 0.3s ease;
+    }
+
     .toolbar-title {
       font-size: 12px;
       color: #cbd5e1;
@@ -3009,7 +3101,19 @@
         </button>
       </div>
 
-      <div class="ef-card">
+      <nav class="ef-jump-nav" aria-label="フォーム内セクション移動">
+        <button type="button" class="ef-jump-chip" onclick="scrollToFormCard('ef-card-basic1')">基本① 日時・名称</button>
+        <button type="button" class="ef-jump-chip" onclick="scrollToFormCard('ef-card-basic2')">基本② 人数・内訳</button>
+        <button type="button" class="ef-jump-chip" onclick="scrollToFormCard('ef-card-basic3')">基本③ 収集・記載者</button>
+        <button type="button" class="ef-jump-chip" onclick="scrollToFormCard('ef-card-sec1')">(1) 医療確保</button>
+        <button type="button" class="ef-jump-chip" onclick="scrollToFormCard('ef-card-sec2')">(2) 清掃環境</button>
+        <button type="button" class="ef-jump-chip" onclick="scrollToFormCard('ef-card-sec3')">(3) 用具確保</button>
+        <button type="button" class="ef-jump-chip" onclick="scrollToFormCard('ef-card-sec4')">(4) 清掃・介助</button>
+        <button type="button" class="ef-jump-chip" onclick="scrollToFormCard('ef-card-sec5')">(5) 訴え・食事</button>
+        <button type="button" class="ef-jump-chip" onclick="scrollToFormCard('ef-card-other')">その他</button>
+      </nav>
+
+      <div class="ef-card" id="ef-card-basic1">
         <div class="ef-card-header">
           <div class="ef-card-title">
             <span class="ef-step-pill">基本情報 ①</span>
@@ -3081,7 +3185,7 @@
         </div>
       </div>
 
-      <div class="ef-card">
+      <div class="ef-card" id="ef-card-basic2">
         <div class="ef-card-header">
           <div class="ef-card-title">
             <span class="ef-step-pill">基本情報 ②</span>
@@ -3717,9 +3821,15 @@
         </div>
       </div>
 
-      <div class="ef-foundation-actions" style="justify-content: flex-end;">
-        <button type="button" class="ef-btn-preview" onclick="setViewMode('sheet')">
-          📄 印刷プレビュー画面で反映を確認する
+      <div class="ef-sticky-actions" role="region" aria-label="フォーム下部ショートカット">
+        <button type="button" class="ef-act-btn check" onclick="openStep5Drawer()">
+          ✅ 入力チェック
+        </button>
+        <button type="button" class="ef-act-btn preview" onclick="setViewMode('sheet')">
+          📄 プレビュー確認
+        </button>
+        <button type="button" class="ef-act-btn pdf" onclick="handlePdfExportClick()">
+          📥 PDF出力
         </button>
       </div>
     </div>
@@ -4337,6 +4447,14 @@
         <div class="drawer-sec-title">1. シートの基本入力方法</div>
         <div class="help-list">
           <div class="help-item">
+            <div class="help-item-title"><span class="help-tag sky">📝 フォーム入力</span> ⇔ <span class="help-tag">📄 印刷プレビュー</span></div>
+            <div class="help-item-desc">スマホでは初期表示で押しやすい「📝 フォーム入力」が開きます。どちらの画面で入力してもリアルタイムに双方向反映され、フォーム画面を開いたままでも「印刷」「PDF出力」からA4シートを出力できます。</div>
+          </div>
+          <div class="help-item">
+            <div class="help-item-title"><span class="help-tag emerald">⚡ 自動評価</span> と手動固定</div>
+            <div class="help-item-desc">確認項目（問1〜20）を選ぶと評価（◎〜－）を自動判定します。手動で評価記号を選んだ箇所は「手動固定中」として上書きから保護され、「自動に戻す」ボタンでいつでも自動計算へ復帰できます。</div>
+          </div>
+          <div class="help-item">
             <div class="help-item-title">文字・数値の入力（自動縮小対応）</div>
             <div class="help-item-desc">各枠内をクリックしてそのまま入力できます。文字数が多い場合は、A4レイアウトが崩れないよう自動で文字サイズが縮小されます。</div>
           </div>
@@ -4490,7 +4608,7 @@
     let manualEvalOverrides = {};
     let isApplyingAutoEval = false;
 
-    function setViewMode(mode) {
+    function setViewMode(mode, keepScroll = false) {
       const nextMode = mode === 'form' ? 'form' : 'sheet';
       currentViewMode = nextMode;
       document.body.classList.toggle('mode-form', nextMode === 'form');
@@ -4507,6 +4625,19 @@
         updateAutoFit();
         fitAllFields();
       }
+
+      if (!keepScroll) {
+        window.scrollTo(0, 0);
+      }
+    }
+
+    function scrollToFormCard(cardId) {
+      const card = document.getElementById(cardId);
+      if (!card) return;
+      const toolbar = document.getElementById('toolbar');
+      const offset = (toolbar ? toolbar.offsetHeight : 56) + 10;
+      const top = card.getBoundingClientRect().top + window.pageYOffset - offset;
+      window.scrollTo({ top: Math.max(0, top), behavior: 'smooth' });
     }
 
     /* Step A-2-1 / A-2-2: テキスト入力欄の双方向同期＆曜日自動補完（Easy Form ⇔ A4 Sheet） */
@@ -5761,8 +5892,26 @@
 
     function focusCheckTarget(selector) {
       closeStep5Drawer();
-      if (currentViewMode !== 'sheet') {
-        setViewMode('sheet');
+      if (currentViewMode === 'form') {
+        const formRoot = document.getElementById('easy-form-container');
+        const efSelector = selector
+          .replace(/data-field=/g, 'data-ef-field=')
+          .replace(/data-group=/g, 'data-ef-group=')
+          .replace(/data-val=/g, 'data-ef-val=');
+        const efEl = formRoot ? formRoot.querySelector(efSelector) : null;
+        if (efEl) {
+          efEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
+          if (typeof efEl.focus === 'function') {
+            efEl.focus({ preventScroll: true });
+          }
+          const efHighlight = efEl.closest('.ef-field, .ef-q-block, .ef-eval-box, .ef-bd-item') || efEl;
+          efHighlight.classList.add('ef-jump-highlight');
+          setTimeout(() => {
+            efHighlight.classList.remove('ef-jump-highlight');
+          }, 1600);
+          return;
+        }
+        setViewMode('sheet', true);
       }
       const el = document.querySelector(selector);
       if (!el) return;
@@ -7414,7 +7563,13 @@
       loadSavedSheets();
       updateAutoFit();
       fitAllFields();
-      syncSheetToEasyForm(true);
+      const isMobileInitial = (window.matchMedia && window.matchMedia('(max-width: 768px)').matches)
+        || ((window.innerWidth || document.documentElement.clientWidth) <= 768);
+      if (isMobileInitial) {
+        setViewMode('form', true);
+      } else {
+        syncSheetToEasyForm(true);
+      }
     };
   </script>
 </body>
