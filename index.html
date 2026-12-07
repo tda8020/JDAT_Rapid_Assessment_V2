@@ -901,15 +901,10 @@
     /* Step D: セクション移動チップバー・下部固定ショートカット・ジャンプハイライト */
     .ef-jump-nav {
       display: flex;
+      flex-wrap: wrap;
       align-items: center;
       gap: 6px;
-      overflow-x: auto;
       padding: 4px 2px 6px;
-      scrollbar-width: none;
-      -webkit-overflow-scrolling: touch;
-    }
-    .ef-jump-nav::-webkit-scrollbar {
-      display: none;
     }
     .ef-jump-chip {
       flex-shrink: 0;
