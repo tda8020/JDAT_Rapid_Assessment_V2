@@ -985,6 +985,95 @@
       transition: background-color 0.3s ease, box-shadow 0.3s ease;
     }
 
+    /* 印刷プレビュー画面用の自動評価コントロールバー（非印刷・シート外配置） */
+    #preview-auto-eval-bar {
+      width: 100%;
+      max-width: 794px;
+      margin: 14px auto -8px;
+      padding: 0 12px;
+    }
+    body.mode-form #preview-auto-eval-bar {
+      display: none;
+    }
+    .pv-auto-inner {
+      background-color: #0f172a;
+      color: #f8fafc;
+      border: 1px solid #334155;
+      border-radius: 8px;
+      padding: 8px 12px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+    }
+    .pv-auto-left {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      min-width: 0;
+    }
+    .pv-auto-title {
+      font-size: 12.5px;
+      font-weight: 700;
+      color: #86efac;
+      white-space: nowrap;
+    }
+    #preview-auto-eval-bar.off .pv-auto-title {
+      color: #cbd5e1;
+    }
+    .pv-auto-status {
+      font-size: 11px;
+      color: #cbd5e1;
+    }
+    .pv-auto-status.has-manual {
+      color: #fcd34d;
+      font-weight: 700;
+    }
+    .pv-auto-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+    }
+    .pv-auto-toggle-btn {
+      padding: 5px 11px;
+      border-radius: 999px;
+      border: 1px solid #64748b;
+      background-color: #1e293b;
+      color: #cbd5e1;
+      font-size: 11.5px;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+      font-family: inherit;
+      transition: all 0.15s ease;
+    }
+    .pv-auto-toggle-btn.on {
+      background-color: #16a34a;
+      border-color: #4ade80;
+      color: #ffffff;
+    }
+    .pv-auto-run-btn {
+      padding: 5px 11px;
+      border-radius: 6px;
+      border: 1px solid #38bdf8;
+      background-color: rgba(2, 132, 199, 0.28);
+      color: #e0f2fe;
+      font-size: 11.5px;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+      font-family: inherit;
+      transition: background-color 0.15s ease;
+    }
+    .pv-auto-run-btn:hover {
+      background-color: #0284c7;
+      color: #ffffff;
+    }
+
     .toolbar-title {
       font-size: 12px;
       color: #cbd5e1;
@@ -2439,7 +2528,8 @@
         overflow: visible !important;
       }
       #toolbar,
-      #easy-form-container {
+      #easy-form-container,
+      #preview-auto-eval-bar {
         display: none !important;
       }
       #step4-drawer,
@@ -3830,6 +3920,24 @@
     </div>
   </section>
 
+  <!-- 印刷プレビュー画面用 自動評価バー（印刷・PDF出力時は完全非表示） -->
+  <div id="preview-auto-eval-bar" aria-label="確認項目からの自動評価">
+    <div class="pv-auto-inner">
+      <div class="pv-auto-left">
+        <span class="pv-auto-title">⚡ 確認項目からの自動評価</span>
+        <span id="preview-auto-status" class="pv-auto-status">確認項目（1〜20）の選択から右列の評価を自動判定します</span>
+      </div>
+      <div class="pv-auto-actions">
+        <button type="button" id="btn-preview-auto-eval-toggle" class="pv-auto-toggle-btn on" onclick="toggleAutoEval()" aria-pressed="true" title="確認項目を選んだときのリアルタイム自動評価のON/OFFを切り替えます">
+          自動評価: ON
+        </button>
+        <button type="button" class="pv-auto-run-btn" onclick="runAutoEvalAll()" title="手動固定を解除し、現在の確認項目から(1)〜(5)の評価を一括で再判定します">
+          🔄 確認項目から一括判定
+        </button>
+      </div>
+    </div>
+  </div>
+
   <main id="workspace">
     <div id="sheet-scale-wrapper">
       <div id="a4-sheet">
@@ -4859,6 +4967,32 @@
         toggleBtn.setAttribute('aria-pressed', autoEvalEnabled ? 'true' : 'false');
       }
 
+      const pvBar = document.getElementById('preview-auto-eval-bar');
+      if (pvBar) pvBar.classList.toggle('off', !autoEvalEnabled);
+
+      const pvToggleBtn = document.getElementById('btn-preview-auto-eval-toggle');
+      if (pvToggleBtn) {
+        pvToggleBtn.textContent = autoEvalEnabled ? '自動評価: ON' : '自動評価: OFF';
+        pvToggleBtn.classList.toggle('on', autoEvalEnabled);
+        pvToggleBtn.setAttribute('aria-pressed', autoEvalEnabled ? 'true' : 'false');
+      }
+
+      const pvStatus = document.getElementById('preview-auto-status');
+      if (pvStatus) {
+        const secLabelMap = { eval_s1: '(1)', eval_s2: '(2)', eval_s3: '(3)', eval_s4: '(4)', eval_s5: '(5)' };
+        const manualList = Object.keys(secLabelMap).filter(k => manualEvalOverrides[k]).map(k => secLabelMap[k]);
+        if (!autoEvalEnabled) {
+          pvStatus.textContent = '現在OFF（手動選択モード）―「一括判定」で現在の確認項目から評価を反映できます';
+          pvStatus.classList.remove('has-manual');
+        } else if (manualList.length > 0) {
+          pvStatus.textContent = `手動固定中: ${manualList.join('・')}（「一括判定」で自動判定に戻せます）`;
+          pvStatus.classList.add('has-manual');
+        } else {
+          pvStatus.textContent = '確認項目（1〜20）の選択から右列の評価を自動判定中';
+          pvStatus.classList.remove('has-manual');
+        }
+      }
+
       document.querySelectorAll('[data-ef-eval-badge]').forEach(badge => {
         const grp = badge.dataset.efEvalBadge;
         const resetBtn = document.querySelector(`[data-ef-eval-reset="${grp}"]`);
@@ -4876,6 +5010,16 @@
           if (resetBtn) resetBtn.style.display = 'none';
         }
       });
+    }
+
+    function runAutoEvalAll() {
+      manualEvalOverrides = {};
+      Object.keys(AUTO_EVAL_COMPUTERS).forEach(evalGrp => {
+        applyAutoEvalSection(evalGrp, true);
+      });
+      saveSheetState();
+      syncSheetToEasyForm(true);
+      showToast('確認項目から全セクションの評価を自動判定しました');
     }
 
     function applyAutoEvalSection(evalGroup, forceOverride = false) {
