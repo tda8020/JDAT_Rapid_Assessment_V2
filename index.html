@@ -1,9 +1,8 @@
 <!DOCTYPE html>
-<html lang="ja">
-<head>
-  <meta charset="UTF-8">
+<html lang="ja"><head>
+  <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>災歯2-1 施設・避難所等 歯科口腔保健 ラピッドアセスメントシート</title>
+  <title>【災歯2-1】かんたんJDATラピッドアセスメントシート入力支援ツール</title>
   <style>
     /* =========================================================
        基本ページ設定・印刷設定（A4縦 1ページ厳守）
@@ -136,7 +135,7 @@
     }
 
     /* =========================================================
-       かんたん入力フォーム用コンテナ（Step A-1 土台・非印刷）
+       かんたん入力フォーム用コンテナ（非印刷）
        ========================================================= */
     #easy-form-container {
       display: none;
@@ -166,50 +165,6 @@
       }
     }
 
-    .ef-foundation-card {
-      background-color: #ffffff;
-      color: #0f172a;
-      border: 1px solid #cbd5e1;
-      border-radius: 10px;
-      padding: 18px 16px;
-      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.22);
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-    }
-    .ef-foundation-header {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      padding-bottom: 10px;
-      border-bottom: 2px solid #e2e8f0;
-    }
-    .ef-foundation-title {
-      font-size: 15px;
-      font-weight: 700;
-      color: #0f172a;
-    }
-    .ef-foundation-badge {
-      padding: 3px 8px;
-      border-radius: 999px;
-      background-color: #e0f2fe;
-      color: #0369a1;
-      font-size: 11px;
-      font-weight: 700;
-      white-space: nowrap;
-    }
-    .ef-foundation-desc {
-      font-size: 13px;
-      line-height: 1.6;
-      color: #334155;
-    }
-    .ef-foundation-actions {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      padding-top: 4px;
-    }
     .ef-btn-preview {
       display: inline-flex;
       align-items: center;
@@ -229,7 +184,7 @@
       background-color: #0369a1;
     }
 
-    /* Step A-2-1: かんたん入力フォーム基本カード＆テキスト入力欄（16pxでスマホ自動ズーム防止） */
+    /* かんたん入力フォーム基本カード＆テキスト入力欄（16pxでスマホ自動ズーム防止） */
     .ef-stack {
       display: flex;
       flex-direction: column;
@@ -333,7 +288,7 @@
       border: 1.5px solid #cbd5e1;
       border-radius: 7px;
       background-color: #f8fafc;
-      color: #0f172a;
+      color: var(--ink-color, #0f172a);
       font-size: 16px;
       line-height: 1.4;
       font-family: inherit;
@@ -351,7 +306,33 @@
       min-height: 68px;
     }
 
-    /* Step A-2-2: 評価年月日・曜日＆現在日時セットボタン */
+    /* フォーム側リッチテキスト入力欄（標準input/textareaと完全に同一寸法・見た目） */
+    .ef-rich-single {
+      min-height: 45px;
+      white-space: nowrap;
+      overflow-x: auto;
+      overflow-y: hidden;
+      scrollbar-width: none;
+      cursor: text;
+    }
+    .ef-rich-single::-webkit-scrollbar {
+      display: none;
+    }
+    .ef-rich-multi {
+      min-height: 68px;
+      white-space: pre-wrap;
+      overflow-wrap: break-word;
+      word-break: break-word;
+      cursor: text;
+    }
+    .ef-rich-single:empty::before,
+    .ef-rich-multi:empty::before {
+      content: attr(data-placeholder);
+      color: #94a3b8;
+      pointer-events: none;
+    }
+
+    /* 評価年月日・曜日＆現在日時セットボタン */
     .ef-btn-now {
       display: inline-flex;
       align-items: center;
@@ -392,7 +373,7 @@
       flex-shrink: 0;
     }
 
-    /* Step A-2-3: AM/PM切替ボタン＆評価時間入力欄 */
+    /* AM/PM切替ボタン＆評価時間入力欄 */
     .ef-time-row {
       display: flex;
       flex-wrap: wrap;
@@ -439,7 +420,7 @@
       text-align: center;
     }
 
-    /* Step A-3-1: 避難者総数・基準日・評価時在所人数 */
+    /* 避難者総数・基準日・評価時在所人数 */
     .ef-num-inline {
       display: flex;
       flex-wrap: wrap;
@@ -462,7 +443,7 @@
       background-color: #ffffff;
     }
 
-    /* Step A-3-2: 避難者内訳（a〜d）の数値・単位・見出し丸囲みUI */
+    /* 避難者内訳（a〜d）の数値・単位・見出し丸囲みUI */
     .ef-bd-list {
       display: flex;
       flex-direction: column;
@@ -560,7 +541,7 @@
       color: #ffffff;
     }
 
-    /* Step A-4-1: 情報収集法（チェックボックス連動カード＆追加入力欄） */
+    /* 情報収集法（チェックボックス連動カード＆追加入力欄） */
     .ef-chk-list {
       display: flex;
       flex-direction: column;
@@ -626,8 +607,11 @@
       background-color: #ffffff;
       padding: 8px 10px;
     }
+    .ef-chk-sub .ef-rich-single {
+      min-height: 40px;
+    }
 
-    /* Step A-4-2: 記載者職種ボタン＆区切り線 */
+    /* 記載者職種ボタン＆区切り線 */
     .ef-divider {
       height: 1px;
       background-color: #e2e8f0;
@@ -663,7 +647,7 @@
       box-shadow: 0 1px 3px rgba(0, 0, 0, 0.2);
     }
 
-    /* Step B-1: 確認項目（選択肢グリッド・評価バー） */
+    /* 確認項目（選択肢グリッド・評価バー） */
     .ef-step-pill.green {
       background-color: #dcfce7;
       color: #166534;
@@ -774,7 +758,7 @@
       box-shadow: 0 1px 3px rgba(0, 0, 0, 0.22);
     }
 
-    /* Step B-4: 確認項目（５）の概数入力行＆その他の問題ピル */
+    /* 確認項目（５）の概数入力行＆その他の問題ピル */
     .ef-s5-num-row {
       display: flex;
       flex-wrap: wrap;
@@ -797,7 +781,7 @@
       color: #1e293b;
     }
 
-    /* Step C-1: 自動評価ON/OFFバー＆手動固定バッジ・「自動に戻す」ボタン */
+    /* 自動評価ON/OFFバー＆手動固定バッジ・「自動に戻す」ボタン */
     .ef-auto-bar {
       background-color: #f0fdf4;
       border: 1.5px solid #86efac;
@@ -898,7 +882,7 @@
       background-color: #e0f2fe;
     }
 
-    /* Step D: セクション移動チップバー・下部固定ショートカット・ジャンプハイライト */
+    /* セクション移動チップバー・下部固定ショートカット・ジャンプハイライト */
     .ef-jump-nav {
       display: flex;
       flex-wrap: wrap;
@@ -1073,6 +1057,28 @@
       background-color: #0284c7;
       color: #ffffff;
     }
+    .pv-rich-tip {
+      width: 100%;
+      padding-top: 6px;
+      margin-top: 2px;
+      border-top: 1px solid #1e293b;
+      font-size: 11px;
+      color: #cbd5e1;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+    }
+    .pv-rich-kbd {
+      display: inline-block;
+      padding: 1px 6px;
+      border-radius: 4px;
+      background-color: #1e293b;
+      border: 1px solid #475569;
+      color: #f8fafc;
+      font-size: 10.5px;
+      font-weight: 700;
+    }
 
     .toolbar-title {
       font-size: 12px;
@@ -1234,7 +1240,6 @@
         align-items: center;
       }
 
-      /* スマホ時は常時表示バーへ移動したサンプル入力・クリアをメニュー内から隠す */
       #btn-sample,
       #btn-clear-trigger,
       #clear-confirm-box {
@@ -1320,6 +1325,115 @@
     .ink-custom-input::-webkit-color-swatch {
       border-radius: 4px;
       border: 1px solid #94a3b8;
+    }
+
+    /* =========================================================
+       テキスト範囲選択時のフローティング部分装飾バー（非印刷）
+       ========================================================= */
+    #rt-floating-bar {
+      position: fixed;
+      left: 0;
+      top: 0;
+      z-index: 250;
+      display: none;
+      align-items: center;
+      gap: 4px;
+      background-color: #0f172a;
+      color: #f8fafc;
+      border: 1px solid #475569;
+      border-radius: 8px;
+      padding: 4px 7px;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.45);
+      user-select: none;
+    }
+    #rt-floating-bar.visible {
+      display: inline-flex;
+    }
+    .rt-btn {
+      min-width: 28px;
+      height: 26px;
+      padding: 0 6px;
+      border-radius: 5px;
+      border: 1px solid #334155;
+      background-color: #1e293b;
+      color: #e2e8f0;
+      font-size: 12.5px;
+      font-family: inherit;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: background-color 0.12s ease, border-color 0.12s ease, color 0.12s ease;
+    }
+    .rt-btn:hover {
+      background-color: #334155;
+      color: #ffffff;
+    }
+    .rt-btn.active {
+      background-color: #0284c7;
+      border-color: #38bdf8;
+      color: #ffffff;
+    }
+    .rt-btn-bold {
+      font-weight: 800;
+    }
+    .rt-btn-underline {
+      font-weight: 700;
+      text-decoration: underline;
+      text-underline-offset: 2px;
+    }
+    .rt-btn-clear {
+      font-size: 11px;
+      font-weight: 600;
+      color: #cbd5e1;
+    }
+    .rt-sep {
+      width: 1px;
+      height: 18px;
+      background-color: #334155;
+      margin: 0 2px;
+      flex-shrink: 0;
+    }
+    .rt-color-swatch {
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      border: 1.5px solid #cbd5e1;
+      padding: 0;
+      cursor: pointer;
+      flex-shrink: 0;
+      transition: transform 0.12s ease, border-color 0.12s ease;
+    }
+    .rt-color-swatch:hover {
+      transform: scale(1.15);
+      border-color: #ffffff;
+    }
+    .rt-color-swatch.active {
+      border-color: #ffffff;
+      box-shadow: 0 0 0 2px #38bdf8;
+      transform: scale(1.1);
+    }
+    .rt-color-picker {
+      width: 20px;
+      height: 20px;
+      padding: 0;
+      border: none;
+      background: transparent;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+    .rt-color-picker::-webkit-color-swatch-wrapper {
+      padding: 1px;
+    }
+    .rt-color-picker::-webkit-color-swatch {
+      border-radius: 4px;
+      border: 1px solid #cbd5e1;
+    }
+
+    @media print {
+      #rt-floating-bar {
+        display: none !important;
+      }
     }
 
     .btn-fit {
@@ -1817,7 +1931,6 @@
       gap: 8px;
     }
 
-    /* 該当箇所ジャンプ時の一時ハイライト（背景色のみでレイアウト干渉ゼロ） */
     .jump-highlight {
       background-color: rgba(245, 158, 11, 0.35) !important;
       transition: background-color 0.3s ease;
@@ -2304,7 +2417,7 @@
     }
 
     /* =========================================================
-       Step 3: ゼロレイアウトシフト 入力・チェック・丸囲みスタイル
+       ゼロレイアウトシフト 入力・リッチテキスト・チェック・丸囲みスタイル
        ========================================================= */
     .sheet-input,
     .sheet-textarea {
@@ -2321,10 +2434,41 @@
       transition: background-color 0.12s ease, color 0.12s ease;
     }
 
-    .sheet-input {
+    input.sheet-input {
       height: 1.15em;
       line-height: 1.15;
       vertical-align: baseline;
+    }
+
+    .singleline-wrap {
+      width: 100%;
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      border-radius: 2px;
+      cursor: text;
+      transition: background-color 0.12s ease;
+    }
+
+    .rich-single-cell {
+      width: 100%;
+      min-height: 1.15em;
+      line-height: 1.15;
+      white-space: nowrap;
+      overflow: hidden;
+      background: transparent !important;
+    }
+
+    .rich-single-inline {
+      display: inline-block;
+      min-height: 1.1em;
+      line-height: 1.15;
+      white-space: nowrap;
+      overflow: hidden;
+      vertical-align: baseline;
+      cursor: text;
     }
 
     .textarea-wrap {
@@ -2340,24 +2484,37 @@
       transition: background-color 0.12s ease;
     }
 
-    .sheet-textarea {
+    .sheet-textarea,
+    .rich-multi {
       width: 100%;
       max-height: 100%;
+      min-height: 1.2em;
       height: auto;
       resize: none;
       overflow: hidden;
       display: block;
       background: transparent !important;
+      white-space: pre-wrap;
       overflow-wrap: break-word;
       word-break: break-word;
     }
+    /* リッチテキスト内の下線を見やすく整える（部分色変更時も文字色と下線色を一致させる） */
+    .rich-editable u,
+    .rich-editable u * {
+      text-decoration: underline;
+      text-underline-offset: 1.5px;
+    }
 
     /* 画面表示時の入力ガイド（印刷時は完全透明） */
-    body.show-guides .sheet-input,
+    body.show-guides input.sheet-input,
+    body.show-guides .rich-single-inline,
+    body.show-guides .singleline-wrap,
     body.show-guides .textarea-wrap {
       background-color: rgba(56, 189, 248, 0.11);
     }
-    .sheet-input:focus,
+    input.sheet-input:focus,
+    .rich-single-inline:focus,
+    .singleline-wrap:focus-within,
     .textarea-wrap:focus-within {
       background-color: rgba(56, 189, 248, 0.22) !important;
     }
@@ -2440,6 +2597,8 @@
     @media print {
       .sheet-input,
       .sheet-textarea,
+      .rich-single-inline,
+      .singleline-wrap,
       .textarea-wrap,
       .chk-toggle,
       .mark-opt,
@@ -2447,7 +2606,8 @@
         background: transparent !important;
         box-shadow: none !important;
       }
-      .sheet-textarea {
+      .sheet-textarea,
+      .rich-multi {
         overflow: hidden !important;
       }
     }
@@ -2465,7 +2625,7 @@
       border: none;
     }
 
-    /* プレビュー用ワークスペース（左端見切れ防止のため中央ブロック配置） */
+    /* プレビュー用ワークスペース */
     #workspace {
       width: 100%;
       min-height: calc(100vh - 52px - 44px);
@@ -2486,7 +2646,7 @@
       color: #94a3b8;
     }
 
-    /* スケール同期用ラッパー（transform縮小時に実サイズ分の外枠を確保し見切れ・余白を防ぐ） */
+    /* スケール同期用ラッパー */
     #sheet-scale-wrapper {
       position: relative;
       margin: 0 auto;
@@ -2495,8 +2655,6 @@
 
     /* =========================================================
        A4縦 固定ピクセル座標系（794px × 1123px @96dpi）
-       内部有効幅 = 794 - 36*2 = 722px
-       内部有効高 = 1123 - 28 - 24 = 1071px
        ========================================================= */
     #a4-sheet {
       width: 794px;
@@ -2516,7 +2674,7 @@
       user-select: text;
     }
 
-    /* 印刷時はスケール・背景・ツールバーを完全解除しA4縦1枚に厳密出力（スマホ印刷の強制余白にも対応） */
+    /* 印刷時はスケール・背景・ツールバーを完全解除しA4縦1枚に厳密出力 */
     @media print {
       html, body {
         width: 793px !important;
@@ -2593,7 +2751,6 @@
         break-inside: avoid !important;
       }
 
-      /* Androidスマホ・タブレット印刷時：OS標準余白やプリンター余白が入ってもA4縦1枚に収める */
       body.mobile-device #workspace {
         width: 793px !important;
         height: 1045px !important;
@@ -2606,7 +2763,6 @@
         transform: scale(0.93) !important;
       }
 
-      /* iPhone / iPad (iOS WebKit) 印刷時：AirPrint強制マージン環境でも確実にA4縦1枚へ収める */
       body.ios-device #workspace {
         width: 794px !important;
         height: 1011px !important;
@@ -2672,7 +2828,6 @@
 
     /* =========================================================
        2. 上部テーブル（全幅 722px = 104 + 320 + 98 + 200）
-          外枠 1.5px solid #000 / 内罫線 1px solid #000
        ========================================================= */
     .top-grid {
       width: 100%;
@@ -2697,7 +2852,6 @@
     .no-r { border-right: none !important; }
     .no-b { border-bottom: none !important; }
 
-    /* 避難者内訳の2カラム整列（列幅固定） */
     .breakdown-line {
       display: grid;
       grid-template-columns: 156px 1fr;
@@ -2707,7 +2861,6 @@
       white-space: nowrap;
     }
 
-    /* 避難者内訳「約　人or%」の約〜人スペース拡張 */
     .breakdown-num-space {
       display: inline-block;
       width: 52px;
@@ -2723,7 +2876,6 @@
 
     /* =========================================================
        4. 下部評価エリア（全幅 722px = 左522px + スリット24px + 右176px）
-          flex: 1 で残り高さを過不足なく配分
        ========================================================= */
     .eval-container {
       width: 100%;
@@ -2735,7 +2887,6 @@
       line-height: 1.26;
     }
 
-    /* 3ブロック横並び（左522px ｜ スリット24px ｜ 右176px = 722px） */
     .eval-row {
       width: 100%;
       display: grid;
@@ -2743,7 +2894,6 @@
       align-items: stretch;
     }
 
-    /* ヘッダー行（高さ22px・薄緑背景 #d8ebd4） */
     .eval-header-row {
       height: 22px;
       flex-shrink: 0;
@@ -2765,13 +2915,11 @@
       font-size: 10px;
     }
 
-    /* 各評価セクション（flex-grow: 1 で特記事項が自然に伸縮し高さを完全同期） */
     .eval-sec-row {
       flex: 1 1 auto;
       min-height: 0;
     }
 
-    /* 左ブロック（幅522px：項目104px ＋ 確認項目418px） */
     .sec-left-box {
       border-left: 1.5px solid #000;
       border-right: 1.5px solid #000;
@@ -2784,14 +2932,12 @@
       border-bottom: none;
     }
 
-    /* 左ブロック上段（項目名・選択肢群） */
     .sec-main-grid {
       display: grid;
       grid-template-columns: calc(104 / 522 * 100%) 1fr;
       flex-shrink: 0;
     }
 
-    /* 左ブロック下段（特記事項：flex: 1 で残り高さを吸収、最低28px） */
     .sec-note-grid {
       display: grid;
       grid-template-columns: calc(104 / 522 * 100%) 1fr;
@@ -2840,7 +2986,6 @@
       overflow: hidden;
     }
 
-    /* 中央の空白スリット（24px：罫線なし・右向き緑矢印を中央配置） */
     .slit-space {
       background-color: #ffffff;
       display: flex;
@@ -2848,7 +2993,6 @@
       justify-content: center;
     }
 
-    /* 右ブロック（幅176px：評価29px ＋ 評価基準147px） */
     .sec-right-box {
       border-left: 1.5px solid #000;
       border-right: 1.5px solid #000;
@@ -2890,7 +3034,6 @@
     /* =========================================================
        確認項目内の選択肢整列（white-space: nowrap 厳守）
        ========================================================= */
-    /* セクション(1): 2行目a/b/c均等配置・aとa1揃え・cとa2と4行目c揃え */
     .s1-line2 {
       display: grid;
       grid-template-columns: 122px 49px 49px 1fr;
@@ -2913,7 +3056,6 @@
       padding-right: 2px;
     }
 
-    /* セクション(2): 項目名112px ＋ 選択肢残り（b・d・eをセクション3の4行目d位置に統一） */
     .item-row-s2 {
       display: grid;
       grid-template-columns: 112px 1fr;
@@ -2930,7 +3072,6 @@
       grid-template-columns: 121px 86px 1fr;
     }
 
-    /* セクション(3): 項目名116px ＋ 選択肢残り（きっちり2行×6項目） */
     .item-row-s3 {
       display: grid;
       grid-template-columns: 116px 1fr;
@@ -2964,7 +3105,6 @@
       grid-template-columns: 118px 86px 1fr;
     }
 
-    /* セクション(4): 項目名116px ＋ 選択肢残り（b・d・eをセクション3の4行目d位置に統一） */
     .item-row-s4 {
       display: grid;
       grid-template-columns: 116px 1fr;
@@ -2993,7 +3133,6 @@
       letter-spacing: -0.3px;
     }
 
-    /* セクション(5): 15〜20番の整列・約〜人スペース拡張 */
     .item-row-s5 {
       display: grid;
       grid-template-columns: 134px 1fr;
@@ -3040,7 +3179,7 @@
     }
   </style>
 </head>
-<body>
+<body class="show-guides">
 
   <header id="toolbar">
     <div class="toolbar-inner">
@@ -3053,7 +3192,7 @@
             📄 印刷プレビュー
           </button>
         </div>
-        <span class="toolbar-title">災歯2-1 ラピッドアセスメントシート（入力チェック・優先度分析・オフライン完結）</span>
+        <span class="toolbar-title">【災歯2-1】かんたんJDATラピッドアセスメントシート入力支援ツール</span>
       </div>
 
       <!-- スマホ幅（768px以下）で自動表示される簡易バー -->
@@ -3094,7 +3233,7 @@
       </div>
 
       <div class="toolbar-right" id="toolbar-right-panel">
-        <div class="ink-color-group" title="入力文字・チェック・丸囲みの色を変更">
+        <div class="ink-color-group" title="基本の入力文字・チェック・丸囲みの色を変更">
           <span class="ink-label">記入色</span>
           <button type="button" class="ink-swatch active" data-ink="#000000" style="background-color: #000000;" onclick="setInkColor('#000000')" title="黒" aria-label="記入色を黒にする"></button>
           <button type="button" class="ink-swatch" data-ink="#1d4ed8" style="background-color: #1d4ed8;" onclick="setInkColor('#1d4ed8')" title="青（ボールペン色）" aria-label="記入色を青にする"></button>
@@ -3144,14 +3283,14 @@
 
         <button type="button" onclick="handlePrintClick()" class="btn-print" title="プリンターでA4縦1枚に印刷">
           <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M6 9V2h12v7M6 18H4a2 2 0 01-2-2v-5a2 2 0 012-2h16a2 2 0 012 2v5a2 2 0 01-2 2h-2M6 14h12v8H6v-8z"/>
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 9V2h12v7M6 18H4a2 2 0 01-2-2v-5a2 2 0 012-2h16a2 2 0 012 2v5a2 2 0 01-2 2h-2M6 14h12v8H6v-8z"></path>
           </svg>
           <span>印刷</span>
         </button>
 
         <button type="button" onclick="handlePdfExportClick()" class="btn-pdf" title="PDF出力方法を選択（テキスト選択可能PDF / 高精細画像PDF直接ダウンロード）">
           <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v12m0 0l-4-4m4 4l4-4M4 17v2a2 2 0 002 2h12a2 2 0 002-2v-2"/>
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v12m0 0l-4-4m4 4l4-4M4 17v2a2 2 0 002 2h12a2 2 0 002-2v-2"></path>
           </svg>
           <span>PDF出力</span>
         </button>
@@ -3163,13 +3302,27 @@
     </div>
   </header>
 
-  <!-- かんたん入力フォーム領域（Step A-2-1 基本3項目・印刷時は完全非表示） -->
+  <!-- テキスト範囲選択時に自動表示されるフローティング部分装飾バー（印刷時完全非表示） -->
+  <div id="rt-floating-bar" role="toolbar" aria-label="選択文字の装飾ツールバー">
+    <button type="button" id="rt-btn-bold" class="rt-btn rt-btn-bold" onclick="applyRichCommand('bold')" title="太字 (Ctrl+B)" aria-label="選択文字を太字にする">B</button>
+    <button type="button" id="rt-btn-underline" class="rt-btn rt-btn-underline" onclick="applyRichCommand('underline')" title="下線 (Ctrl+U)" aria-label="選択文字に下線を引く">U</button>
+    <span class="rt-sep" aria-hidden="true"></span>
+    <button type="button" class="rt-color-swatch active" data-rt-color="#000000" style="background-color: #000000;" onclick="applyRichColor('#000000')" title="選択文字を黒にする" aria-label="選択文字を黒にする"></button>
+    <button type="button" class="rt-color-swatch" data-rt-color="#1d4ed8" style="background-color: #1d4ed8;" onclick="applyRichColor('#1d4ed8')" title="選択文字を青にする" aria-label="選択文字を青にする"></button>
+    <button type="button" class="rt-color-swatch" data-rt-color="#dc2626" style="background-color: #dc2626;" onclick="applyRichColor('#dc2626')" title="選択文字を赤にする" aria-label="選択文字を赤にする"></button>
+    <button type="button" class="rt-color-swatch" data-rt-color="#15803d" style="background-color: #15803d;" onclick="applyRichColor('#15803d')" title="選択文字を緑にする" aria-label="選択文字を緑にする"></button>
+    <input type="color" id="rt-custom-color" class="rt-color-picker" value="#dc2626" title="選択文字を任意の色にする" aria-label="選択文字を任意の色にする">
+    <span class="rt-sep" aria-hidden="true"></span>
+    <button type="button" class="rt-btn rt-btn-clear" onclick="clearRichFormat()" title="選択文字の太字・下線・色変更を解除" aria-label="選択文字の装飾を解除">解除</button>
+  </div>
+
+  <!-- かんたん入力フォーム領域（印刷時は完全非表示） -->
   <section id="easy-form-container" aria-label="かんたん入力フォーム">
     <div class="ef-stack">
       <div class="ef-top-banner">
         <div>
           <div class="ef-top-banner-title">📝 かんたん入力フォーム（リアルタイム連動）</div>
-          <div class="ef-top-banner-sub">入力した文字は即座にA4印刷プレビュー画面へ自動縮小・反映されます。</div>
+          <div class="ef-top-banner-sub">入力した文字は即座にA4印刷プレビューへ自動縮小・反映されます（文字を選択すると太字・下線・色変更が可能）。</div>
         </div>
         <button type="button" class="ef-btn-preview" style="padding: 7px 12px; font-size: 12px;" onclick="setViewMode('sheet')">
           📄 プレビュー確認
@@ -3181,9 +3334,7 @@
           <div class="ef-auto-bar-title">⚡ 確認項目からの自動評価</div>
           <div class="ef-auto-bar-desc">確認項目を選ぶと評価（◎〜－）を自動判定します。手動で評価を選んだ箇所は上書きされず保護されます。</div>
         </div>
-        <button type="button" id="btn-auto-eval-toggle" class="ef-auto-toggle-btn on" onclick="toggleAutoEval()" aria-pressed="true">
-          自動評価: ON
-        </button>
+        <button type="button" id="btn-auto-eval-toggle" class="ef-auto-toggle-btn on" onclick="toggleAutoEval()" aria-pressed="true">自動評価: ON</button>
       </div>
 
       <nav class="ef-jump-nav" aria-label="フォーム内セクション移動">
@@ -3208,21 +3359,21 @@
 
         <div class="ef-row-2col">
           <div class="ef-field">
-            <label class="ef-label" for="ef-shelter-name">避難所等の名称</label>
-            <input type="text" id="ef-shelter-name" class="ef-input" data-ef-field="shelter_name" placeholder="例：〇〇市立中央小学校 体育館">
+            <label class="ef-label" onclick="document.getElementById('ef-shelter-name').focus()">避難所等の名称</label>
+            <div id="ef-shelter-name" contenteditable="true" role="textbox" aria-label="避難所等の名称" class="ef-input rich-editable ef-rich-single" data-ef-field="shelter_name" data-rich="single" data-placeholder="例：〇〇市立中央小学校 体育館"></div>
           </div>
           <div class="ef-field">
-            <label class="ef-label" for="ef-municipality">立地する市町村名</label>
-            <input type="text" id="ef-municipality" class="ef-input" data-ef-field="municipality" placeholder="例：〇〇市">
+            <label class="ef-label" onclick="document.getElementById('ef-municipality').focus()">立地する市町村名</label>
+            <div id="ef-municipality" contenteditable="true" role="textbox" aria-label="立地する市町村名" class="ef-input rich-editable ef-rich-single" data-ef-field="municipality" data-rich="single" data-placeholder="例：〇〇市"></div>
           </div>
         </div>
 
         <div class="ef-field">
           <div class="ef-label-row">
-            <label class="ef-label" for="ef-shelter-contact">避難所等の連絡先</label>
+            <label class="ef-label" onclick="document.getElementById('ef-shelter-contact').focus()">避難所等の連絡先</label>
             <span class="ef-hint">※ 必要時担当者氏名も記載</span>
           </div>
-          <textarea id="ef-shelter-contact" rows="2" class="ef-textarea" data-ef-field="shelter_contact" placeholder="例：090-1234-5678（担当：山田 太郎）"></textarea>
+          <div id="ef-shelter-contact" contenteditable="true" role="textbox" aria-multiline="true" aria-label="避難所等の連絡先" class="ef-textarea rich-editable ef-rich-multi" data-ef-field="shelter_contact" data-rich="multi" data-placeholder="例：090-1234-5678（担当：山田 太郎）"></div>
         </div>
 
         <div class="ef-field">
@@ -3257,8 +3408,8 @@
           <span class="ef-label">評価時間</span>
           <div class="ef-time-row">
             <div class="ef-seg-group" role="group" aria-label="AM・PM選択">
-              <button type="button" class="ef-seg-btn" data-ef-group="ampm" data-ef-val="AM">AM</button>
-              <button type="button" class="ef-seg-btn" data-ef-group="ampm" data-ef-val="PM">PM</button>
+              <button type="button" class="ef-seg-btn" data-ef-group="ampm" data-ef-val="AM" aria-pressed="false">AM</button>
+              <button type="button" class="ef-seg-btn" data-ef-group="ampm" data-ef-val="PM" aria-pressed="false">PM</button>
             </div>
             <div class="ef-time-inputs">
               <input type="text" inputmode="numeric" class="ef-input" data-ef-field="eval_hour" placeholder="10" aria-label="評価時">
@@ -3318,9 +3469,9 @@
                   <input type="text" inputmode="numeric" class="ef-input" data-ef-field="bd_a_num" placeholder="数値" aria-label="a 乳幼児の数値">
                 </div>
                 <div class="ef-seg-3" role="group" aria-label="a 乳幼児の単位・不明">
-                  <button type="button" class="ef-seg-btn" data-ef-group="bd_a_unit" data-ef-val="人">人</button>
-                  <button type="button" class="ef-seg-btn" data-ef-group="bd_a_unit" data-ef-val="%">%</button>
-                  <button type="button" class="ef-seg-btn" data-ef-group="bd_a_unit" data-ef-val="不明">不明</button>
+                  <button type="button" class="ef-seg-btn" data-ef-group="bd_a_unit" data-ef-val="人" aria-pressed="false">人</button>
+                  <button type="button" class="ef-seg-btn" data-ef-group="bd_a_unit" data-ef-val="%" aria-pressed="false">%</button>
+                  <button type="button" class="ef-seg-btn" data-ef-group="bd_a_unit" data-ef-val="不明" aria-pressed="false">不明</button>
                 </div>
               </div>
             </div>
@@ -3339,9 +3490,9 @@
                   <input type="text" inputmode="numeric" class="ef-input" data-ef-field="bd_b_num" placeholder="数値" aria-label="b 妊婦の数値">
                 </div>
                 <div class="ef-seg-3" role="group" aria-label="b 妊婦の単位・不明">
-                  <button type="button" class="ef-seg-btn" data-ef-group="bd_b_unit" data-ef-val="人">人</button>
-                  <button type="button" class="ef-seg-btn" data-ef-group="bd_b_unit" data-ef-val="%">%</button>
-                  <button type="button" class="ef-seg-btn" data-ef-group="bd_b_unit" data-ef-val="不明">不明</button>
+                  <button type="button" class="ef-seg-btn" data-ef-group="bd_b_unit" data-ef-val="人" aria-pressed="false">人</button>
+                  <button type="button" class="ef-seg-btn" data-ef-group="bd_b_unit" data-ef-val="%" aria-pressed="false">%</button>
+                  <button type="button" class="ef-seg-btn" data-ef-group="bd_b_unit" data-ef-val="不明" aria-pressed="false">不明</button>
                 </div>
               </div>
             </div>
@@ -3360,9 +3511,9 @@
                   <input type="text" inputmode="numeric" class="ef-input" data-ef-field="bd_c_num" placeholder="数値" aria-label="c 高齢者の数値">
                 </div>
                 <div class="ef-seg-3" role="group" aria-label="c 高齢者の単位・不明">
-                  <button type="button" class="ef-seg-btn" data-ef-group="bd_c_unit" data-ef-val="人">人</button>
-                  <button type="button" class="ef-seg-btn" data-ef-group="bd_c_unit" data-ef-val="%">%</button>
-                  <button type="button" class="ef-seg-btn" data-ef-group="bd_c_unit" data-ef-val="不明">不明</button>
+                  <button type="button" class="ef-seg-btn" data-ef-group="bd_c_unit" data-ef-val="人" aria-pressed="false">人</button>
+                  <button type="button" class="ef-seg-btn" data-ef-group="bd_c_unit" data-ef-val="%" aria-pressed="false">%</button>
+                  <button type="button" class="ef-seg-btn" data-ef-group="bd_c_unit" data-ef-val="不明" aria-pressed="false">不明</button>
                 </div>
               </div>
             </div>
@@ -3381,9 +3532,9 @@
                   <input type="text" inputmode="numeric" class="ef-input" data-ef-field="bd_d_num" placeholder="数値" aria-label="d 障がい児者・要介護者の数値">
                 </div>
                 <div class="ef-seg-3" role="group" aria-label="d 障がい児者・要介護者の単位・不明">
-                  <button type="button" class="ef-seg-btn" data-ef-group="bd_d_unit" data-ef-val="人">人</button>
-                  <button type="button" class="ef-seg-btn" data-ef-group="bd_d_unit" data-ef-val="%">%</button>
-                  <button type="button" class="ef-seg-btn" data-ef-group="bd_d_unit" data-ef-val="不明">不明</button>
+                  <button type="button" class="ef-seg-btn" data-ef-group="bd_d_unit" data-ef-val="人" aria-pressed="false">人</button>
+                  <button type="button" class="ef-seg-btn" data-ef-group="bd_d_unit" data-ef-val="%" aria-pressed="false">%</button>
+                  <button type="button" class="ef-seg-btn" data-ef-group="bd_d_unit" data-ef-val="不明" aria-pressed="false">不明</button>
                 </div>
               </div>
             </div>
@@ -3423,7 +3574,7 @@
                 <span>責任者等からの聞き取り</span>
               </button>
               <div class="ef-chk-sub">
-                <input type="text" class="ef-input" data-ef-field="info_manager" placeholder="役職や氏名（例：避難所運営責任者 佐藤）" aria-label="責任者等の役職や氏名">
+                <div contenteditable="true" role="textbox" class="ef-input rich-editable ef-rich-single" data-ef-field="info_manager" data-rich="single" data-placeholder="役職や氏名（例：避難所運営責任者 佐藤）" aria-label="責任者等の役職や氏名"></div>
               </div>
             </div>
 
@@ -3462,7 +3613,7 @@
                 <span>その他</span>
               </button>
               <div class="ef-chk-sub">
-                <input type="text" class="ef-input" data-ef-field="info_other" placeholder="その他の収集方法を入力" aria-label="その他の情報収集法">
+                <div contenteditable="true" role="textbox" class="ef-input rich-editable ef-rich-single" data-ef-field="info_other" data-rich="single" data-placeholder="その他の収集方法を入力" aria-label="その他の情報収集法"></div>
               </div>
             </div>
           </div>
@@ -3472,31 +3623,31 @@
 
         <div class="ef-row-2col">
           <div class="ef-field">
-            <label class="ef-label" for="ef-author-name">記載者 氏名</label>
-            <input type="text" id="ef-author-name" class="ef-input" data-ef-field="author_name" placeholder="例：歯科 健一">
+            <label class="ef-label" onclick="document.getElementById('ef-author-name').focus()">記載者 氏名</label>
+            <div id="ef-author-name" contenteditable="true" role="textbox" aria-label="記載者 氏名" class="ef-input rich-editable ef-rich-single" data-ef-field="author_name" data-rich="single" data-placeholder="例：歯科 健一"></div>
           </div>
           <div class="ef-field">
-            <label class="ef-label" for="ef-author-org">記載者 所属</label>
-            <input type="text" id="ef-author-org" class="ef-input" data-ef-field="author_org" placeholder="例：〇〇県歯科医師会 JDAT">
+            <label class="ef-label" onclick="document.getElementById('ef-author-org').focus()">記載者 所属</label>
+            <div id="ef-author-org" contenteditable="true" role="textbox" aria-label="記載者 所属" class="ef-input rich-editable ef-rich-single" data-ef-field="author_org" data-rich="single" data-placeholder="例：〇〇県歯科医師会 JDAT"></div>
           </div>
         </div>
 
         <div class="ef-field">
           <span class="ef-label">記載者 職種</span>
           <div class="ef-role-grid" role="group" aria-label="記載者職種">
-            <button type="button" class="ef-role-btn" data-ef-group="author_role" data-ef-val="1">1 歯科医師</button>
-            <button type="button" class="ef-role-btn" data-ef-group="author_role" data-ef-val="2">2 歯科衛生士</button>
-            <button type="button" class="ef-role-btn" data-ef-group="author_role" data-ef-val="3">3 その他</button>
+            <button type="button" class="ef-role-btn" data-ef-group="author_role" data-ef-val="1" aria-pressed="false">1 歯科医師</button>
+            <button type="button" class="ef-role-btn" data-ef-group="author_role" data-ef-val="2" aria-pressed="false">2 歯科衛生士</button>
+            <button type="button" class="ef-role-btn" data-ef-group="author_role" data-ef-val="3" aria-pressed="false">3 その他</button>
           </div>
-          <input type="text" class="ef-input" style="margin-top: 4px;" data-ef-field="author_role_other" placeholder="「3 その他」の場合の職種名を入力" aria-label="その他の職種名">
+          <div contenteditable="true" role="textbox" class="ef-input rich-editable ef-rich-single" style="margin-top: 4px;" data-ef-field="author_role_other" data-rich="single" data-placeholder="「3 その他」の場合の職種名を入力" aria-label="その他の職種名"></div>
         </div>
 
         <div class="ef-field">
           <div class="ef-label-row">
-            <label class="ef-label" for="ef-author-contact">記載者 連絡先</label>
+            <label class="ef-label" onclick="document.getElementById('ef-author-contact').focus()">記載者 連絡先</label>
             <span class="ef-hint">※ 携帯電話等</span>
           </div>
-          <textarea id="ef-author-contact" rows="2" class="ef-textarea" style="min-height: 54px;" data-ef-field="author_contact" placeholder="例：080-9876-5432"></textarea>
+          <div id="ef-author-contact" contenteditable="true" role="textbox" aria-multiline="true" aria-label="記載者 連絡先" class="ef-textarea rich-editable ef-rich-multi" style="min-height: 54px;" data-ef-field="author_contact" data-rich="multi" data-placeholder="例：080-9876-5432"></div>
         </div>
       </div>
 
@@ -3512,28 +3663,28 @@
         <div class="ef-q-block">
           <div class="ef-q-title">1. 受診可能な近隣の歯科診療所・歯科救護所・仮設歯科診療所等</div>
           <div class="ef-opt-grid cols-3" role="group" aria-label="1. 受診可能な近隣の歯科診療所等">
-            <button type="button" class="ef-opt-btn" data-ef-group="q1" data-ef-val="a">a ある</button>
-            <button type="button" class="ef-opt-btn" data-ef-group="q1" data-ef-val="b">b ない</button>
-            <button type="button" class="ef-opt-btn" data-ef-group="q1" data-ef-val="c">c 不明</button>
+            <button type="button" class="ef-opt-btn" data-ef-group="q1" data-ef-val="a" aria-pressed="false">a ある</button>
+            <button type="button" class="ef-opt-btn" data-ef-group="q1" data-ef-val="b" aria-pressed="false">b ない</button>
+            <button type="button" class="ef-opt-btn" data-ef-group="q1" data-ef-val="c" aria-pressed="false">c 不明</button>
           </div>
         </div>
 
         <div class="ef-q-block">
           <div class="ef-q-title">2. 巡回歯科チームの訪問</div>
           <div class="ef-opt-grid" role="group" aria-label="2. 巡回歯科チームの訪問">
-            <button type="button" class="ef-opt-btn" data-ef-group="q2" data-ef-val="a1">a1 ある（定期的）</button>
-            <button type="button" class="ef-opt-btn" data-ef-group="q2" data-ef-val="a2">a2 ある（不定期）</button>
-            <button type="button" class="ef-opt-btn" data-ef-group="q2" data-ef-val="b">b ない</button>
-            <button type="button" class="ef-opt-btn" data-ef-group="q2" data-ef-val="c">c 不明</button>
+            <button type="button" class="ef-opt-btn" data-ef-group="q2" data-ef-val="a1" aria-pressed="false">a1 ある（定期的）</button>
+            <button type="button" class="ef-opt-btn" data-ef-group="q2" data-ef-val="a2" aria-pressed="false">a2 ある（不定期）</button>
+            <button type="button" class="ef-opt-btn" data-ef-group="q2" data-ef-val="b" aria-pressed="false">b ない</button>
+            <button type="button" class="ef-opt-btn" data-ef-group="q2" data-ef-val="c" aria-pressed="false">c 不明</button>
           </div>
         </div>
 
         <div class="ef-field">
           <div class="ef-label-row">
-            <label class="ef-label" for="ef-note-s1">特記事項（１）</label>
+            <label class="ef-label" onclick="document.getElementById('ef-note-s1').focus()">特記事項（１）</label>
             <span class="ef-hint">※ 診療所・救護所名や時間、チームの内容や頻度など</span>
           </div>
-          <textarea id="ef-note-s1" rows="2" class="ef-textarea" data-ef-field="note_s1" placeholder="例：近隣の〇〇歯科医院は午前のみ診療再開。巡回歯科チームは週2回訪問予定。"></textarea>
+          <div id="ef-note-s1" contenteditable="true" role="textbox" aria-multiline="true" aria-label="特記事項（１）" class="ef-textarea rich-editable ef-rich-multi" data-ef-field="note_s1" data-rich="multi" data-placeholder="例：近隣の〇〇歯科医院は午前のみ診療再開。巡回歯科チームは週2回訪問予定。"></div>
         </div>
 
         <div class="ef-eval-box">
@@ -3548,11 +3699,11 @@
             基準参考：◎ほぼいつでも可能 ／ ○3日に1回は可能 ／ △週に1回以下・困難 ／ ×不可能 ／ －不明
           </div>
           <div class="ef-eval-bar" role="group" aria-label="評価（セクション1）">
-            <button type="button" class="ef-eval-btn" data-ef-group="eval_s1" data-ef-val="◎">◎</button>
-            <button type="button" class="ef-eval-btn" data-ef-group="eval_s1" data-ef-val="○">○</button>
-            <button type="button" class="ef-eval-btn" data-ef-group="eval_s1" data-ef-val="△">△</button>
-            <button type="button" class="ef-eval-btn" data-ef-group="eval_s1" data-ef-val="×">×</button>
-            <button type="button" class="ef-eval-btn" data-ef-group="eval_s1" data-ef-val="－">－</button>
+            <button type="button" class="ef-eval-btn" data-ef-group="eval_s1" data-ef-val="◎" aria-pressed="false">◎</button>
+            <button type="button" class="ef-eval-btn" data-ef-group="eval_s1" data-ef-val="○" aria-pressed="false">○</button>
+            <button type="button" class="ef-eval-btn" data-ef-group="eval_s1" data-ef-val="△" aria-pressed="false">△</button>
+            <button type="button" class="ef-eval-btn" data-ef-group="eval_s1" data-ef-val="×" aria-pressed="false">×</button>
+            <button type="button" class="ef-eval-btn" data-ef-group="eval_s1" data-ef-val="－" aria-pressed="false">－</button>
           </div>
         </div>
       </div>
@@ -3569,31 +3720,31 @@
         <div class="ef-q-block">
           <div class="ef-q-title">3. 歯磨き用の水</div>
           <div class="ef-opt-grid" role="group" aria-label="3. 歯磨き用の水">
-            <button type="button" class="ef-opt-btn" data-ef-group="q3" data-ef-val="a">a 充分足りている</button>
-            <button type="button" class="ef-opt-btn" data-ef-group="q3" data-ef-val="b">b まあまあ足りている</button>
-            <button type="button" class="ef-opt-btn" data-ef-group="q3" data-ef-val="c">c やや足りない</button>
-            <button type="button" class="ef-opt-btn" data-ef-group="q3" data-ef-val="d">d 補充が必要</button>
-            <button type="button" class="ef-opt-btn" data-ef-group="q3" data-ef-val="e">e 不明</button>
+            <button type="button" class="ef-opt-btn" data-ef-group="q3" data-ef-val="a" aria-pressed="false">a 充分足りている</button>
+            <button type="button" class="ef-opt-btn" data-ef-group="q3" data-ef-val="b" aria-pressed="false">b まあまあ足りている</button>
+            <button type="button" class="ef-opt-btn" data-ef-group="q3" data-ef-val="c" aria-pressed="false">c やや足りない</button>
+            <button type="button" class="ef-opt-btn" data-ef-group="q3" data-ef-val="d" aria-pressed="false">d 補充が必要</button>
+            <button type="button" class="ef-opt-btn" data-ef-group="q3" data-ef-val="e" aria-pressed="false">e 不明</button>
           </div>
         </div>
 
         <div class="ef-q-block">
           <div class="ef-q-title">4. 歯磨き等の場所</div>
           <div class="ef-opt-grid" role="group" aria-label="4. 歯磨き等の場所">
-            <button type="button" class="ef-opt-btn" data-ef-group="q4" data-ef-val="a">a 充分足りている</button>
-            <button type="button" class="ef-opt-btn" data-ef-group="q4" data-ef-val="b">b まあまあ足りている</button>
-            <button type="button" class="ef-opt-btn" data-ef-group="q4" data-ef-val="c">c やや足りない</button>
-            <button type="button" class="ef-opt-btn" data-ef-group="q4" data-ef-val="d">d 補充が必要</button>
-            <button type="button" class="ef-opt-btn" data-ef-group="q4" data-ef-val="e">e 不明</button>
+            <button type="button" class="ef-opt-btn" data-ef-group="q4" data-ef-val="a" aria-pressed="false">a 充分足りている</button>
+            <button type="button" class="ef-opt-btn" data-ef-group="q4" data-ef-val="b" aria-pressed="false">b まあまあ足りている</button>
+            <button type="button" class="ef-opt-btn" data-ef-group="q4" data-ef-val="c" aria-pressed="false">c やや足りない</button>
+            <button type="button" class="ef-opt-btn" data-ef-group="q4" data-ef-val="d" aria-pressed="false">d 補充が必要</button>
+            <button type="button" class="ef-opt-btn" data-ef-group="q4" data-ef-val="e" aria-pressed="false">e 不明</button>
           </div>
         </div>
 
         <div class="ef-field">
           <div class="ef-label-row">
-            <label class="ef-label" for="ef-note-s2">特記事項（２）</label>
+            <label class="ef-label" onclick="document.getElementById('ef-note-s2').focus()">特記事項（２）</label>
             <span class="ef-hint">※ 不足状況などの詳細</span>
           </div>
-          <textarea id="ef-note-s2" rows="2" class="ef-textarea" data-ef-field="note_s2" placeholder="例：断水は一部復旧したが、洗面台が混み合い高齢者が使いにくい状況。"></textarea>
+          <div id="ef-note-s2" contenteditable="true" role="textbox" aria-multiline="true" aria-label="特記事項（２）" class="ef-textarea rich-editable ef-rich-multi" data-ef-field="note_s2" data-rich="multi" data-placeholder="例：断水は一部復旧したが、洗面台が混み合い高齢者が使いにくい状況。"></div>
         </div>
 
         <div class="ef-eval-box">
@@ -3608,11 +3759,11 @@
             基準参考：◎不自由ない ／ ○おおむねあるが制限あり ／ △特定用途・短時間のみ ／ ×ない・使えない ／ －不明
           </div>
           <div class="ef-eval-bar" role="group" aria-label="評価（セクション2）">
-            <button type="button" class="ef-eval-btn" data-ef-group="eval_s2" data-ef-val="◎">◎</button>
-            <button type="button" class="ef-eval-btn" data-ef-group="eval_s2" data-ef-val="○">○</button>
-            <button type="button" class="ef-eval-btn" data-ef-group="eval_s2" data-ef-val="△">△</button>
-            <button type="button" class="ef-eval-btn" data-ef-group="eval_s2" data-ef-val="×">×</button>
-            <button type="button" class="ef-eval-btn" data-ef-group="eval_s2" data-ef-val="－">－</button>
+            <button type="button" class="ef-eval-btn" data-ef-group="eval_s2" data-ef-val="◎" aria-pressed="false">◎</button>
+            <button type="button" class="ef-eval-btn" data-ef-group="eval_s2" data-ef-val="○" aria-pressed="false">○</button>
+            <button type="button" class="ef-eval-btn" data-ef-group="eval_s2" data-ef-val="△" aria-pressed="false">△</button>
+            <button type="button" class="ef-eval-btn" data-ef-group="eval_s2" data-ef-val="×" aria-pressed="false">×</button>
+            <button type="button" class="ef-eval-btn" data-ef-group="eval_s2" data-ef-val="－" aria-pressed="false">－</button>
           </div>
         </div>
       </div>
@@ -3630,78 +3781,78 @@
         <div class="ef-q-block">
           <div class="ef-q-title">5. 歯ブラシ（成人用）</div>
           <div class="ef-opt-grid" role="group" aria-label="5. 歯ブラシ（成人用）">
-            <button type="button" class="ef-opt-btn" data-ef-group="q5" data-ef-val="a">a 充分足りている</button>
-            <button type="button" class="ef-opt-btn" data-ef-group="q5" data-ef-val="b">b まあまあ足りている</button>
-            <button type="button" class="ef-opt-btn" data-ef-group="q5" data-ef-val="c">c やや足りない</button>
-            <button type="button" class="ef-opt-btn" data-ef-group="q5" data-ef-val="d">d 補充が必要</button>
-            <button type="button" class="ef-opt-btn" data-ef-group="q5" data-ef-val="e">e 不明</button>
+            <button type="button" class="ef-opt-btn" data-ef-group="q5" data-ef-val="a" aria-pressed="false">a 充分足りている</button>
+            <button type="button" class="ef-opt-btn" data-ef-group="q5" data-ef-val="b" aria-pressed="false">b まあまあ足りている</button>
+            <button type="button" class="ef-opt-btn" data-ef-group="q5" data-ef-val="c" aria-pressed="false">c やや足りない</button>
+            <button type="button" class="ef-opt-btn" data-ef-group="q5" data-ef-val="d" aria-pressed="false">d 補充が必要</button>
+            <button type="button" class="ef-opt-btn" data-ef-group="q5" data-ef-val="e" aria-pressed="false">e 不明</button>
           </div>
         </div>
 
         <div class="ef-q-block">
           <div class="ef-q-title">6. 歯ブラシ（乳幼児用）</div>
           <div class="ef-opt-grid" role="group" aria-label="6. 歯ブラシ（乳幼児用）">
-            <button type="button" class="ef-opt-btn" data-ef-group="q6" data-ef-val="a">a 充分足りている</button>
-            <button type="button" class="ef-opt-btn" data-ef-group="q6" data-ef-val="b">b まあまあ足りている</button>
-            <button type="button" class="ef-opt-btn" data-ef-group="q6" data-ef-val="c">c やや足りない</button>
-            <button type="button" class="ef-opt-btn" data-ef-group="q6" data-ef-val="d">d 補充が必要</button>
-            <button type="button" class="ef-opt-btn" data-ef-group="q6" data-ef-val="e">e 不明</button>
-            <button type="button" class="ef-opt-btn" data-ef-group="q6" data-ef-val="x">x 不要</button>
+            <button type="button" class="ef-opt-btn" data-ef-group="q6" data-ef-val="a" aria-pressed="false">a 充分足りている</button>
+            <button type="button" class="ef-opt-btn" data-ef-group="q6" data-ef-val="b" aria-pressed="false">b まあまあ足りている</button>
+            <button type="button" class="ef-opt-btn" data-ef-group="q6" data-ef-val="c" aria-pressed="false">c やや足りない</button>
+            <button type="button" class="ef-opt-btn" data-ef-group="q6" data-ef-val="d" aria-pressed="false">d 補充が必要</button>
+            <button type="button" class="ef-opt-btn" data-ef-group="q6" data-ef-val="e" aria-pressed="false">e 不明</button>
+            <button type="button" class="ef-opt-btn" data-ef-group="q6" data-ef-val="x" aria-pressed="false">x 不要</button>
           </div>
         </div>
 
         <div class="ef-q-block">
           <div class="ef-q-title">7. 歯磨き剤</div>
           <div class="ef-opt-grid" role="group" aria-label="7. 歯磨き剤">
-            <button type="button" class="ef-opt-btn" data-ef-group="q7" data-ef-val="a">a 充分足りている</button>
-            <button type="button" class="ef-opt-btn" data-ef-group="q7" data-ef-val="b">b まあまあ足りている</button>
-            <button type="button" class="ef-opt-btn" data-ef-group="q7" data-ef-val="c">c やや足りない</button>
-            <button type="button" class="ef-opt-btn" data-ef-group="q7" data-ef-val="d">d 補充が必要</button>
-            <button type="button" class="ef-opt-btn" data-ef-group="q7" data-ef-val="e">e 不明</button>
+            <button type="button" class="ef-opt-btn" data-ef-group="q7" data-ef-val="a" aria-pressed="false">a 充分足りている</button>
+            <button type="button" class="ef-opt-btn" data-ef-group="q7" data-ef-val="b" aria-pressed="false">b まあまあ足りている</button>
+            <button type="button" class="ef-opt-btn" data-ef-group="q7" data-ef-val="c" aria-pressed="false">c やや足りない</button>
+            <button type="button" class="ef-opt-btn" data-ef-group="q7" data-ef-val="d" aria-pressed="false">d 補充が必要</button>
+            <button type="button" class="ef-opt-btn" data-ef-group="q7" data-ef-val="e" aria-pressed="false">e 不明</button>
           </div>
         </div>
 
         <div class="ef-q-block">
           <div class="ef-q-title">8. うがい用コップ</div>
           <div class="ef-opt-grid" role="group" aria-label="8. うがい用コップ">
-            <button type="button" class="ef-opt-btn" data-ef-group="q8" data-ef-val="a">a 充分足りている</button>
-            <button type="button" class="ef-opt-btn" data-ef-group="q8" data-ef-val="b">b まあまあ足りている</button>
-            <button type="button" class="ef-opt-btn" data-ef-group="q8" data-ef-val="c">c やや足りない</button>
-            <button type="button" class="ef-opt-btn" data-ef-group="q8" data-ef-val="d">d 補充が必要</button>
-            <button type="button" class="ef-opt-btn" data-ef-group="q8" data-ef-val="e">e 不明</button>
+            <button type="button" class="ef-opt-btn" data-ef-group="q8" data-ef-val="a" aria-pressed="false">a 充分足りている</button>
+            <button type="button" class="ef-opt-btn" data-ef-group="q8" data-ef-val="b" aria-pressed="false">b まあまあ足りている</button>
+            <button type="button" class="ef-opt-btn" data-ef-group="q8" data-ef-val="c" aria-pressed="false">c やや足りない</button>
+            <button type="button" class="ef-opt-btn" data-ef-group="q8" data-ef-val="d" aria-pressed="false">d 補充が必要</button>
+            <button type="button" class="ef-opt-btn" data-ef-group="q8" data-ef-val="e" aria-pressed="false">e 不明</button>
           </div>
         </div>
 
         <div class="ef-q-block">
           <div class="ef-q-title">9. 義歯洗浄剤</div>
           <div class="ef-opt-grid" role="group" aria-label="9. 義歯洗浄剤">
-            <button type="button" class="ef-opt-btn" data-ef-group="q9" data-ef-val="a">a 充分足りている</button>
-            <button type="button" class="ef-opt-btn" data-ef-group="q9" data-ef-val="b">b まあまあ足りている</button>
-            <button type="button" class="ef-opt-btn" data-ef-group="q9" data-ef-val="c">c やや足りない</button>
-            <button type="button" class="ef-opt-btn" data-ef-group="q9" data-ef-val="d">d 補充が必要</button>
-            <button type="button" class="ef-opt-btn" data-ef-group="q9" data-ef-val="e">e 不明</button>
-            <button type="button" class="ef-opt-btn" data-ef-group="q9" data-ef-val="x">x 不要</button>
+            <button type="button" class="ef-opt-btn" data-ef-group="q9" data-ef-val="a" aria-pressed="false">a 充分足りている</button>
+            <button type="button" class="ef-opt-btn" data-ef-group="q9" data-ef-val="b" aria-pressed="false">b まあまあ足りている</button>
+            <button type="button" class="ef-opt-btn" data-ef-group="q9" data-ef-val="c" aria-pressed="false">c やや足りない</button>
+            <button type="button" class="ef-opt-btn" data-ef-group="q9" data-ef-val="d" aria-pressed="false">d 補充が必要</button>
+            <button type="button" class="ef-opt-btn" data-ef-group="q9" data-ef-val="e" aria-pressed="false">e 不明</button>
+            <button type="button" class="ef-opt-btn" data-ef-group="q9" data-ef-val="x" aria-pressed="false">x 不要</button>
           </div>
         </div>
 
         <div class="ef-q-block">
           <div class="ef-q-title">10. 義歯ケース</div>
           <div class="ef-opt-grid" role="group" aria-label="10. 義歯ケース">
-            <button type="button" class="ef-opt-btn" data-ef-group="q10" data-ef-val="a">a 充分足りている</button>
-            <button type="button" class="ef-opt-btn" data-ef-group="q10" data-ef-val="b">b まあまあ足りている</button>
-            <button type="button" class="ef-opt-btn" data-ef-group="q10" data-ef-val="c">c やや足りない</button>
-            <button type="button" class="ef-opt-btn" data-ef-group="q10" data-ef-val="d">d 補充が必要</button>
-            <button type="button" class="ef-opt-btn" data-ef-group="q10" data-ef-val="e">e 不明</button>
-            <button type="button" class="ef-opt-btn" data-ef-group="q10" data-ef-val="x">x 不要</button>
+            <button type="button" class="ef-opt-btn" data-ef-group="q10" data-ef-val="a" aria-pressed="false">a 充分足りている</button>
+            <button type="button" class="ef-opt-btn" data-ef-group="q10" data-ef-val="b" aria-pressed="false">b まあまあ足りている</button>
+            <button type="button" class="ef-opt-btn" data-ef-group="q10" data-ef-val="c" aria-pressed="false">c やや足りない</button>
+            <button type="button" class="ef-opt-btn" data-ef-group="q10" data-ef-val="d" aria-pressed="false">d 補充が必要</button>
+            <button type="button" class="ef-opt-btn" data-ef-group="q10" data-ef-val="e" aria-pressed="false">e 不明</button>
+            <button type="button" class="ef-opt-btn" data-ef-group="q10" data-ef-val="x" aria-pressed="false">x 不要</button>
           </div>
         </div>
 
         <div class="ef-field">
           <div class="ef-label-row">
-            <label class="ef-label" for="ef-note-s3">特記事項（３）</label>
+            <label class="ef-label" onclick="document.getElementById('ef-note-s3').focus()">特記事項（３）</label>
             <span class="ef-hint">※ 不足物品の必要概数や、補充した場合の情報</span>
           </div>
-          <textarea id="ef-note-s3" rows="2" class="ef-textarea" data-ef-field="note_s3" placeholder="例：義歯洗浄剤・義歯ケース各30個、乳幼児用歯ブラシ15本が不足。"></textarea>
+          <div id="ef-note-s3" contenteditable="true" role="textbox" aria-multiline="true" aria-label="特記事項（３）" class="ef-textarea rich-editable ef-rich-multi" data-ef-field="note_s3" data-rich="multi" data-placeholder="例：義歯洗浄剤・義歯ケース各30個、乳幼児用歯ブラシ15本が不足。"></div>
         </div>
 
         <div class="ef-eval-box">
@@ -3716,11 +3867,11 @@
             基準参考（避難者数に対する割合）：◎90％以上 ／ ○70～90％ ／ △40～70％ ／ ×40％以下 ／ －不明
           </div>
           <div class="ef-eval-bar" role="group" aria-label="評価（セクション3）">
-            <button type="button" class="ef-eval-btn" data-ef-group="eval_s3" data-ef-val="◎">◎</button>
-            <button type="button" class="ef-eval-btn" data-ef-group="eval_s3" data-ef-val="○">○</button>
-            <button type="button" class="ef-eval-btn" data-ef-group="eval_s3" data-ef-val="△">△</button>
-            <button type="button" class="ef-eval-btn" data-ef-group="eval_s3" data-ef-val="×">×</button>
-            <button type="button" class="ef-eval-btn" data-ef-group="eval_s3" data-ef-val="－">－</button>
+            <button type="button" class="ef-eval-btn" data-ef-group="eval_s3" data-ef-val="◎" aria-pressed="false">◎</button>
+            <button type="button" class="ef-eval-btn" data-ef-group="eval_s3" data-ef-val="○" aria-pressed="false">○</button>
+            <button type="button" class="ef-eval-btn" data-ef-group="eval_s3" data-ef-val="△" aria-pressed="false">△</button>
+            <button type="button" class="ef-eval-btn" data-ef-group="eval_s3" data-ef-val="×" aria-pressed="false">×</button>
+            <button type="button" class="ef-eval-btn" data-ef-group="eval_s3" data-ef-val="－" aria-pressed="false">－</button>
           </div>
         </div>
       </div>
@@ -3738,52 +3889,52 @@
         <div class="ef-q-block">
           <div class="ef-q-title">11. 歯みがき</div>
           <div class="ef-opt-grid" role="group" aria-label="11. 歯みがき">
-            <button type="button" class="ef-opt-btn" data-ef-group="q11" data-ef-val="a">a. 概ねしている</button>
-            <button type="button" class="ef-opt-btn" data-ef-group="q11" data-ef-val="b">b. まあまあしている</button>
-            <button type="button" class="ef-opt-btn" data-ef-group="q11" data-ef-val="c">c. あまりしていない</button>
-            <button type="button" class="ef-opt-btn" data-ef-group="q11" data-ef-val="d">d. ほぼしてない</button>
-            <button type="button" class="ef-opt-btn" data-ef-group="q11" data-ef-val="e">e. 不明</button>
+            <button type="button" class="ef-opt-btn" data-ef-group="q11" data-ef-val="a" aria-pressed="false">a. 概ねしている</button>
+            <button type="button" class="ef-opt-btn" data-ef-group="q11" data-ef-val="b" aria-pressed="false">b. まあまあしている</button>
+            <button type="button" class="ef-opt-btn" data-ef-group="q11" data-ef-val="c" aria-pressed="false">c. あまりしていない</button>
+            <button type="button" class="ef-opt-btn" data-ef-group="q11" data-ef-val="d" aria-pressed="false">d. ほぼしてない</button>
+            <button type="button" class="ef-opt-btn" data-ef-group="q11" data-ef-val="e" aria-pressed="false">e. 不明</button>
           </div>
         </div>
 
         <div class="ef-q-block">
           <div class="ef-q-title">12. 義歯清掃</div>
           <div class="ef-opt-grid" role="group" aria-label="12. 義歯清掃">
-            <button type="button" class="ef-opt-btn" data-ef-group="q12" data-ef-val="a">a. 概ねしている</button>
-            <button type="button" class="ef-opt-btn" data-ef-group="q12" data-ef-val="b">b. まあまあしている</button>
-            <button type="button" class="ef-opt-btn" data-ef-group="q12" data-ef-val="c">c. あまりしていない</button>
-            <button type="button" class="ef-opt-btn" data-ef-group="q12" data-ef-val="d">d. ほぼしてない</button>
-            <button type="button" class="ef-opt-btn" data-ef-group="q12" data-ef-val="e">e. 不明</button>
+            <button type="button" class="ef-opt-btn" data-ef-group="q12" data-ef-val="a" aria-pressed="false">a. 概ねしている</button>
+            <button type="button" class="ef-opt-btn" data-ef-group="q12" data-ef-val="b" aria-pressed="false">b. まあまあしている</button>
+            <button type="button" class="ef-opt-btn" data-ef-group="q12" data-ef-val="c" aria-pressed="false">c. あまりしていない</button>
+            <button type="button" class="ef-opt-btn" data-ef-group="q12" data-ef-val="d" aria-pressed="false">d. ほぼしてない</button>
+            <button type="button" class="ef-opt-btn" data-ef-group="q12" data-ef-val="e" aria-pressed="false">e. 不明</button>
           </div>
         </div>
 
         <div class="ef-q-block">
           <div class="ef-q-title">13. 乳幼児の介助</div>
           <div class="ef-opt-grid" role="group" aria-label="13. 乳幼児の介助">
-            <button type="button" class="ef-opt-btn" data-ef-group="q13" data-ef-val="a">a. 概ねしている</button>
-            <button type="button" class="ef-opt-btn" data-ef-group="q13" data-ef-val="b">b. まあまあしている</button>
-            <button type="button" class="ef-opt-btn" data-ef-group="q13" data-ef-val="c">c. あまりしていない</button>
-            <button type="button" class="ef-opt-btn" data-ef-group="q13" data-ef-val="d">d. ほぼしてない</button>
-            <button type="button" class="ef-opt-btn" data-ef-group="q13" data-ef-val="e">e. 不明</button>
-            <button type="button" class="ef-opt-btn" data-ef-group="q13" data-ef-val="x">x 不要</button>
+            <button type="button" class="ef-opt-btn" data-ef-group="q13" data-ef-val="a" aria-pressed="false">a. 概ねしている</button>
+            <button type="button" class="ef-opt-btn" data-ef-group="q13" data-ef-val="b" aria-pressed="false">b. まあまあしている</button>
+            <button type="button" class="ef-opt-btn" data-ef-group="q13" data-ef-val="c" aria-pressed="false">c. あまりしていない</button>
+            <button type="button" class="ef-opt-btn" data-ef-group="q13" data-ef-val="d" aria-pressed="false">d. ほぼしてない</button>
+            <button type="button" class="ef-opt-btn" data-ef-group="q13" data-ef-val="e" aria-pressed="false">e. 不明</button>
+            <button type="button" class="ef-opt-btn" data-ef-group="q13" data-ef-val="x" aria-pressed="false">x 不要</button>
           </div>
         </div>
 
         <div class="ef-q-block">
           <div class="ef-q-title">14. 障害児者・要介護者の介助</div>
           <div class="ef-opt-grid" role="group" aria-label="14. 障害児者・要介護者の介助">
-            <button type="button" class="ef-opt-btn" data-ef-group="q14" data-ef-val="a">a. 概ねしている</button>
-            <button type="button" class="ef-opt-btn" data-ef-group="q14" data-ef-val="b">b. まあまあしている</button>
-            <button type="button" class="ef-opt-btn" data-ef-group="q14" data-ef-val="c">c. あまりしていない</button>
-            <button type="button" class="ef-opt-btn" data-ef-group="q14" data-ef-val="d">d. ほぼしてない</button>
-            <button type="button" class="ef-opt-btn" data-ef-group="q14" data-ef-val="e">e. 不明</button>
-            <button type="button" class="ef-opt-btn" data-ef-group="q14" data-ef-val="x">x 不要</button>
+            <button type="button" class="ef-opt-btn" data-ef-group="q14" data-ef-val="a" aria-pressed="false">a. 概ねしている</button>
+            <button type="button" class="ef-opt-btn" data-ef-group="q14" data-ef-val="b" aria-pressed="false">b. まあまあしている</button>
+            <button type="button" class="ef-opt-btn" data-ef-group="q14" data-ef-val="c" aria-pressed="false">c. あまりしていない</button>
+            <button type="button" class="ef-opt-btn" data-ef-group="q14" data-ef-val="d" aria-pressed="false">d. ほぼしてない</button>
+            <button type="button" class="ef-opt-btn" data-ef-group="q14" data-ef-val="e" aria-pressed="false">e. 不明</button>
+            <button type="button" class="ef-opt-btn" data-ef-group="q14" data-ef-val="x" aria-pressed="false">x 不要</button>
           </div>
         </div>
 
         <div class="ef-field">
-          <label class="ef-label" for="ef-note-s4">特記事項（４）</label>
-          <textarea id="ef-note-s4" rows="2" class="ef-textarea" data-ef-field="note_s4" placeholder="例：要介護高齢者の義歯清掃・口腔ケアが不十分。夜間に義歯を外せない方が複数名あり。"></textarea>
+          <label class="ef-label" onclick="document.getElementById('ef-note-s4').focus()">特記事項（４）</label>
+          <div id="ef-note-s4" contenteditable="true" role="textbox" aria-multiline="true" aria-label="特記事項（４）" class="ef-textarea rich-editable ef-rich-multi" data-ef-field="note_s4" data-rich="multi" data-placeholder="例：要介護高齢者の義歯清掃・口腔ケアが不十分。夜間に義歯を外せない方が複数名あり。"></div>
         </div>
 
         <div class="ef-eval-box">
@@ -3798,11 +3949,11 @@
             基準参考（避難者数に対する割合）：◎90％以上 ／ ○70～90％ ／ △40～70％ ／ ×40％以下 ／ －不明
           </div>
           <div class="ef-eval-bar" role="group" aria-label="評価（セクション4）">
-            <button type="button" class="ef-eval-btn" data-ef-group="eval_s4" data-ef-val="◎">◎</button>
-            <button type="button" class="ef-eval-btn" data-ef-group="eval_s4" data-ef-val="○">○</button>
-            <button type="button" class="ef-eval-btn" data-ef-group="eval_s4" data-ef-val="△">△</button>
-            <button type="button" class="ef-eval-btn" data-ef-group="eval_s4" data-ef-val="×">×</button>
-            <button type="button" class="ef-eval-btn" data-ef-group="eval_s4" data-ef-val="－">－</button>
+            <button type="button" class="ef-eval-btn" data-ef-group="eval_s4" data-ef-val="◎" aria-pressed="false">◎</button>
+            <button type="button" class="ef-eval-btn" data-ef-group="eval_s4" data-ef-val="○" aria-pressed="false">○</button>
+            <button type="button" class="ef-eval-btn" data-ef-group="eval_s4" data-ef-val="△" aria-pressed="false">△</button>
+            <button type="button" class="ef-eval-btn" data-ef-group="eval_s4" data-ef-val="×" aria-pressed="false">×</button>
+            <button type="button" class="ef-eval-btn" data-ef-group="eval_s4" data-ef-val="－" aria-pressed="false">－</button>
           </div>
         </div>
       </div>
@@ -3820,9 +3971,9 @@
         <div class="ef-q-block">
           <div class="ef-q-title">15. 痛みがある者</div>
           <div class="ef-opt-grid cols-3" role="group" aria-label="15. 痛みがある者">
-            <button type="button" class="ef-opt-btn" data-ef-group="q15" data-ef-val="a">a ある</button>
-            <button type="button" class="ef-opt-btn" data-ef-group="q15" data-ef-val="b">b ない</button>
-            <button type="button" class="ef-opt-btn" data-ef-group="q15" data-ef-val="c">c 不明</button>
+            <button type="button" class="ef-opt-btn" data-ef-group="q15" data-ef-val="a" aria-pressed="false">a ある</button>
+            <button type="button" class="ef-opt-btn" data-ef-group="q15" data-ef-val="b" aria-pressed="false">b ない</button>
+            <button type="button" class="ef-opt-btn" data-ef-group="q15" data-ef-val="c" aria-pressed="false">c 不明</button>
           </div>
           <div class="ef-s5-num-row">
             <span class="ef-unit-text">16.（「a ある」の場合）約</span>
@@ -3834,9 +3985,9 @@
         <div class="ef-q-block">
           <div class="ef-q-title">17. 義歯紛失や義歯破折</div>
           <div class="ef-opt-grid cols-3" role="group" aria-label="17. 義歯紛失や義歯破折">
-            <button type="button" class="ef-opt-btn" data-ef-group="q17" data-ef-val="a">a ある</button>
-            <button type="button" class="ef-opt-btn" data-ef-group="q17" data-ef-val="b">b ない</button>
-            <button type="button" class="ef-opt-btn" data-ef-group="q17" data-ef-val="c">c 不明</button>
+            <button type="button" class="ef-opt-btn" data-ef-group="q17" data-ef-val="a" aria-pressed="false">a ある</button>
+            <button type="button" class="ef-opt-btn" data-ef-group="q17" data-ef-val="b" aria-pressed="false">b ない</button>
+            <button type="button" class="ef-opt-btn" data-ef-group="q17" data-ef-val="c" aria-pressed="false">c 不明</button>
           </div>
           <div class="ef-s5-num-row">
             <span class="ef-unit-text">18.（「a ある」の場合）約</span>
@@ -3848,9 +3999,9 @@
         <div class="ef-q-block">
           <div class="ef-q-title">19. 食事等で不自由な者 <span style="font-size: 11.5px; font-weight: 500; color: #475569;">（咀嚼や嚥下の機能低下等による）</span></div>
           <div class="ef-opt-grid cols-3" role="group" aria-label="19. 食事等で不自由な者">
-            <button type="button" class="ef-opt-btn" data-ef-group="q19" data-ef-val="a">a ある</button>
-            <button type="button" class="ef-opt-btn" data-ef-group="q19" data-ef-val="b">b ない</button>
-            <button type="button" class="ef-opt-btn" data-ef-group="q19" data-ef-val="c">c 不明</button>
+            <button type="button" class="ef-opt-btn" data-ef-group="q19" data-ef-val="a" aria-pressed="false">a ある</button>
+            <button type="button" class="ef-opt-btn" data-ef-group="q19" data-ef-val="b" aria-pressed="false">b ない</button>
+            <button type="button" class="ef-opt-btn" data-ef-group="q19" data-ef-val="c" aria-pressed="false">c 不明</button>
           </div>
           <div class="ef-s5-num-row">
             <span class="ef-unit-text">20.（「a ある」の場合）約</span>
@@ -3861,10 +4012,10 @@
 
         <div class="ef-field">
           <div class="ef-label-row">
-            <label class="ef-label" for="ef-note-s5">特記事項（５）</label>
+            <label class="ef-label" onclick="document.getElementById('ef-note-s5').focus()">特記事項（５）</label>
             <span class="ef-hint">※ 要対応者の詳細情報（応急対応した場合はあわせて記載）</span>
           </div>
-          <textarea id="ef-note-s5" rows="2" class="ef-textarea" data-ef-field="note_s5" placeholder="例：右下奥歯の咬合痛1名（鎮痛薬処方済）、上顎総義歯紛失1名・破折2名。"></textarea>
+          <div id="ef-note-s5" contenteditable="true" role="textbox" aria-multiline="true" aria-label="特記事項（５）" class="ef-textarea rich-editable ef-rich-multi" data-ef-field="note_s5" data-rich="multi" data-placeholder="例：右下奥歯の咬合痛1名（鎮痛薬処方済）、上顎総義歯紛失1名・破折2名。"></div>
         </div>
 
         <div class="ef-eval-box">
@@ -3880,11 +4031,11 @@
             ※ 自動判定では、1項目でも「a ある」がある場合は「○」以下（3項目すべて「b ない」のときのみ「◎」）となります。
           </div>
           <div class="ef-eval-bar" role="group" aria-label="評価（セクション5）">
-            <button type="button" class="ef-eval-btn" data-ef-group="eval_s5" data-ef-val="◎">◎</button>
-            <button type="button" class="ef-eval-btn" data-ef-group="eval_s5" data-ef-val="○">○</button>
-            <button type="button" class="ef-eval-btn" data-ef-group="eval_s5" data-ef-val="△">△</button>
-            <button type="button" class="ef-eval-btn" data-ef-group="eval_s5" data-ef-val="×">×</button>
-            <button type="button" class="ef-eval-btn" data-ef-group="eval_s5" data-ef-val="－">－</button>
+            <button type="button" class="ef-eval-btn" data-ef-group="eval_s5" data-ef-val="◎" aria-pressed="false">◎</button>
+            <button type="button" class="ef-eval-btn" data-ef-group="eval_s5" data-ef-val="○" aria-pressed="false">○</button>
+            <button type="button" class="ef-eval-btn" data-ef-group="eval_s5" data-ef-val="△" aria-pressed="false">△</button>
+            <button type="button" class="ef-eval-btn" data-ef-group="eval_s5" data-ef-val="×" aria-pressed="false">×</button>
+            <button type="button" class="ef-eval-btn" data-ef-group="eval_s5" data-ef-val="－" aria-pressed="false">－</button>
           </div>
         </div>
       </div>
@@ -3902,7 +4053,7 @@
           <div class="ef-hint" style="margin-bottom: 2px;">
             例）歯科保健医療に関するその他の事項、避難所のインフラ・衛生状況等に関する事項、医師や保健師等の他チームに伝達すべき事項
           </div>
-          <textarea id="ef-other-issues" rows="3" class="ef-textarea" data-ef-field="other_issues" placeholder="例：誤嚥性肺炎予防のため、保健師チームと連携し要配慮者リストを共有済み。軟菜食・とろみ調整食品の確保を要請予定。"></textarea>
+          <div id="ef-other-issues" contenteditable="true" role="textbox" aria-multiline="true" aria-label="その他の問題" class="ef-textarea rich-editable ef-rich-multi" style="min-height: 84px;" data-ef-field="other_issues" data-rich="multi" data-placeholder="例：誤嚥性肺炎予防のため、保健師チームと連携し要配慮者リストを共有済み。軟菜食・とろみ調整食品の確保を要請予定。"></div>
         </div>
       </div>
 
@@ -3925,22 +4076,27 @@
     <div class="pv-auto-inner">
       <div class="pv-auto-left">
         <span class="pv-auto-title">⚡ 確認項目からの自動評価</span>
-        <span id="preview-auto-status" class="pv-auto-status">確認項目（1〜20）の選択から右列の評価を自動判定します</span>
+        <span id="preview-auto-status" class="pv-auto-status">確認項目（1〜20）の選択から右列の評価を自動判定中</span>
       </div>
       <div class="pv-auto-actions">
-        <button type="button" id="btn-preview-auto-eval-toggle" class="pv-auto-toggle-btn on" onclick="toggleAutoEval()" aria-pressed="true" title="確認項目を選んだときのリアルタイム自動評価のON/OFFを切り替えます">
-          自動評価: ON
-        </button>
+        <button type="button" id="btn-preview-auto-eval-toggle" class="pv-auto-toggle-btn on" onclick="toggleAutoEval()" aria-pressed="true" title="確認項目を選んだときのリアルタイム自動評価のON/OFFを切り替えます">自動評価: ON</button>
         <button type="button" class="pv-auto-run-btn" onclick="runAutoEvalAll()" title="手動固定を解除し、現在の確認項目から(1)〜(5)の評価を一括で再判定します">
           🔄 確認項目から一括判定
         </button>
+      </div>
+      <div class="pv-rich-tip">
+        <span>✍️ <strong>部分装飾：</strong>名称・連絡先・特記事項などの文字をドラッグ選択すると</span>
+        <span class="pv-rich-kbd">B 太字</span>
+        <span class="pv-rich-kbd" style="text-decoration: underline;">U 下線</span>
+        <span class="pv-rich-kbd">色変更</span>
+        <span>のミニバーが表示されます（Ctrl+B / Ctrl+U 対応）</span>
       </div>
     </div>
   </div>
 
   <main id="workspace">
-    <div id="sheet-scale-wrapper">
-      <div id="a4-sheet">
+    <div id="sheet-scale-wrapper" style="width: 794px; height: 1123px;">
+      <div id="a4-sheet" style="transform: scale(1);">
 
         <!-- 1. タイトル行 -->
         <div class="title-bar">
@@ -3958,7 +4114,9 @@
             <div>名称</div>
           </div>
           <div class="t-cell">
-            <input type="text" data-field="shelter_name" class="sheet-input" style="width: 100%; height: 100%; font-size: 15px; text-align: center;">
+            <div class="singleline-wrap">
+              <div contenteditable="true" role="textbox" aria-label="避難所等の名称" data-field="shelter_name" data-rich="single" class="sheet-input rich-editable rich-single-cell" style="font-size: 15px; text-align: center;"></div>
+            </div>
           </div>
           <div class="t-cell" style="text-align: center; line-height: 1.18;">
             <div>避難所等の</div>
@@ -3966,7 +4124,9 @@
             <div>市町村名</div>
           </div>
           <div class="t-cell no-r">
-            <input type="text" data-field="municipality" class="sheet-input" style="width: 100%; height: 100%; font-size: 15px; text-align: center;">
+            <div class="singleline-wrap">
+              <div contenteditable="true" role="textbox" aria-label="立地する市町村名" data-field="municipality" data-rich="single" class="sheet-input rich-editable rich-single-cell" style="font-size: 15px; text-align: center;"></div>
+            </div>
           </div>
 
           <div class="t-cell" style="text-align: center;">
@@ -3974,8 +4134,8 @@
             <div>時間</div>
           </div>
           <div class="t-cell" style="text-align: center; justify-content: space-around; font-size: 10.3px; white-space: nowrap;">
-            <div style="padding-left: 22px;"><input type="text" data-field="eval_year" class="sheet-input" style="width: 3em; text-align: right;">年<input type="text" data-field="eval_month" class="sheet-input" style="width: 28px; text-align: center;">月<input type="text" data-field="eval_day" class="sheet-input" style="width: 28px; text-align: center;">日（<input type="text" data-field="eval_weekday" class="sheet-input" style="width: 28px; text-align: center;">）</div>
-            <div><span class="mark-opt" data-group="ampm" data-val="AM">AM</span>/<span class="mark-opt" data-group="ampm" data-val="PM">PM</span><input type="text" data-field="eval_hour" class="sheet-input" style="width: 28px; text-align: center;">時<input type="text" data-field="eval_min" class="sheet-input" style="width: 28px; text-align: center;">分ごろ</div>
+            <div style="padding-left: 22px;"><input type="text" inputmode="numeric" data-field="eval_year" class="sheet-input" style="width: 30.9px; text-align: right; height: 11.85px; font-size: 10.3px;">年<input type="text" inputmode="numeric" data-field="eval_month" class="sheet-input" style="width: 28px; text-align: center; height: 11.85px; font-size: 10.3px;">月<input type="text" inputmode="numeric" data-field="eval_day" class="sheet-input" style="width: 28px; text-align: center; height: 11.85px; font-size: 10.3px;">日（<input type="text" data-field="eval_weekday" class="sheet-input" style="width: 28px; text-align: center; height: 11.85px; font-size: 10.3px;">）</div>
+            <div><span class="mark-opt" data-group="ampm" data-val="AM">AM</span>/<span class="mark-opt" data-group="ampm" data-val="PM">PM</span><input type="text" inputmode="numeric" data-field="eval_hour" class="sheet-input" style="width: 28px; text-align: center; height: 11.85px; font-size: 10.3px;">時<input type="text" inputmode="numeric" data-field="eval_min" class="sheet-input" style="width: 28px; text-align: center; height: 11.85px; font-size: 10.3px;">分ごろ</div>
           </div>
           <div class="t-cell" style="text-align: center;">
             <div>避難所等の</div>
@@ -3984,7 +4144,7 @@
           <div class="t-cell no-r" style="justify-content: flex-start; padding-top: 2px;">
             <div style="font-size: 8.5px; white-space: nowrap;">※ 必要時担当者氏名も記載</div>
             <div class="textarea-wrap">
-              <textarea rows="1" data-field="shelter_contact" class="sheet-textarea" style="font-size: 9.8px; line-height: 1.2;"></textarea>
+              <div contenteditable="true" role="textbox" aria-multiline="true" aria-label="避難所等の連絡先" data-field="shelter_contact" data-rich="multi" class="sheet-textarea rich-editable rich-multi" style="font-size: 9.8px; line-height: 1.2; overflow-y: hidden; max-height: 24px;"></div>
             </div>
           </div>
 
@@ -3999,24 +4159,24 @@
           </div>
           <div class="t-cell" style="justify-content: space-between; padding: 3px 6px;">
             <div style="text-align: center; font-size: 10.3px; padding-left: 16px; white-space: nowrap;">
-              <input type="text" data-field="evacuee_total" class="sheet-input" style="width: 4em; text-align: center;">人（<input type="text" data-field="asof_month" class="sheet-input" style="width: 28px; text-align: center;">月<input type="text" data-field="asof_day" class="sheet-input" style="width: 28px; text-align: center;">日現在）
+              <input type="text" inputmode="numeric" data-field="evacuee_total" class="sheet-input" style="width: 41.2px; text-align: center; height: 11.85px; font-size: 10.3px;">人（<input type="text" inputmode="numeric" data-field="asof_month" class="sheet-input" style="width: 28px; text-align: center; height: 11.85px; font-size: 10.3px;">月<input type="text" inputmode="numeric" data-field="asof_day" class="sheet-input" style="width: 28px; text-align: center; height: 11.85px; font-size: 10.3px;">日現在）
             </div>
             <div>
               <div class="breakdown-line">
                 <span><span class="mark-opt" data-multi="bd_a_label" tabindex="0">a うち乳幼児（就学前）</span></span>
-                <span role="radiogroup" aria-label="a うち乳幼児（就学前）の単位・不明">（約<input type="text" data-field="bd_a_num" class="sheet-input breakdown-num-space" style="text-align: center;"><span class="mark-opt" data-group="bd_a_unit" data-val="人" role="radio" aria-checked="false" tabindex="0">人</span>or<span class="mark-opt" data-group="bd_a_unit" data-val="%" role="radio" aria-checked="false" tabindex="0">%</span>）、<span class="mark-opt" data-group="bd_a_unit" data-val="不明" role="radio" aria-checked="false" tabindex="0">不明</span></span>
+                <span role="radiogroup" aria-label="a うち乳幼児（就学前）の単位・不明">（約<input type="text" inputmode="numeric" data-field="bd_a_num" class="sheet-input breakdown-num-space" style="text-align: center; height: 11.27px; font-size: 9.8px;"><span class="mark-opt" data-group="bd_a_unit" data-val="人" role="radio" aria-checked="false" tabindex="0">人</span>or<span class="mark-opt" data-group="bd_a_unit" data-val="%" role="radio" aria-checked="false" tabindex="0">%</span>）、<span class="mark-opt" data-group="bd_a_unit" data-val="不明" role="radio" aria-checked="false" tabindex="0">不明</span></span>
               </div>
               <div class="breakdown-line">
                 <span><span class="mark-opt" data-multi="bd_b_label" tabindex="0">b うち妊婦</span></span>
-                <span role="radiogroup" aria-label="b うち妊婦の単位・不明">（約<input type="text" data-field="bd_b_num" class="sheet-input breakdown-num-space" style="text-align: center;"><span class="mark-opt" data-group="bd_b_unit" data-val="人" role="radio" aria-checked="false" tabindex="0">人</span>or<span class="mark-opt" data-group="bd_b_unit" data-val="%" role="radio" aria-checked="false" tabindex="0">%</span>）、<span class="mark-opt" data-group="bd_b_unit" data-val="不明" role="radio" aria-checked="false" tabindex="0">不明</span></span>
+                <span role="radiogroup" aria-label="b うち妊婦の単位・不明">（約<input type="text" inputmode="numeric" data-field="bd_b_num" class="sheet-input breakdown-num-space" style="text-align: center; height: 11.27px; font-size: 9.8px;"><span class="mark-opt" data-group="bd_b_unit" data-val="人" role="radio" aria-checked="false" tabindex="0">人</span>or<span class="mark-opt" data-group="bd_b_unit" data-val="%" role="radio" aria-checked="false" tabindex="0">%</span>）、<span class="mark-opt" data-group="bd_b_unit" data-val="不明" role="radio" aria-checked="false" tabindex="0">不明</span></span>
               </div>
               <div class="breakdown-line">
                 <span><span class="mark-opt" data-multi="bd_c_label" tabindex="0">c うち高齢者（75歳以上）</span></span>
-                <span role="radiogroup" aria-label="c うち高齢者（75歳以上）の単位・不明">（約<input type="text" data-field="bd_c_num" class="sheet-input breakdown-num-space" style="text-align: center;"><span class="mark-opt" data-group="bd_c_unit" data-val="人" role="radio" aria-checked="false" tabindex="0">人</span>or<span class="mark-opt" data-group="bd_c_unit" data-val="%" role="radio" aria-checked="false" tabindex="0">%</span>）、<span class="mark-opt" data-group="bd_c_unit" data-val="不明" role="radio" aria-checked="false" tabindex="0">不明</span></span>
+                <span role="radiogroup" aria-label="c うち高齢者（75歳以上）の単位・不明">（約<input type="text" inputmode="numeric" data-field="bd_c_num" class="sheet-input breakdown-num-space" style="text-align: center; height: 11.27px; font-size: 9.8px;"><span class="mark-opt" data-group="bd_c_unit" data-val="人" role="radio" aria-checked="false" tabindex="0">人</span>or<span class="mark-opt" data-group="bd_c_unit" data-val="%" role="radio" aria-checked="false" tabindex="0">%</span>）、<span class="mark-opt" data-group="bd_c_unit" data-val="不明" role="radio" aria-checked="false" tabindex="0">不明</span></span>
               </div>
               <div class="breakdown-line">
                 <span><span class="mark-opt" data-multi="bd_d_label" tabindex="0">d うち障がい児者・要介護者</span></span>
-                <span role="radiogroup" aria-label="d うち障がい児者・要介護者の単位・不明">（約<input type="text" data-field="bd_d_num" class="sheet-input breakdown-num-space" style="text-align: center;"><span class="mark-opt" data-group="bd_d_unit" data-val="人" role="radio" aria-checked="false" tabindex="0">人</span>or<span class="mark-opt" data-group="bd_d_unit" data-val="%" role="radio" aria-checked="false" tabindex="0">%</span>）、<span class="mark-opt" data-group="bd_d_unit" data-val="不明" role="radio" aria-checked="false" tabindex="0">不明</span></span>
+                <span role="radiogroup" aria-label="d うち障がい児者・要介護者の単位・不明">（約<input type="text" inputmode="numeric" data-field="bd_d_num" class="sheet-input breakdown-num-space" style="text-align: center; height: 11.27px; font-size: 9.8px;"><span class="mark-opt" data-group="bd_d_unit" data-val="人" role="radio" aria-checked="false" tabindex="0">人</span>or<span class="mark-opt" data-group="bd_d_unit" data-val="%" role="radio" aria-checked="false" tabindex="0">%</span>）、<span class="mark-opt" data-group="bd_d_unit" data-val="不明" role="radio" aria-checked="false" tabindex="0">不明</span></span>
               </div>
             </div>
           </div>
@@ -4026,12 +4186,12 @@
           <div class="t-cell no-r" style="grid-row: span 2; justify-content: flex-start; padding: 3px 5px; font-size: 9.2px; line-height: 1.32; white-space: nowrap;">
             <div style="font-size: 8.3px; letter-spacing: -0.2px; margin-bottom: 1px;">※ 実施した方法をすべてチェック☑する</div>
             <div><span class="chk-toggle" data-chk="info_1" role="checkbox" aria-checked="false" tabindex="0">□</span> 責任者等からの聞き取り</div>
-            <div style="display: flex; align-items: baseline; width: 100%; white-space: nowrap;"><span>　（役職や氏名：</span><input type="text" data-field="info_manager" class="sheet-input" style="flex: 1; min-width: 0;"><span>）</span></div>
+            <div style="display: flex; align-items: baseline; width: 100%; white-space: nowrap;"><span>　（役職や氏名：</span><span contenteditable="true" role="textbox" aria-label="責任者等の役職や氏名" data-field="info_manager" data-rich="single" class="sheet-input rich-editable rich-single-inline" style="flex: 1 1 0%; min-width: 0px; height: 10.58px; font-size: 9.2px;"></span><span>）</span></div>
             <div><span class="chk-toggle" data-chk="info_2" role="checkbox" aria-checked="false" tabindex="0">□</span> 避難者等からの聞き取り</div>
-            <div>　（<input type="text" data-field="info_evac_count" class="sheet-input" style="width: 11em; text-align: right;">人程度）</div>
+            <div>　（<input type="text" inputmode="numeric" data-field="info_evac_count" class="sheet-input" style="width: 101.2px; text-align: right; height: 10.58px; font-size: 9.2px;">人程度）</div>
             <div><span class="chk-toggle" data-chk="info_3" role="checkbox" aria-checked="false" tabindex="0">□</span> 現場の観察</div>
             <div><span class="chk-toggle" data-chk="info_4" role="checkbox" aria-checked="false" tabindex="0">□</span> 支援活動等を通じて把握</div>
-            <div style="display: flex; align-items: baseline; width: 100%; white-space: nowrap;"><span><span class="chk-toggle" data-chk="info_5" role="checkbox" aria-checked="false" tabindex="0">□</span> その他（</span><input type="text" data-field="info_other" class="sheet-input" style="flex: 1; min-width: 0;"><span>）</span></div>
+            <div style="display: flex; align-items: baseline; width: 100%; white-space: nowrap;"><span><span class="chk-toggle" data-chk="info_5" role="checkbox" aria-checked="false" tabindex="0">□</span> その他（</span><span contenteditable="true" role="textbox" aria-label="その他の情報収集法" data-field="info_other" data-rich="single" class="sheet-input rich-editable rich-single-inline" style="flex: 1 1 0%; min-width: 0px; height: 10.58px; font-size: 9.2px;"></span><span>）</span></div>
           </div>
 
           <div class="t-cell" style="text-align: center; font-size: 9.5px; line-height: 1.18; white-space: nowrap;">
@@ -4039,7 +4199,7 @@
             <div>いた避難者等数</div>
           </div>
           <div class="t-cell" style="text-align: center; font-size: 10.3px; white-space: nowrap;">
-            <div>だいたい<input type="text" data-field="present_count" class="sheet-input" style="width: 5em; text-align: center;">人くらい（概数）</div>
+            <div>だいたい<input type="text" inputmode="numeric" data-field="present_count" class="sheet-input" style="width: 51.5px; text-align: center; height: 11.85px; font-size: 10.3px;">人くらい（概数）</div>
           </div>
 
           <div class="t-cell no-b" style="text-align: center; font-size: 9.6px; line-height: 1.18;">
@@ -4049,10 +4209,10 @@
           </div>
           <div class="t-cell no-b" style="justify-content: space-between; padding: 3px 6px; white-space: nowrap;">
             <div style="font-size: 10px; display: grid; grid-template-columns: 1fr 1fr;">
-              <span style="display: flex; align-items: baseline; min-width: 0; padding-right: 4px;"><span>氏名：</span><input type="text" data-field="author_name" class="sheet-input" style="flex: 1; min-width: 0;"></span>
-              <span style="display: flex; align-items: baseline; min-width: 0;"><span>所属：</span><input type="text" data-field="author_org" class="sheet-input" style="flex: 1; min-width: 0;"></span>
+              <span style="display: flex; align-items: baseline; min-width: 0; padding-right: 4px;"><span>氏名：</span><span contenteditable="true" role="textbox" aria-label="記載者氏名" data-field="author_name" data-rich="single" class="sheet-input rich-editable rich-single-inline" style="flex: 1 1 0%; min-width: 0px; height: 11.5px; font-size: 10px;"></span></span>
+              <span style="display: flex; align-items: baseline; min-width: 0;"><span>所属：</span><span contenteditable="true" role="textbox" aria-label="記載者所属" data-field="author_org" data-rich="single" class="sheet-input rich-editable rich-single-inline" style="flex: 1 1 0%; min-width: 0px; height: 11.5px; font-size: 10px;"></span></span>
             </div>
-            <div style="font-size: 9.3px; letter-spacing: -0.2px; display: flex; align-items: baseline; width: 100%; white-space: nowrap;"><span>職種：<span role="radiogroup" aria-label="職種"><span class="mark-opt" data-group="author_role" data-val="1" role="radio" aria-checked="false" tabindex="0">1 歯科医師</span>　<span class="mark-opt" data-group="author_role" data-val="2" role="radio" aria-checked="false" tabindex="0">2 歯科衛生士</span>　<span class="mark-opt" data-group="author_role" data-val="3" role="radio" aria-checked="false" tabindex="0">3 その他</span></span>（</span><input type="text" data-field="author_role_other" class="sheet-input" style="flex: 1; min-width: 0;"><span>）</span></div>
+            <div style="font-size: 9.3px; letter-spacing: -0.2px; display: flex; align-items: baseline; width: 100%; white-space: nowrap;"><span>職種：<span role="radiogroup" aria-label="職種"><span class="mark-opt" data-group="author_role" data-val="1" role="radio" aria-checked="false" tabindex="0">1 歯科医師</span>　<span class="mark-opt" data-group="author_role" data-val="2" role="radio" aria-checked="false" tabindex="0">2 歯科衛生士</span>　<span class="mark-opt" data-group="author_role" data-val="3" role="radio" aria-checked="false" tabindex="0">3 その他</span></span>（</span><span contenteditable="true" role="textbox" aria-label="その他の職種名" data-field="author_role_other" data-rich="single" class="sheet-input rich-editable rich-single-inline" style="flex: 1 1 0%; min-width: 0px; height: 10.7px; font-size: 9.3px;"></span><span>）</span></div>
           </div>
           <div class="t-cell no-b" style="text-align: center; font-size: 9.6px; line-height: 1.18; white-space: nowrap;">
             <div>記載者</div>
@@ -4061,7 +4221,7 @@
           </div>
           <div class="t-cell no-r no-b">
             <div class="textarea-wrap">
-              <textarea rows="1" data-field="author_contact" class="sheet-textarea" style="font-size: 10px; line-height: 1.25;"></textarea>
+              <div contenteditable="true" role="textbox" aria-multiline="true" aria-label="記載者連絡先" data-field="author_contact" data-rich="multi" class="sheet-textarea rich-editable rich-multi" style="font-size: 10px; line-height: 1.25; overflow-y: hidden; max-height: 34px;"></div>
             </div>
           </div>
         </div>
@@ -4112,14 +4272,14 @@
                 <div class="col-note-body">
                   <div class="hint-note">※ 診療所・救護所名や時間、チームの内容や頻度など</div>
                   <div class="textarea-wrap">
-                    <textarea rows="1" data-field="note_s1" class="sheet-textarea" style="font-size: 11px; line-height: 1.22;"></textarea>
+                    <div contenteditable="true" role="textbox" aria-multiline="true" aria-label="特記事項（１）" data-field="note_s1" data-rich="multi" class="sheet-textarea rich-editable rich-multi" style="font-size: 11px; line-height: 1.22; overflow-y: hidden; max-height: 33px;"></div>
                   </div>
                 </div>
               </div>
             </div>
             <div class="slit-space">
               <svg width="22" height="52" viewBox="0 0 22 52" style="display: block; flex-shrink: 0;" aria-hidden="true">
-                <polygon points="1,13 11,13 11,2 21,26 11,50 11,39 1,39" fill="#b6d7a8" stroke="#548235" stroke-width="1.3" stroke-linejoin="miter" />
+                <polygon points="1,13 11,13 11,2 21,26 11,50 11,39 1,39" fill="#b6d7a8" stroke="#548235" stroke-width="1.3" stroke-linejoin="miter"></polygon>
               </svg>
             </div>
             <div class="sec-right-box">
@@ -4167,14 +4327,14 @@
                 <div class="col-note-body">
                   <div class="hint-note">※ 不足状況などの詳細</div>
                   <div class="textarea-wrap">
-                    <textarea rows="1" data-field="note_s2" class="sheet-textarea" style="font-size: 11px; line-height: 1.22;"></textarea>
+                    <div contenteditable="true" role="textbox" aria-multiline="true" aria-label="特記事項（２）" data-field="note_s2" data-rich="multi" class="sheet-textarea rich-editable rich-multi" style="font-size: 11px; line-height: 1.22; overflow-y: hidden; max-height: 33px;"></div>
                   </div>
                 </div>
               </div>
             </div>
             <div class="slit-space">
               <svg width="22" height="52" viewBox="0 0 22 52" style="display: block; flex-shrink: 0;" aria-hidden="true">
-                <polygon points="1,13 11,13 11,2 21,26 11,50 11,39 1,39" fill="#b6d7a8" stroke="#548235" stroke-width="1.3" stroke-linejoin="miter" />
+                <polygon points="1,13 11,13 11,2 21,26 11,50 11,39 1,39" fill="#b6d7a8" stroke="#548235" stroke-width="1.3" stroke-linejoin="miter"></polygon>
               </svg>
             </div>
             <div class="sec-right-box">
@@ -4254,14 +4414,14 @@
                 <div class="col-note-body">
                   <div class="hint-note">※ 不足物品の必要概数や、補充した場合の情報</div>
                   <div class="textarea-wrap">
-                    <textarea rows="1" data-field="note_s3" class="sheet-textarea" style="font-size: 11px; line-height: 1.22;"></textarea>
+                    <div contenteditable="true" role="textbox" aria-multiline="true" aria-label="特記事項（３）" data-field="note_s3" data-rich="multi" class="sheet-textarea rich-editable rich-multi" style="font-size: 11px; line-height: 1.22; overflow-y: hidden; max-height: 33px;"></div>
                   </div>
                 </div>
               </div>
             </div>
             <div class="slit-space">
               <svg width="22" height="52" viewBox="0 0 22 52" style="display: block; flex-shrink: 0;" aria-hidden="true">
-                <polygon points="1,13 11,13 11,2 21,26 11,50 11,39 1,39" fill="#b6d7a8" stroke="#548235" stroke-width="1.3" stroke-linejoin="miter" />
+                <polygon points="1,13 11,13 11,2 21,26 11,50 11,39 1,39" fill="#b6d7a8" stroke="#548235" stroke-width="1.3" stroke-linejoin="miter"></polygon>
               </svg>
             </div>
             <div class="sec-right-box">
@@ -4333,14 +4493,14 @@
                 <div class="col-note-label">特記事項</div>
                 <div class="col-note-body">
                   <div class="textarea-wrap">
-                    <textarea rows="1" data-field="note_s4" class="sheet-textarea" style="font-size: 11px; line-height: 1.22;"></textarea>
+                    <div contenteditable="true" role="textbox" aria-multiline="true" aria-label="特記事項（４）" data-field="note_s4" data-rich="multi" class="sheet-textarea rich-editable rich-multi" style="font-size: 11px; line-height: 1.22; overflow-y: hidden; max-height: 43px;"></div>
                   </div>
                 </div>
               </div>
             </div>
             <div class="slit-space">
               <svg width="22" height="52" viewBox="0 0 22 52" style="display: block; flex-shrink: 0;" aria-hidden="true">
-                <polygon points="1,13 11,13 11,2 21,26 11,50 11,39 1,39" fill="#b6d7a8" stroke="#548235" stroke-width="1.3" stroke-linejoin="miter" />
+                <polygon points="1,13 11,13 11,2 21,26 11,50 11,39 1,39" fill="#b6d7a8" stroke="#548235" stroke-width="1.3" stroke-linejoin="miter"></polygon>
               </svg>
             </div>
             <div class="sec-right-box">
@@ -4377,15 +4537,15 @@
                   <div class="hint-note" style="margin-bottom: 1px;">※ 重なる場合は複数の項目に含めてください</div>
                   <div class="item-row-s5">
                     <span>15. 痛みがある者</span>
-                    <span role="radiogroup" aria-label="15. 痛みがある者"><span class="mark-opt" data-group="q15" data-val="a" role="radio" aria-checked="false" tabindex="0">a ある</span>（16. 約<input type="text" data-field="q16_num" class="sheet-input s5-num-space" style="text-align: center;">人）、 <span class="mark-opt" data-group="q15" data-val="b" role="radio" aria-checked="false" tabindex="0">b ない</span>、　<span class="mark-opt" data-group="q15" data-val="c" role="radio" aria-checked="false" tabindex="0">c 不明</span></span>
+                    <span role="radiogroup" aria-label="15. 痛みがある者"><span class="mark-opt" data-group="q15" data-val="a" role="radio" aria-checked="false" tabindex="0">a ある</span>（16. 約<input type="text" inputmode="numeric" data-field="q16_num" class="sheet-input s5-num-space" style="text-align: center; height: 11.15px; font-size: 9.7px;">人）、 <span class="mark-opt" data-group="q15" data-val="b" role="radio" aria-checked="false" tabindex="0">b ない</span>、　<span class="mark-opt" data-group="q15" data-val="c" role="radio" aria-checked="false" tabindex="0">c 不明</span></span>
                   </div>
                   <div class="item-row-s5">
                     <span>17. 義歯紛失や義歯破折</span>
-                    <span role="radiogroup" aria-label="17. 義歯紛失や義歯破折"><span class="mark-opt" data-group="q17" data-val="a" role="radio" aria-checked="false" tabindex="0">a ある</span>（18. 約<input type="text" data-field="q18_num" class="sheet-input s5-num-space" style="text-align: center;">人）、 <span class="mark-opt" data-group="q17" data-val="b" role="radio" aria-checked="false" tabindex="0">b ない</span>、　<span class="mark-opt" data-group="q17" data-val="c" role="radio" aria-checked="false" tabindex="0">c 不明</span></span>
+                    <span role="radiogroup" aria-label="17. 義歯紛失や義歯破折"><span class="mark-opt" data-group="q17" data-val="a" role="radio" aria-checked="false" tabindex="0">a ある</span>（18. 約<input type="text" inputmode="numeric" data-field="q18_num" class="sheet-input s5-num-space" style="text-align: center; height: 11.15px; font-size: 9.7px;">人）、 <span class="mark-opt" data-group="q17" data-val="b" role="radio" aria-checked="false" tabindex="0">b ない</span>、　<span class="mark-opt" data-group="q17" data-val="c" role="radio" aria-checked="false" tabindex="0">c 不明</span></span>
                   </div>
                   <div class="item-row-s5">
                     <span>19. 食事等で不自由な者</span>
-                    <span role="radiogroup" aria-label="19. 食事等で不自由な者"><span class="mark-opt" data-group="q19" data-val="a" role="radio" aria-checked="false" tabindex="0">a ある</span>（20. 約<input type="text" data-field="q20_num" class="sheet-input s5-num-space" style="text-align: center;">人）、 <span class="mark-opt" data-group="q19" data-val="b" role="radio" aria-checked="false" tabindex="0">b ない</span>、　<span class="mark-opt" data-group="q19" data-val="c" role="radio" aria-checked="false" tabindex="0">c 不明</span></span>
+                    <span role="radiogroup" aria-label="19. 食事等で不自由な者"><span class="mark-opt" data-group="q19" data-val="a" role="radio" aria-checked="false" tabindex="0">a ある</span>（20. 約<input type="text" inputmode="numeric" data-field="q20_num" class="sheet-input s5-num-space" style="text-align: center; height: 11.15px; font-size: 9.7px;">人）、 <span class="mark-opt" data-group="q19" data-val="b" role="radio" aria-checked="false" tabindex="0">b ない</span>、　<span class="mark-opt" data-group="q19" data-val="c" role="radio" aria-checked="false" tabindex="0">c 不明</span></span>
                   </div>
                   <div style="font-size: 9px; line-height: 1.2; white-space: nowrap;">（咀嚼や嚥下の機能低下等による）</div>
                 </div>
@@ -4395,14 +4555,14 @@
                 <div class="col-note-body">
                   <div class="hint-note">※ 要対応者の詳細情報（応急対応した場合はあわせて記載）</div>
                   <div class="textarea-wrap">
-                    <textarea rows="1" data-field="note_s5" class="sheet-textarea" style="font-size: 11px; line-height: 1.22;"></textarea>
+                    <div contenteditable="true" role="textbox" aria-multiline="true" aria-label="特記事項（５）" data-field="note_s5" data-rich="multi" class="sheet-textarea rich-editable rich-multi" style="font-size: 11px; line-height: 1.22; overflow-y: hidden; max-height: 33px;"></div>
                   </div>
                 </div>
               </div>
             </div>
             <div class="slit-space">
               <svg width="22" height="52" viewBox="0 0 22 52" style="display: block; flex-shrink: 0;" aria-hidden="true">
-                <polygon points="1,13 11,13 11,2 21,26 11,50 11,39 1,39" fill="#b6d7a8" stroke="#548235" stroke-width="1.3" stroke-linejoin="miter" />
+                <polygon points="1,13 11,13 11,2 21,26 11,50 11,39 1,39" fill="#b6d7a8" stroke="#548235" stroke-width="1.3" stroke-linejoin="miter"></polygon>
               </svg>
             </div>
             <div class="sec-right-box no-bottom-thick">
@@ -4431,7 +4591,7 @@
             </div>
             <div style="padding: 3px 6px; display: flex; flex-direction: column; min-height: 0; overflow: hidden;">
               <div class="textarea-wrap">
-                <textarea rows="1" data-field="other_issues" class="sheet-textarea" style="font-size: 11px; line-height: 1.28;"></textarea>
+                <div contenteditable="true" role="textbox" aria-multiline="true" aria-label="その他の問題" data-field="other_issues" data-rich="multi" class="sheet-textarea rich-editable rich-multi" style="font-size: 11px; line-height: 1.28; overflow-y: hidden; max-height: 78px;"></div>
               </div>
             </div>
           </div>
@@ -4471,7 +4631,7 @@
 
       <section class="drawer-section">
         <div class="drawer-sec-title">2. バックアップ・引き継ぎ（JSON）</div>
-        <div class="drawer-sec-desc">入力内容を端末内にJSONファイルとして保存し、別端末や後日あらためて復元できます（外部通信なし）。</div>
+        <div class="drawer-sec-desc">入力内容（太字・下線・部分色変更の装飾データを含む）を端末内にJSONファイルとして保存し、別端末や後日あらためて復元できます（外部通信なし）。</div>
         <div class="drawer-btn-row">
           <button type="button" class="d-btn emerald" onclick="exportJsonFile()">JSON保存（ファイル書出）</button>
           <button type="button" class="d-btn" onclick="triggerJsonImport()">JSON読込（ファイル復元）</button>
@@ -4490,7 +4650,7 @@
       <section class="drawer-section">
         <div class="drawer-sec-title">4. 報告用テキスト要約</div>
         <div class="drawer-sec-desc">本部報告やメール・連絡ツールへ貼り付けられる構造化テキストを自動生成します。</div>
-        <textarea id="summary-preview" readonly></textarea>
+        <textarea id="summary-preview" readonly=""></textarea>
         <div class="drawer-btn-row">
           <button type="button" class="d-btn" onclick="refreshSummary(true)">要約を更新</button>
           <button type="button" class="d-btn emerald" onclick="copySummaryText()">テキストをコピー</button>
@@ -4529,7 +4689,7 @@
       <section class="drawer-section">
         <div style="display: flex; align-items: center; justify-content: space-between; gap: 8px;">
           <div class="drawer-sec-title">2. 保存済み避難所シート一覧（<span id="saved-sheets-total">0</span>件）</div>
-          <button type="button" id="btn-export-all-csv" class="card-btn open-btn" style="flex: 0 0 auto;" onclick="exportAllSheetsCsv()">全シート一括CSV出力</button>
+          <button type="button" id="btn-export-all-csv" class="card-btn open-btn" style="flex: 0 0 auto;" onclick="exportAllSheetsCsv()" disabled="">全シート一括CSV出力</button>
         </div>
         <input type="text" id="sheets-search" class="sheets-search-input" placeholder="避難所名・市町村名で絞り込み..." oninput="renderSheetsDrawer()">
         <div id="saved-sheets-list" class="saved-sheets-list"></div>
@@ -4547,11 +4707,15 @@
 
     <div class="drawer-body">
       <section class="drawer-section">
-        <div class="drawer-sec-title">1. シートの基本入力方法</div>
+        <div class="drawer-sec-title">1. シートの基本入力・部分装飾方法</div>
         <div class="help-list">
           <div class="help-item">
             <div class="help-item-title"><span class="help-tag sky">📝 フォーム入力</span> ⇔ <span class="help-tag">📄 印刷プレビュー</span></div>
-            <div class="help-item-desc">スマホでは初期表示で押しやすい「📝 フォーム入力」が開きます。どちらの画面で入力してもリアルタイムに双方向反映され、フォーム画面を開いたままでも「印刷」「PDF出力」からA4シートを出力できます。</div>
+            <div class="help-item-desc">スマホでは初期表示で押しやすい「📝 フォーム入力」が開きます。どちらの画面で入力・装飾してもリアルタイムに双方向反映され、フォーム画面を開いたままでも「印刷」「PDF出力」からA4シートを出力できます。</div>
+          </div>
+          <div class="help-item">
+            <div class="help-item-title"><span class="help-tag amber">B 太字</span> <span class="help-tag">U 下線</span> <span class="help-tag" style="background-color: #dc2626; color: #fff;">部分色変更</span></div>
+            <div class="help-item-desc">避難所名・連絡先・特記事項・その他の問題などの文字をドラッグ（スマホでは範囲選択）すると、直上に装飾ミニバーが浮かび上がります。選択した文字だけを太字・下線・黒/青/赤/任意色に変更でき、印刷やPDFにもそのまま反映されます（Ctrl+B / Ctrl+U 対応）。</div>
           </div>
           <div class="help-item">
             <div class="help-item-title"><span class="help-tag emerald">⚡ 自動評価</span> と手動固定</div>
@@ -4559,15 +4723,11 @@
           </div>
           <div class="help-item">
             <div class="help-item-title">文字・数値の入力（自動縮小対応）</div>
-            <div class="help-item-desc">各枠内をクリックしてそのまま入力できます。文字数が多い場合は、A4レイアウトが崩れないよう自動で文字サイズが縮小されます。</div>
+            <div class="help-item-desc">各枠内をクリックしてそのまま入力できます。太字を含む長文でもA4レイアウトが一切崩れないよう自動で文字サイズが縮小されます。日付や人数欄はスマホで数字テンキーが開きます。</div>
           </div>
           <div class="help-item">
-            <div class="help-item-title">選択肢・評価記号の丸囲み</div>
-            <div class="help-item-desc">「AM/PM」「a〜e」「◎ ○ △ × －」などをクリックすると丸で囲まれます。もう一度クリックすると解除できます。</div>
-          </div>
-          <div class="help-item">
-            <div class="help-item-title">チェックボックス（□ → ✓）</div>
-            <div class="help-item-desc">情報収集法の「□」をクリックするとチェックが入ります（複数選択可）。入力内容はすべて自動でブラウザに保存されます。</div>
+            <div class="help-item-title">選択肢・評価記号の丸囲み / チェック（□ → ✓）</div>
+            <div class="help-item-desc">「AM/PM」「a〜e」「◎ ○ △ × －」をクリックすると丸で囲まれ、「□」をクリックするとチェックが入ります。</div>
           </div>
         </div>
       </section>
@@ -4577,43 +4737,31 @@
         <div class="help-list">
           <div class="help-item">
             <div class="help-item-title"><span class="help-tag">記入色</span></div>
-            <div class="help-item-desc">入力する文字・チェック・丸囲みの色を「黒・青・赤」または右端のカラーピッカーから変更できます。印刷やPDFにもそのまま反映されます。</div>
+            <div class="help-item-desc">シート全体の基本記入色（文字・チェック・丸囲み）を「黒・青・赤」または右端のカラーピッカーから変更できます（部分色変更をした文字はその個別色が優先されます）。</div>
           </div>
           <div class="help-item">
             <div class="help-item-title"><span class="help-tag">入力ガイド: ON / OFF</span></div>
             <div class="help-item-desc">入力できる箇所の淡い青色ハイライト表示を切り替えます。印刷・PDF出力時はONのままでも自動で非表示になります。</div>
           </div>
           <div class="help-item">
-            <div class="help-item-title"><span class="help-tag amber">サンプル入力</span></div>
-            <div class="help-item-desc">災害避難所での想定記入例を一括入力します。動作確認や事前トレーニングにご活用ください。</div>
-          </div>
-          <div class="help-item">
-            <div class="help-item-title"><span class="help-tag">クリア</span></div>
-            <div class="help-item-desc">現在表示しているシートの入力内容をすべて消去します（誤操作防止の確認メッセージが表示されます）。</div>
-          </div>
-          <div class="help-item">
-            <div class="help-item-title"><span class="help-tag">画面幅に自動フィット</span> / <span class="help-tag">－ 100% ＋</span></div>
-            <div class="help-item-desc">画面上の表示倍率を調整します。画面の拡大・縮小を行っても、印刷時のA4原寸サイズには影響しません。</div>
+            <div class="help-item-title"><span class="help-tag amber">サンプル入力</span> / <span class="help-tag">クリア</span></div>
+            <div class="help-item-desc">災害避難所での想定記入例（太字・下線・赤字の強調例つき）を一括入力、または全消去します。</div>
           </div>
           <div class="help-item">
             <div class="help-item-title"><span class="help-tag indigo">シート管理</span></div>
-            <div class="help-item-desc">複数の避難所シートを一覧に保存し、切り替え・上書き更新・新規白紙作成・削除ができます。保存した全シートをまとめて1つのCSVファイルに出力することも可能です。</div>
+            <div class="help-item-desc">複数の避難所シートを一覧に保存し、切り替え・上書き更新・新規白紙作成・全シート一括CSV出力ができます。</div>
           </div>
           <div class="help-item">
             <div class="help-item-title"><span class="help-tag amber">入力チェック / 優先度</span></div>
-            <div class="help-item-desc">必須項目や評価記号の入力漏れ・回答の整合性を自動点検し、該当箇所へワンクリックで移動できます。また、支援優先度（高・中・低）や不足物品リスト、保存済み複数避難所の優先度比較も確認できます。</div>
+            <div class="help-item-desc">必須項目や評価記号の入力漏れ・回答の整合性を自動点検し、該当箇所へワンクリックで移動できます。支援優先度（高・中・低）や不足物品リストも自動抽出します。</div>
           </div>
           <div class="help-item">
             <div class="help-item-title"><span class="help-tag emerald">データ管理 / 出力</span></div>
             <div class="help-item-desc">「現在日時の一括入力」「JSON形式でのバックアップ保存・復元」「Excel集計用CSV出力」「本部報告用テキスト要約の作成・コピー・.txt保存」が行えます。</div>
           </div>
           <div class="help-item">
-            <div class="help-item-title"><span class="help-tag sky">印刷</span></div>
-            <div class="help-item-desc">プリンターでA4縦1ページにそのまま印刷します。</div>
-          </div>
-          <div class="help-item">
-            <div class="help-item-title"><span class="help-tag" style="background-color: #e11d48; color: #ffffff;">PDF出力</span></div>
-            <div class="help-item-desc">「テキスト選択可能なPDF（ブラウザ標準PDF保存）」と「高精細・画像形式PDFの直接ダウンロード（ワンクリック保存）」の2つの方法から選べます。</div>
+            <div class="help-item-title"><span class="help-tag sky">印刷</span> / <span class="help-tag" style="background-color: #e11d48; color: #ffffff;">PDF出力</span></div>
+            <div class="help-item-desc">A4縦1ページ厳守で印刷、または「テキスト選択可能なPDF」「高精細・画像形式PDFの直接ダウンロード」の2方式から出力できます。</div>
           </div>
         </div>
       </section>
@@ -4644,7 +4792,7 @@
             <span class="pdf-option-badge sky">推奨・文字コピー可</span>
           </div>
           <div style="font-size: 11.5px; color: #cbd5e1;">
-            画像化せず、文字の選択・コピー・検索ができるベクターPDFとして保存します。
+            画像化せず、太字・下線・部分色変更を維持したまま文字の選択・コピー・検索ができるベクターPDFとして保存します。
           </div>
           <div class="pdf-guide-steps">
             <div>・下のボタンを押すとブラウザの印刷画面が開きます</div>
@@ -4711,9 +4859,721 @@
     let manualEvalOverrides = {};
     let isApplyingAutoEval = false;
 
+    /* 部分装飾（太字・下線・文字色）用の選択範囲保持ステート */
+    let savedRichRange = null;
+    let savedRichEditor = null;
+    let isPickingCustomRichColor = false;
+    let isInteractingWithRichBar = false;
+    let lastSelectionViaTouch = false;
+
+    /* =========================================================
+       リッチテキスト（案B：名称・連絡先・特記事項等）共通ユーティリティ
+       ========================================================= */
+    function isRichElement(el) {
+      return !!(el && el.dataset && el.dataset.rich);
+    }
+
+    function normalizeCssColor(raw) {
+      if (!raw) return '';
+      const s = String(raw).trim();
+      if (/^#[0-9a-f]{6}$/i.test(s)) {
+        return s.toLowerCase();
+      }
+      if (/^#[0-9a-f]{3}$/i.test(s)) {
+        return ('#' + s[1] + s[1] + s[2] + s[2] + s[3] + s[3]).toLowerCase();
+      }
+      const rgbMatch = s.match(/^rgba?\(\s*(\d+)\s*,\s*(\d+)\s*,\s*(\d+)/i);
+      if (rgbMatch) {
+        const toHex = (n) => Math.max(0, Math.min(255, parseInt(n, 10))).toString(16).padStart(2, '0');
+        return `#${toHex(rgbMatch[1])}${toHex(rgbMatch[2])}${toHex(rgbMatch[3])}`;
+      }
+      return '';
+    }
+
+    /* 画面外（#workspace非表示中）でも改行・文字列が100%正確に取れるDOM走査プレーンテキスト抽出 */
+    function extractPlainFromRich(root) {
+      if (!root) return '';
+      const isMulti = root.dataset.rich === 'multi';
+      let out = '';
+      const walk = (node) => {
+        node.childNodes.forEach(child => {
+          if (child.nodeType === Node.TEXT_NODE) {
+            out += (child.nodeValue || '').replace(/[\u200B\x00-\x08\x0B\x0C\x0E-\x1F]/g, '');
+          } else if (child.nodeType === Node.ELEMENT_NODE) {
+            const tag = child.tagName;
+            if (tag === 'BR') {
+              out += isMulti ? '\n' : ' ';
+            } else {
+              const isBlock = (tag === 'DIV' || tag === 'P');
+              if (isBlock && isMulti && out.length > 0 && !out.endsWith('\n')) {
+                out += '\n';
+              }
+              walk(child);
+            }
+          }
+        });
+      };
+      walk(root);
+      if (!isMulti) {
+        return out.replace(/[\r\n]+/g, ' ');
+      }
+      return out.replace(/\n$/, '');
+    }
+
+    function getFieldPlainText(el) {
+      if (!el) return '';
+      if (isRichElement(el)) {
+        return extractPlainFromRich(el);
+      }
+      return el.value || '';
+    }
+
+    function plainTextToHtml(text, isMulti) {
+      const clean = String(text || '').replace(/[\u200B\x00-\x08\x0B\x0C\x0E-\x1F]/g, '');
+      if (!clean) return '';
+      const escaped = escapeHtml(isMulti ? clean : clean.replace(/[\r\n]+/g, ' '));
+      return isMulti ? escaped.replace(/\r?\n/g, '<br>') : escaped;
+    }
+
+    /* 許可タグ（<span style="color:#rrggbb">, <b>, <u>, <br>）へ平坦化・正規化し、タグの多重ネストやスタイル汚染を完全除去 */
+    function sanitizeRichHtml(rawHtml, isMulti) {
+      if (!rawHtml) return '';
+      const cleanedInput = String(rawHtml).replace(/[\x00-\x08\x0B\x0C\x0E-\x1F]/g, '');
+      const parserBox = document.createElement('div');
+      parserBox.innerHTML = cleanedInput;
+
+      const tokens = [];
+      const pushText = (txt, fmt) => {
+        if (!txt) return;
+        const prev = tokens.length > 0 ? tokens[tokens.length - 1] : null;
+        if (prev && prev.type === 'text'
+          && prev.bold === fmt.bold
+          && prev.underline === fmt.underline
+          && prev.color === fmt.color) {
+          prev.text += txt;
+        } else {
+          tokens.push({
+            type: 'text',
+            text: txt,
+            bold: !!fmt.bold,
+            underline: !!fmt.underline,
+            color: fmt.color || ''
+          });
+        }
+      };
+      const pushBr = () => {
+        if (isMulti) {
+          tokens.push({ type: 'br' });
+        } else {
+          pushText(' ', { bold: false, underline: false, color: '' });
+        }
+      };
+
+      const walk = (srcParent, inherited) => {
+        srcParent.childNodes.forEach(node => {
+          if (node.nodeType === Node.TEXT_NODE) {
+            const rawTxt = (node.nodeValue || '').replace(/\u200B/g, '');
+            if (!rawTxt) return;
+            if (!isMulti) {
+              pushText(rawTxt.replace(/[\r\n]+/g, ' '), inherited);
+            } else {
+              const parts = rawTxt.split(/\r?\n/);
+              parts.forEach((part, idx) => {
+                if (part) pushText(part, inherited);
+                if (idx < parts.length - 1) pushBr();
+              });
+            }
+            return;
+          }
+          if (node.nodeType !== Node.ELEMENT_NODE) return;
+
+          const tag = node.tagName;
+          if (tag === 'SCRIPT' || tag === 'STYLE') return;
+
+          if (tag === 'BR') {
+            pushBr();
+            return;
+          }
+
+          const isBlock = (tag === 'DIV' || tag === 'P');
+          if (isBlock && isMulti && tokens.length > 0 && tokens[tokens.length - 1].type !== 'br') {
+            pushBr();
+          }
+
+          const styleAttr = node.getAttribute('style') || '';
+          const inlineWeight = (node.style && node.style.fontWeight) || '';
+          const inlineDeco = ((node.style && (node.style.textDecorationLine || node.style.textDecoration)) || '');
+          const rawColor = (tag === 'FONT' ? node.getAttribute('color') : '') || (node.style && node.style.color) || '';
+
+          const nextFmt = {
+            bold: inherited.bold
+              || (tag === 'B' || tag === 'STRONG')
+              || (inlineWeight === 'bold' || parseInt(inlineWeight, 10) >= 600),
+            underline: inherited.underline
+              || (tag === 'U')
+              || (/underline/i.test(inlineDeco) || /text-decoration[^;]*underline/i.test(styleAttr)),
+            color: normalizeCssColor(rawColor) || inherited.color
+          };
+
+          walk(node, nextFmt);
+        });
+      };
+
+      walk(parserBox, { bold: false, underline: false, color: '' });
+
+      // プレーンテキストが空の場合は完全空文字に正規化（:empty プレースホルダーを有効化）
+      if (!tokens.some(t => t.type === 'text' && t.text.length > 0)) {
+        return '';
+      }
+
+      const outBox = document.createElement('div');
+      tokens.forEach(tok => {
+        if (tok.type === 'br') {
+          outBox.appendChild(document.createElement('br'));
+          return;
+        }
+        // color(span) > bold(b) > underline(u) の順で構築することで、印刷・PDFでも下線色が文字色と100%一致する
+        let elNode = document.createTextNode(tok.text);
+        if (tok.underline) {
+          const u = document.createElement('u');
+          u.appendChild(elNode);
+          elNode = u;
+        }
+        if (tok.bold) {
+          const b = document.createElement('b');
+          b.appendChild(elNode);
+          elNode = b;
+        }
+        if (tok.color) {
+          const sp = document.createElement('span');
+          sp.setAttribute('style', `color:${tok.color}`);
+          sp.appendChild(elNode);
+          elNode = sp;
+        }
+        outBox.appendChild(elNode);
+      });
+
+      return outBox.innerHTML;
+    }
+
+    function setFieldContent(el, plainVal, richVal) {
+      if (!el) return;
+      if (isRichElement(el)) {
+        const isMulti = el.dataset.rich === 'multi';
+        if (richVal !== undefined && richVal !== null && richVal !== '') {
+          el.innerHTML = sanitizeRichHtml(richVal, isMulti);
+        } else if (plainVal !== undefined && plainVal !== null && plainVal !== '') {
+          el.innerHTML = plainTextToHtml(plainVal, isMulti);
+        } else {
+          el.innerHTML = '';
+        }
+      } else {
+        el.value = (plainVal !== undefined && plainVal !== null) ? String(plainVal) : '';
+      }
+    }
+
+    /* =========================================================
+       フローティング部分装飾バー（太字・下線・部分色・解除）制御
+       ========================================================= */
+    function isEditorCurrentlyVisible(editorEl) {
+      if (!editorEl) return false;
+      if (currentViewMode === 'form') {
+        return !!editorEl.closest('#easy-form-container');
+      }
+      return !!editorEl.closest('#a4-sheet');
+    }
+
+    function getRichEditorFromNode(node) {
+      if (!node) return null;
+      const el = node.nodeType === Node.ELEMENT_NODE ? node : node.parentElement;
+      return el ? el.closest('.rich-editable') : null;
+    }
+
+    function hideFloatingRichBar() {
+      const bar = document.getElementById('rt-floating-bar');
+      if (bar) bar.classList.remove('visible');
+    }
+
+    function detectSelectionColorHex(range, editor) {
+      if (!range || !editor) return '';
+      let node = range.startContainer;
+      if (node && node.nodeType === Node.TEXT_NODE) {
+        node = node.parentElement;
+      }
+      while (node && node !== editor && editor.contains(node)) {
+        if (node.nodeType === Node.ELEMENT_NODE) {
+          const inlineCol = (node.tagName === 'FONT' ? node.getAttribute('color') : '') || (node.style && node.style.color) || '';
+          const norm = normalizeCssColor(inlineCol);
+          if (norm) return norm;
+        }
+        node = node.parentElement;
+      }
+      return normalizeCssColor(window.getComputedStyle(editor).color);
+    }
+
+    function placeCaretAtEnd(el) {
+      if (!el) return;
+      el.focus({ preventScroll: true });
+      if (!isRichElement(el)) return;
+      try {
+        const sel = window.getSelection();
+        if (!sel) return;
+        const range = document.createRange();
+        range.selectNodeContents(el);
+        range.collapse(false);
+        sel.removeAllRanges();
+        sel.addRange(range);
+      } catch (e) {
+        // Range未対応環境でも安全に継続
+      }
+    }
+
+    function updateFloatingRichBar(force = false) {
+      const bar = document.getElementById('rt-floating-bar');
+      if (!bar) return;
+      if (!force && (isPickingCustomRichColor || isInteractingWithRichBar)) return;
+
+      const sel = window.getSelection();
+      if (!sel || sel.rangeCount === 0 || sel.isCollapsed) {
+        hideFloatingRichBar();
+        return;
+      }
+
+      const range = sel.getRangeAt(0);
+      const editor = getRichEditorFromNode(range.commonAncestorContainer);
+      if (!editor || !isEditorCurrentlyVisible(editor)) {
+        hideFloatingRichBar();
+        return;
+      }
+
+      const selectedText = range.toString().replace(/\u200B/g, '');
+      if (!selectedText) {
+        hideFloatingRichBar();
+        return;
+      }
+
+      savedRichRange = range.cloneRange();
+      savedRichEditor = editor;
+
+      // 太字・下線ボタンおよび色スウォッチのアクティブ状態を同期
+      const boldBtn = document.getElementById('rt-btn-bold');
+      const underBtn = document.getElementById('rt-btn-underline');
+      try {
+        if (boldBtn) boldBtn.classList.toggle('active', document.queryCommandState('bold'));
+        if (underBtn) underBtn.classList.toggle('active', document.queryCommandState('underline'));
+      } catch (e) {
+        // queryCommandState未対応環境では無視
+      }
+
+      const activeHex = detectSelectionColorHex(range, editor);
+      bar.querySelectorAll('.rt-color-swatch').forEach(sw => {
+        const swCol = (sw.dataset.rtColor || '').toLowerCase();
+        sw.classList.toggle('active', !!activeHex && swCol === activeHex);
+      });
+
+      bar.classList.add('visible');
+
+      const rect = range.getBoundingClientRect();
+      const barRect = bar.getBoundingClientRect();
+      const vw = document.documentElement.clientWidth || window.innerWidth;
+      const vh = document.documentElement.clientHeight || window.innerHeight;
+
+      let left = rect.left + (rect.width / 2) - (barRect.width / 2);
+      left = Math.max(8, Math.min(vw - barRect.width - 8, left));
+
+      let top;
+      if (lastSelectionViaTouch) {
+        // タッチ端末ではOS標準の「コピー/ペースト」メニューが上に出やすいため下側配置を優先
+        top = rect.bottom + 10;
+        if (top + barRect.height > vh - 8) {
+          top = Math.max(56, rect.top - barRect.height - 10);
+        }
+      } else {
+        top = rect.top - barRect.height - 8;
+        if (top < 56) {
+          top = Math.min(vh - barRect.height - 8, rect.bottom + 8);
+        }
+      }
+
+      bar.style.left = `${Math.round(left)}px`;
+      bar.style.top = `${Math.round(Math.max(8, top))}px`;
+    }
+
+    function restoreSavedRichSelection() {
+      const sel = window.getSelection();
+      if (!sel) return null;
+
+      if (sel.rangeCount > 0 && !sel.isCollapsed) {
+        const curEditor = getRichEditorFromNode(sel.getRangeAt(0).commonAncestorContainer);
+        if (curEditor && isEditorCurrentlyVisible(curEditor)) {
+          savedRichRange = sel.getRangeAt(0).cloneRange();
+          savedRichEditor = curEditor;
+          return curEditor;
+        }
+      }
+
+      if (savedRichEditor && savedRichRange && document.body.contains(savedRichEditor)) {
+        savedRichEditor.focus({ preventScroll: true });
+        sel.removeAllRanges();
+        sel.addRange(savedRichRange);
+        return savedRichEditor;
+      }
+      return null;
+    }
+
+    function syncAfterRichFormat(editor) {
+      if (!editor) return;
+      const sel = window.getSelection();
+      if (sel && sel.rangeCount > 0 && !sel.isCollapsed) {
+        savedRichRange = sel.getRangeAt(0).cloneRange();
+        savedRichEditor = editor;
+      }
+      handleRichEditorInput(editor);
+      updateFloatingRichBar(true);
+    }
+
+    function applyRichCommand(cmd) {
+      const editor = restoreSavedRichSelection();
+      if (!editor) return;
+      try {
+        document.execCommand('styleWithCSS', false, false);
+        document.execCommand(cmd, false, null);
+      } catch (e) {
+        // 実行不可環境でも安全に継続
+      }
+      syncAfterRichFormat(editor);
+    }
+
+    function applyRichColor(hexColor) {
+      const editor = restoreSavedRichSelection();
+      if (!editor) return;
+      const norm = normalizeCssColor(hexColor) || '#000000';
+      try {
+        // styleWithCSSをtrueにして実行することで、既存の部分色span上からの再変更も確実に上書きする
+        document.execCommand('styleWithCSS', false, true);
+        document.execCommand('foreColor', false, norm);
+        document.execCommand('styleWithCSS', false, false);
+      } catch (e) {
+        // 実行不可環境でも安全に継続
+      }
+      const picker = document.getElementById('rt-custom-color');
+      if (picker && /^#[0-9a-f]{6}$/i.test(norm)) {
+        picker.value = norm;
+      }
+      syncAfterRichFormat(editor);
+    }
+
+    function clearRichFormat() {
+      const editor = restoreSavedRichSelection();
+      if (!editor) return;
+      try {
+        document.execCommand('styleWithCSS', false, false);
+        document.execCommand('removeFormat', false, null);
+      } catch (e) {
+        // 実行不可環境でも安全に継続
+      }
+      // 選択範囲全体が単一の装飾タグ内にある場合も確実に解除する補完処理
+      const sel = window.getSelection();
+      if (sel && sel.rangeCount > 0 && !sel.isCollapsed) {
+        const r = sel.getRangeAt(0);
+        const plainSelected = r.toString();
+        let anc = r.commonAncestorContainer;
+        if (anc.nodeType === Node.TEXT_NODE) anc = anc.parentElement;
+        while (anc && anc !== editor && editor.contains(anc)) {
+          const parent = anc.parentElement;
+          if ((anc.tagName === 'B' || anc.tagName === 'STRONG' || anc.tagName === 'U' || anc.tagName === 'SPAN' || anc.tagName === 'FONT')
+            && anc.textContent === plainSelected) {
+            while (anc.firstChild) {
+              parent.insertBefore(anc.firstChild, anc);
+            }
+            parent.removeChild(anc);
+            anc = parent;
+          } else {
+            break;
+          }
+        }
+      }
+      syncAfterRichFormat(editor);
+    }
+
+    function insertLineBreakAtSelection() {
+      const sel = window.getSelection();
+      if (!sel || sel.rangeCount === 0) return;
+      const range = sel.getRangeAt(0);
+      range.deleteContents();
+      const br = document.createElement('br');
+      range.insertNode(br);
+
+      // 末尾での<br>挿入時にカーソルが次行へ確実に移動するようゼロ幅文字を補完
+      if (!br.nextSibling) {
+        const zwsp = document.createTextNode('\u200B');
+        br.parentNode.appendChild(zwsp);
+      }
+
+      const nextRange = document.createRange();
+      nextRange.setStartAfter(br);
+      nextRange.collapse(true);
+      sel.removeAllRanges();
+      sel.addRange(nextRange);
+    }
+
+    /* リッチテキスト欄が編集された際のリアルタイム同期・自動縮小・自動チェック連動 */
+    function handleRichEditorInput(editor) {
+      if (!editor || editor._isComposing) return;
+      const isMulti = editor.dataset.rich === 'multi';
+      const plain = extractPlainFromRich(editor);
+
+      // 全文字削除されたときに残存<br>を除去してプレースホルダーを再表示可能にする
+      if (plain === '' && editor.innerHTML !== '') {
+        editor.innerHTML = '';
+      }
+
+      const cleanHtml = plain === '' ? '' : sanitizeRichHtml(editor.innerHTML, isMulti);
+      const sheetRoot = document.getElementById('a4-sheet');
+      const formRoot = document.getElementById('easy-form-container');
+
+      const infoChkMap = {
+        info_manager: 'info_1',
+        info_other: 'info_5'
+      };
+
+      const applySideEffects = (key, plainVal) => {
+        if (!sheetRoot) return;
+        let chkChanged = false;
+        if (infoChkMap[key] && plainVal.trim() !== '') {
+          const targetChk = sheetRoot.querySelector(`[data-chk="${infoChkMap[key]}"]`);
+          if (targetChk && !targetChk.classList.contains('checked')) {
+            targetChk.classList.add('checked');
+            targetChk.setAttribute('aria-checked', 'true');
+            chkChanged = true;
+          }
+        }
+        if (key === 'author_role_other' && plainVal.trim() !== '') {
+          const roleOtherOpt = sheetRoot.querySelector('[data-group="author_role"][data-val="3"]');
+          if (roleOtherOpt && !roleOtherOpt.classList.contains('selected')) {
+            sheetRoot.querySelectorAll('[data-group="author_role"]').forEach(peer => {
+              peer.classList.remove('selected');
+              peer.setAttribute('aria-checked', 'false');
+            });
+            roleOtherOpt.classList.add('selected');
+            roleOtherOpt.setAttribute('aria-checked', 'true');
+            chkChanged = true;
+          }
+        }
+        return chkChanged;
+      };
+
+      if (editor.dataset.field) {
+        // A4印刷プレビュー側のリッチテキスト欄からの入力
+        const key = editor.dataset.field;
+        fitField(editor);
+        const changed = applySideEffects(key, plain);
+        if (formRoot) {
+          const efEl = formRoot.querySelector(`[data-ef-field="${key}"]`);
+          if (efEl && document.activeElement !== efEl) {
+            if (isRichElement(efEl)) {
+              if (efEl.innerHTML !== cleanHtml) efEl.innerHTML = cleanHtml;
+            } else {
+              efEl.value = plain;
+            }
+          }
+        }
+        if (changed) syncSheetToEasyForm(false);
+      } else if (editor.dataset.efField) {
+        // かんたん入力フォーム側のリッチテキスト欄からの入力
+        const key = editor.dataset.efField;
+        const changed = applySideEffects(key, plain);
+        if (sheetRoot) {
+          const sheetEl = sheetRoot.querySelector(`[data-field="${key}"]`);
+          if (sheetEl) {
+            if (isRichElement(sheetEl)) {
+              if (sheetEl.innerHTML !== cleanHtml) sheetEl.innerHTML = cleanHtml;
+            } else {
+              sheetEl.value = plain;
+            }
+            fitField(sheetEl);
+          }
+        }
+        if (changed) syncSheetToEasyForm(false);
+      }
+
+      saveSheetState();
+    }
+
+    function bindRichEditableEvents(el) {
+      el.addEventListener('compositionstart', () => {
+        el._isComposing = true;
+      });
+
+      el.addEventListener('compositionend', () => {
+        el._isComposing = false;
+        handleRichEditorInput(el);
+      });
+
+      el.addEventListener('input', (e) => {
+        if (e.isComposing || el._isComposing) return;
+        handleRichEditorInput(el);
+      });
+
+      el.addEventListener('keydown', (e) => {
+        const isMod = e.ctrlKey || e.metaKey;
+        if (isMod && !e.altKey && (e.key === 'b' || e.key === 'B')) {
+          e.preventDefault();
+          applyRichCommand('bold');
+          return;
+        }
+        if (isMod && !e.altKey && (e.key === 'u' || e.key === 'U')) {
+          e.preventDefault();
+          applyRichCommand('underline');
+          return;
+        }
+        if (e.key === 'Enter' && !e.isComposing) {
+          e.preventDefault();
+          if (el.dataset.rich === 'multi') {
+            insertLineBreakAtSelection();
+            handleRichEditorInput(el);
+          }
+        }
+      });
+
+      el.addEventListener('paste', (e) => {
+        e.preventDefault();
+        const isMulti = el.dataset.rich === 'multi';
+        const clip = e.clipboardData || window.clipboardData;
+        const rawHtml = clip ? clip.getData('text/html') : '';
+        const rawText = clip ? clip.getData('text/plain') : '';
+
+        let cleanInsert = '';
+        if (rawHtml) {
+          cleanInsert = sanitizeRichHtml(rawHtml, isMulti);
+        }
+        if (!cleanInsert && rawText) {
+          cleanInsert = plainTextToHtml(rawText, isMulti);
+        }
+        if (cleanInsert) {
+          try {
+            document.execCommand('insertHTML', false, cleanInsert);
+          } catch (err) {
+            const sel = window.getSelection();
+            if (sel && sel.rangeCount > 0) {
+              const r = sel.getRangeAt(0);
+              r.deleteContents();
+              r.insertNode(document.createTextNode(isMulti ? rawText : rawText.replace(/[\r\n]+/g, ' ')));
+            }
+          }
+          handleRichEditorInput(el);
+        }
+      });
+    }
+
+    function initRichTextSystem() {
+      document.querySelectorAll('.rich-editable').forEach(bindRichEditableEvents);
+
+      document.querySelectorAll('.singleline-wrap').forEach(wrap => {
+        wrap.addEventListener('click', (e) => {
+          const rich = wrap.querySelector('.rich-editable');
+          if (rich && e.target !== rich && !rich.contains(e.target)) {
+            placeCaretAtEnd(rich);
+          }
+        });
+      });
+
+      const bar = document.getElementById('rt-floating-bar');
+      if (bar) {
+        bar.addEventListener('touchstart', () => {
+          isInteractingWithRichBar = true;
+        }, { passive: true });
+        bar.addEventListener('touchend', () => {
+          setTimeout(() => {
+            isInteractingWithRichBar = false;
+          }, 220);
+        }, { passive: true });
+        bar.addEventListener('touchcancel', () => {
+          isInteractingWithRichBar = false;
+        });
+        bar.addEventListener('mousedown', (e) => {
+          isInteractingWithRichBar = true;
+          if (e.target && e.target.id !== 'rt-custom-color') {
+            e.preventDefault();
+          }
+        });
+        bar.addEventListener('mouseup', () => {
+          setTimeout(() => {
+            isInteractingWithRichBar = false;
+          }, 150);
+        });
+        bar.addEventListener('pointerdown', (e) => {
+          isInteractingWithRichBar = true;
+          if (e.target && e.target.id !== 'rt-custom-color' && e.pointerType !== 'touch') {
+            e.preventDefault();
+          }
+        });
+        bar.addEventListener('pointerup', () => {
+          setTimeout(() => {
+            isInteractingWithRichBar = false;
+          }, 200);
+        });
+        bar.addEventListener('pointercancel', () => {
+          isInteractingWithRichBar = false;
+        });
+      }
+
+      const customPicker = document.getElementById('rt-custom-color');
+      if (customPicker) {
+        customPicker.addEventListener('mousedown', () => {
+          isPickingCustomRichColor = true;
+        });
+        customPicker.addEventListener('focus', () => {
+          isPickingCustomRichColor = true;
+        });
+        customPicker.addEventListener('input', (e) => {
+          applyRichColor(e.target.value);
+        });
+        customPicker.addEventListener('change', (e) => {
+          isPickingCustomRichColor = false;
+          applyRichColor(e.target.value);
+        });
+        customPicker.addEventListener('blur', () => {
+          isPickingCustomRichColor = false;
+          setTimeout(updateFloatingRichBar, 80);
+        });
+      }
+
+      document.addEventListener('selectionchange', () => {
+        updateFloatingRichBar();
+      });
+
+      document.addEventListener('mousedown', (e) => {
+        if (!bar || !bar.contains(e.target)) {
+          lastSelectionViaTouch = false;
+        }
+      });
+
+      document.addEventListener('mouseup', () => {
+        setTimeout(updateFloatingRichBar, 10);
+      });
+
+      document.addEventListener('touchstart', (e) => {
+        if (!bar || !bar.contains(e.target)) {
+          lastSelectionViaTouch = true;
+        }
+      }, { passive: true });
+
+      document.addEventListener('touchend', () => {
+        setTimeout(updateFloatingRichBar, 40);
+      }, { passive: true });
+
+      window.addEventListener('scroll', () => {
+        if (bar && bar.classList.contains('visible')) {
+          updateFloatingRichBar();
+        }
+      }, { passive: true });
+    }
+
     function setViewMode(mode, keepScroll = false) {
       const nextMode = mode === 'form' ? 'form' : 'sheet';
       currentViewMode = nextMode;
+      hideFloatingRichBar();
       document.body.classList.toggle('mode-form', nextMode === 'form');
 
       document.querySelectorAll('[data-mode-tab]').forEach(btn => {
@@ -4743,7 +5603,7 @@
       window.scrollTo({ top: Math.max(0, top), behavior: 'smooth' });
     }
 
-    /* Step A-2-1 / A-2-2: テキスト入力欄の双方向同期＆曜日自動補完（Easy Form ⇔ A4 Sheet） */
+    /* 曜日自動補完 */
     function tryCalcWeekdayFromYMD(yStr, mStr, dStr) {
       const toHalf = (s) => String(s || '').trim().replace(/[０-９]/g, c => String.fromCharCode(c.charCodeAt(0) - 0xFEE0));
       const y = parseInt(toHalf(yStr), 10);
@@ -4760,7 +5620,7 @@
     }
 
     /* =========================================================
-       Step C-1: 自動評価エンジン＆セクション（１）・（２）判定ロジック
+       自動評価エンジン
        ========================================================= */
     function getSelectedGroupVal(group) {
       const sheetRoot = document.getElementById('a4-sheet');
@@ -4781,7 +5641,6 @@
       });
     }
 
-    /* セクション(1) 歯科保健医療の確保（問1・問2 → 評価 eval_s1） */
     function computeAutoEvalS1() {
       const q1 = getSelectedGroupVal('q1');
       const q2 = getSelectedGroupVal('q2');
@@ -4794,7 +5653,6 @@
       return '－';
     }
 
-    /* セクション(2) 口腔清掃等の環境（問3・問4 → 評価 eval_s2） */
     function computeAutoEvalS2() {
       const q3 = getSelectedGroupVal('q3');
       const q4 = getSelectedGroupVal('q4');
@@ -4814,7 +5672,7 @@
       const sheetRoot = document.getElementById('a4-sheet');
       if (!sheetRoot) return '';
       const el = sheetRoot.querySelector(`[data-field="${fieldName}"]`);
-      return el ? (el.value || '').trim() : '';
+      return getFieldPlainText(el).trim();
     }
 
     function parseHalfPositiveInt(rawStr) {
@@ -4826,7 +5684,6 @@
       return isNaN(n) ? null : n;
     }
 
-    /* 確保割合評価の共通計算（a:約95% / b:約80% / c:約55% / d:約25% / x不要は母数除外） */
     function computeWeightedRatioEval(groupKeys) {
       const vals = groupKeys.map(k => getSelectedGroupVal(k));
       if (vals.every(v => !v)) return '';
@@ -4842,17 +5699,14 @@
       return '×';
     }
 
-    /* セクション(3) 口腔清掃用具等の確保（問5〜問10 → 評価 eval_s3） */
     function computeAutoEvalS3() {
       return computeWeightedRatioEval(['q5', 'q6', 'q7', 'q8', 'q9', 'q10']);
     }
 
-    /* セクション(4) 口腔清掃や介助等の状況（問11〜問14 → 評価 eval_s4） */
     function computeAutoEvalS4() {
       return computeWeightedRatioEval(['q11', 'q12', 'q13', 'q14']);
     }
 
-    /* セクション(5) 歯や口の訴え・義歯・食事の問題（問15〜20＋避難者数割合 → 評価 eval_s5） */
     function computeAutoEvalS5() {
       const q15 = getSelectedGroupVal('q15');
       const q17 = getSelectedGroupVal('q17');
@@ -4870,7 +5724,6 @@
         || (n18 !== null && n18 > 0)
         || (n20 !== null && n20 > 0);
 
-      // 「a ある」が1つもない場合：3項目すべて回答された段階で判定（3項目とも「b ない」のときのみ◎）
       if (!hasAnyA) {
         const statuses = [q15, q17, q19].filter(Boolean);
         if (statuses.length < 3) return '';
@@ -4881,7 +5734,6 @@
         return bCount >= 2 ? '○' : '－';
       }
 
-      // 1つでも「a ある」がある場合は「◎」にはせず、最大でも「○」以下とする
       const evacTotal = parseHalfPositiveInt(getSheetFieldVal('evacuee_total'));
       const presentCount = parseHalfPositiveInt(getSheetFieldVal('present_count'));
       const basePop = (evacTotal && evacTotal > 0) ? evacTotal : ((presentCount && presentCount > 0) ? presentCount : null);
@@ -4911,7 +5763,6 @@
         return '×';
       }
 
-      // 避難者数または訴え人数が未記入の段階でも「○」以下で暫定評価を補助
       const aCount = [
         q15 === 'a' || (n16 !== null && n16 > 0),
         q17 === 'a' || (n18 !== null && n18 > 0),
@@ -5097,12 +5948,27 @@
       if (!formRoot || !sheetRoot) return;
 
       formRoot.querySelectorAll('[data-ef-field]').forEach(efEl => {
-        if (!forceAll && document.activeElement === efEl) return;
+        if (!forceAll) {
+          if (document.activeElement === efEl) return;
+          if ((isPickingCustomRichColor || isInteractingWithRichBar) && savedRichEditor === efEl) return;
+        }
         const key = efEl.dataset.efField;
         const sheetEl = sheetRoot.querySelector(`[data-field="${key}"]`);
-        const nextVal = sheetEl ? sheetEl.value : '';
-        if (efEl.value !== nextVal) {
-          efEl.value = nextVal;
+        if (!sheetEl) return;
+
+        if (isRichElement(efEl)) {
+          const isMulti = efEl.dataset.rich === 'multi';
+          const nextHtml = isRichElement(sheetEl)
+            ? sanitizeRichHtml(sheetEl.innerHTML, isMulti)
+            : plainTextToHtml(sheetEl.value || '', isMulti);
+          if (efEl.innerHTML !== nextHtml) {
+            efEl.innerHTML = nextHtml;
+          }
+        } else {
+          const nextVal = getFieldPlainText(sheetEl);
+          if (efEl.value !== nextVal) {
+            efEl.value = nextVal;
+          }
         }
       });
 
@@ -5149,9 +6015,7 @@
       };
 
       const infoChkMap = {
-        info_manager: 'info_1',
-        info_evac_count: 'info_2',
-        info_other: 'info_5'
+        info_evac_count: 'info_2'
       };
 
       const s5NumToGroup = {
@@ -5160,7 +6024,8 @@
         q20_num: 'q19'
       };
 
-      formRoot.querySelectorAll('[data-ef-field]').forEach(efEl => {
+      // 標準input欄（日付・数値専用）のイベント登録（リッチ欄はinitRichTextSystemで処理）
+      formRoot.querySelectorAll('input[data-ef-field]').forEach(efEl => {
         efEl.addEventListener('input', () => {
           const key = efEl.dataset.efField;
           const sheetEl = sheetRoot.querySelector(`[data-field="${key}"]`);
@@ -5197,18 +6062,6 @@
             if (targetChk && !targetChk.classList.contains('checked')) {
               targetChk.classList.add('checked');
               targetChk.setAttribute('aria-checked', 'true');
-            }
-          }
-
-          if (key === 'author_role_other' && efEl.value.trim() !== '') {
-            const roleOtherOpt = sheetRoot.querySelector('[data-group="author_role"][data-val="3"]');
-            if (roleOtherOpt && !roleOtherOpt.classList.contains('selected')) {
-              sheetRoot.querySelectorAll('[data-group="author_role"]').forEach(peer => {
-                peer.classList.remove('selected');
-                peer.setAttribute('aria-checked', 'false');
-              });
-              roleOtherOpt.classList.add('selected');
-              roleOtherOpt.setAttribute('aria-checked', 'true');
             }
           }
 
@@ -5295,7 +6148,7 @@
       if (!silent) {
         const names = { '#000000': '黒', '#1d4ed8': '青', '#dc2626': '赤' };
         const label = names[currentInkColor] || currentInkColor;
-        showToast(`記入色を「${label}」に変更しました`);
+        showToast(`基本の記入色を「${label}」に変更しました`);
       }
     }
 
@@ -5357,14 +6210,17 @@
     }
 
     /* =========================================================
-       自動フォント縮小・上下中央揃え・状態保存
+       自動フォント縮小・上下中央揃え（標準input & リッチテキスト太字幅対応）
        ========================================================= */
     function getMeasureSpan() {
       if (!measureSpan) {
-        measureSpan = document.createElement('span');
-        measureSpan.id = 'text-measure-span';
-        measureSpan.setAttribute('aria-hidden', 'true');
-        document.body.appendChild(measureSpan);
+        measureSpan = document.getElementById('text-measure-span');
+        if (!measureSpan) {
+          measureSpan = document.createElement('span');
+          measureSpan.id = 'text-measure-span';
+          measureSpan.setAttribute('aria-hidden', 'true');
+          document.body.appendChild(measureSpan);
+        }
       }
       return measureSpan;
     }
@@ -5450,23 +6306,80 @@
       }
     }
 
-    function fitTextarea(el) {
+    /* 1行リッチテキスト欄の自動フォント縮小（<b>太字の幅増加も正確に計測） */
+    function fitRichSingle(el) {
+      const meta = el._fitMeta;
+      if (!meta) return;
+
+      const plain = getFieldPlainText(el);
+      if (!plain) {
+        el.style.fontSize = `${meta.baseFontSize}px`;
+        return;
+      }
+
+      const parentWrap = el.classList.contains('rich-single-cell') ? el.parentElement : null;
+      const availW = (parentWrap ? parentWrap.clientWidth : el.clientWidth) || el.clientWidth;
+      if (availW <= 0) return;
+
+      const buffer = availW > 60 ? 4 : 2;
+      const targetW = Math.max(4, availW - buffer);
+      const span = getMeasureSpan();
+      span.style.fontFamily = meta.fontFamily;
+      span.style.fontWeight = meta.fontWeight;
+      span.style.letterSpacing = meta.letterSpacing;
+      span.innerHTML = sanitizeRichHtml(el.innerHTML, false);
+
+      const measureWidthAt = (size) => {
+        span.style.fontSize = `${size}px`;
+        return span.getBoundingClientRect().width;
+      };
+
+      if (measureWidthAt(meta.baseFontSize) <= targetW) {
+        el.style.fontSize = `${meta.baseFontSize}px`;
+        el.scrollLeft = 0;
+        return;
+      }
+
+      let low = MIN_FONT_SIZE;
+      let high = meta.baseFontSize;
+      for (let i = 0; i < 8; i++) {
+        const mid = (low + high) / 2;
+        if (measureWidthAt(mid) <= targetW) {
+          low = mid;
+        } else {
+          high = mid;
+        }
+      }
+
+      const finalSize = Math.max(MIN_FONT_SIZE, Math.floor(low * 20) / 20);
+      el.style.fontSize = `${finalSize}px`;
+      if (measureWidthAt(finalSize) <= targetW) {
+        el.scrollLeft = 0;
+      }
+    }
+
+    /* 複数行リッチテキスト欄の自動フォント縮小（高さオーバーなし・上下中央維持） */
+    function fitRichMulti(el) {
       const meta = el._fitMeta;
       if (!meta) return;
 
       const wrap = el.parentElement;
       const maxH = wrap ? wrap.clientHeight : 0;
+      const plain = getFieldPlainText(el);
 
-      el.style.overflowY = 'hidden';
-
-      if (maxH <= 0) {
+      if (maxH <= 0 || !plain) {
         el.style.fontSize = `${meta.baseFontSize}px`;
         el.style.lineHeight = `${meta.baseLineHeightRatio}`;
-        const minLineH = Math.ceil(meta.baseFontSize * meta.baseLineHeightRatio);
-        el.style.height = '1px';
-        el.style.height = `${Math.max(minLineH, el.scrollHeight)}px`;
+        el.style.maxHeight = maxH > 0 ? `${maxH}px` : '';
+        el.style.overflowY = 'hidden';
         return;
       }
+
+      // 計測中に親ラッパーの高さが1pxも伸縮しないよう一時ロック
+      const savedWrapH = wrap.style.height;
+      wrap.style.height = `${maxH}px`;
+      el.style.maxHeight = 'none';
+      el.style.overflowY = 'hidden';
 
       const minRatio = Math.min(1.15, meta.baseLineHeightRatio);
       const measureHeightAt = (size) => {
@@ -5476,14 +6389,13 @@
         const ratio = minRatio + (meta.baseLineHeightRatio - minRatio) * t;
         el.style.fontSize = `${size}px`;
         el.style.lineHeight = `${ratio}`;
-        el.style.height = '1px';
         const minLineH = Math.ceil(size * ratio);
         return Math.max(minLineH, el.scrollHeight);
       };
 
       let neededH = measureHeightAt(meta.baseFontSize);
 
-      if (el.value && neededH > maxH) {
+      if (neededH > maxH) {
         let low = MIN_FONT_SIZE;
         let high = meta.baseFontSize;
         for (let i = 0; i < 8; i++) {
@@ -5498,7 +6410,8 @@
         neededH = measureHeightAt(finalSize);
       }
 
-      el.style.height = `${Math.min(neededH, maxH)}px`;
+      el.style.maxHeight = `${maxH}px`;
+      wrap.style.height = savedWrapH;
       if (neededH <= maxH) {
         el.scrollTop = 0;
         el.style.overflowY = 'hidden';
@@ -5508,8 +6421,13 @@
     }
 
     function fitField(el) {
-      if (el.tagName === 'TEXTAREA') {
-        fitTextarea(el);
+      if (!el) return;
+      if (isRichElement(el)) {
+        if (el.dataset.rich === 'multi') {
+          fitRichMulti(el);
+        } else {
+          fitRichSingle(el);
+        }
       } else if (el.tagName === 'INPUT') {
         fitInput(el);
       }
@@ -5529,33 +6447,52 @@
       }
     }
 
+    /* =========================================================
+       シート状態の収集・保存・復元（fieldsプレーン互換 ＋ richFields装飾保持）
+       ========================================================= */
+    function buildCurrentStatePayload() {
+      const state = {
+        fields: {},
+        richFields: {},
+        checks: {},
+        groups: {},
+        multis: {},
+        inkColor: currentInkColor,
+        manualOverrides: { ...manualEvalOverrides }
+      };
+
+      document.querySelectorAll('[data-field]').forEach(el => {
+        const key = el.dataset.field;
+        const plain = getFieldPlainText(el);
+        if (plain) {
+          state.fields[key] = plain;
+        }
+        if (isRichElement(el) && plain) {
+          const cleanHtml = sanitizeRichHtml(el.innerHTML, el.dataset.rich === 'multi');
+          if (cleanHtml) {
+            state.richFields[key] = cleanHtml;
+          }
+        }
+      });
+
+      document.querySelectorAll('[data-chk]').forEach(el => {
+        if (el.classList.contains('checked')) state.checks[el.dataset.chk] = true;
+      });
+
+      document.querySelectorAll('[data-group].selected').forEach(el => {
+        state.groups[el.dataset.group] = el.dataset.val;
+      });
+
+      document.querySelectorAll('[data-multi].selected').forEach(el => {
+        state.multis[el.dataset.multi] = true;
+      });
+
+      return state;
+    }
+
     function saveSheetState() {
       try {
-        const state = {
-          fields: {},
-          checks: {},
-          groups: {},
-          multis: {},
-          inkColor: currentInkColor,
-          manualOverrides: { ...manualEvalOverrides }
-        };
-
-        document.querySelectorAll('[data-field]').forEach(el => {
-          if (el.value) state.fields[el.dataset.field] = el.value;
-        });
-
-        document.querySelectorAll('[data-chk]').forEach(el => {
-          if (el.classList.contains('checked')) state.checks[el.dataset.chk] = true;
-        });
-
-        document.querySelectorAll('[data-group].selected').forEach(el => {
-          state.groups[el.dataset.group] = el.dataset.val;
-        });
-
-        document.querySelectorAll('[data-multi].selected').forEach(el => {
-          state.multis[el.dataset.multi] = true;
-        });
-
+        const state = buildCurrentStatePayload();
         localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
       } catch (e) {
         // iFrame制限等でlocalStorageが使えない環境でもエラーを出さず動作継続
@@ -5577,13 +6514,12 @@
           ? { ...state.manualOverrides }
           : {};
 
-        if (state.fields) {
-          document.querySelectorAll('[data-field]').forEach(el => {
-            if (state.fields[el.dataset.field] !== undefined) {
-              el.value = state.fields[el.dataset.field];
-            }
-          });
-        }
+        document.querySelectorAll('[data-field]').forEach(el => {
+          const key = el.dataset.field;
+          const plain = (state.fields && state.fields[key] !== undefined) ? state.fields[key] : '';
+          const rich = (state.richFields && state.richFields[key] !== undefined) ? state.richFields[key] : '';
+          setFieldContent(el, plain, rich);
+        });
 
         if (state.checks) {
           document.querySelectorAll('[data-chk]').forEach(el => {
@@ -5648,9 +6584,10 @@
     }
 
     function clearAllFields() {
+      hideFloatingRichBar();
       manualEvalOverrides = {};
       document.querySelectorAll('[data-field]').forEach(el => {
-        el.value = '';
+        setFieldContent(el, '', '');
         fitField(el);
       });
       document.querySelectorAll('[data-chk]').forEach(el => {
@@ -5681,9 +6618,21 @@
     }
 
     function initInteractiveSheet() {
-      document.querySelectorAll('[data-field]').forEach(el => {
+      // 標準input欄（数値・日付欄）のイベント設定（リッチテキスト欄はinitRichTextSystemで設定）
+      document.querySelectorAll('input[data-field]').forEach(el => {
         el.addEventListener('input', () => {
           fitField(el);
+          if (el.dataset.field === 'eval_year' || el.dataset.field === 'eval_month' || el.dataset.field === 'eval_day') {
+            const yEl = document.querySelector('[data-field="eval_year"]');
+            const mEl = document.querySelector('[data-field="eval_month"]');
+            const dEl = document.querySelector('[data-field="eval_day"]');
+            const wdEl = document.querySelector('[data-field="eval_weekday"]');
+            const wd = tryCalcWeekdayFromYMD(yEl && yEl.value, mEl && mEl.value, dEl && dEl.value);
+            if (wd && wdEl) {
+              wdEl.value = wd;
+              fitField(wdEl);
+            }
+          }
           if (FIELD_TRIGGER_TO_EVAL_MAP[el.dataset.field]) {
             applyAutoEvalSection(FIELD_TRIGGER_TO_EVAL_MAP[el.dataset.field], false);
           }
@@ -5693,9 +6642,9 @@
 
       document.querySelectorAll('.textarea-wrap').forEach(wrap => {
         wrap.addEventListener('click', (e) => {
-          const ta = wrap.querySelector('textarea');
-          if (ta && e.target !== ta) {
-            ta.focus();
+          const target = wrap.querySelector('.rich-editable, textarea');
+          if (target && e.target !== target && !target.contains(e.target)) {
+            placeCaretAtEnd(target);
           }
         });
       });
@@ -5837,6 +6786,7 @@
     }
 
     function openStep4Drawer() {
+      hideFloatingRichBar();
       closeMobileMenu();
       closeSheetsDrawer();
       closeHelpDrawer();
@@ -5856,6 +6806,7 @@
     }
 
     function openHelpDrawer() {
+      hideFloatingRichBar();
       closeMobileMenu();
       closeStep4Drawer();
       closeSheetsDrawer();
@@ -5877,6 +6828,7 @@
        入力漏れ・整合性チェック＆支援優先度分析（完全オフライン）
        ========================================================= */
     function openStep5Drawer() {
+      hideFloatingRichBar();
       closeMobileMenu();
       closeStep4Drawer();
       closeSheetsDrawer();
@@ -6040,9 +6992,7 @@
         const efEl = formRoot ? formRoot.querySelector(efSelector) : null;
         if (efEl) {
           efEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
-          if (typeof efEl.focus === 'function') {
-            efEl.focus({ preventScroll: true });
-          }
+          placeCaretAtEnd(efEl);
           const efHighlight = efEl.closest('.ef-field, .ef-q-block, .ef-eval-box, .ef-bd-item') || efEl;
           efHighlight.classList.add('ef-jump-highlight');
           setTimeout(() => {
@@ -6055,9 +7005,7 @@
       const el = document.querySelector(selector);
       if (!el) return;
       el.scrollIntoView({ behavior: 'smooth', block: 'center' });
-      if (typeof el.focus === 'function') {
-        el.focus({ preventScroll: true });
-      }
+      placeCaretAtEnd(el);
       const highlightTarget = el.closest('.t-cell, .col-eval-marks, .col-check-body') || el;
       highlightTarget.classList.add('jump-highlight');
       setTimeout(() => {
@@ -6170,7 +7118,7 @@
     }
 
     /* =========================================================
-       印刷・PDF出力（テキスト選択可能PDF / 高精細画像形式PDF直接DL）
+       印刷・PDF出力（太字・下線・部分色変更の完全描画対応）
        ========================================================= */
     function syncMobilePrintClasses() {
       const ua = navigator.userAgent || '';
@@ -6182,12 +7130,14 @@
     }
 
     function blurActiveFieldForPrint() {
+      hideFloatingRichBar();
       if (document.activeElement && typeof document.activeElement.blur === 'function' && document.activeElement !== document.body) {
         document.activeElement.blur();
       }
     }
 
     function handlePrintClick() {
+      hideFloatingRichBar();
       closeMobileMenu();
       closeStep4Drawer();
       closeSheetsDrawer();
@@ -6202,6 +7152,7 @@
     }
 
     function handlePdfExportClick() {
+      hideFloatingRichBar();
       closeMobileMenu();
       closeStep4Drawer();
       closeSheetsDrawer();
@@ -6238,7 +7189,6 @@
       }, 60);
     }
 
-    /* 大容量バッファでもデッドロックしない安全なDeflate圧縮（タイムアウト保護付） */
     async function deflateBytesSafe(data) {
       if (typeof CompressionStream === 'undefined' || typeof Response === 'undefined') {
         return null;
@@ -6269,7 +7219,6 @@
       return Promise.race([compressTask, timeoutTask]);
     }
 
-    /* Canvasを高精細PDFストリームへエンコード（FlateDecodeロスレス優先・非対応環境は高品質JPEG） */
     async function encodeCanvasForPdf(canvas) {
       const width = canvas.width;
       const height = canvas.height;
@@ -6317,7 +7266,6 @@
       };
     }
 
-    /* 単一A4ページ（595.28pt × 841.89pt）のPDFバイナリを完全オフライン生成 */
     function buildSinglePageImagePdf(encoded) {
       const enc = new TextEncoder();
       const chunks = [];
@@ -6336,19 +7284,15 @@
 
       pushStr('%PDF-1.4\n%\xE2\xE3\xCF\xD3\n');
 
-      // 1: Catalog
       xrefOffsets.push(offset);
       pushStr('1 0 obj\n<< /Type /Catalog /Pages 2 0 R >>\nendobj\n');
 
-      // 2: Pages
       xrefOffsets.push(offset);
       pushStr('2 0 obj\n<< /Type /Pages /Kids [3 0 R] /Count 1 >>\nendobj\n');
 
-      // 3: Page (A4 portrait: 595.28 x 841.89 pt)
       xrefOffsets.push(offset);
       pushStr('3 0 obj\n<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595.28 841.89] /Resources << /XObject << /Im0 4 0 R >> >> /Contents 5 0 R >>\nendobj\n');
 
-      // 4: Image XObject
       xrefOffsets.push(offset);
       pushStr(
         `4 0 obj\n<< /Type /XObject /Subtype /Image /Width ${encoded.width} /Height ${encoded.height} ` +
@@ -6357,7 +7301,6 @@
       pushBytes(encoded.bytes);
       pushStr('\nendstream\nendobj\n');
 
-      // 5: Page Content Stream
       const contentStream = 'q\n595.28 0 0 841.89 0 0 cm\n/Im0 Do\nQ\n';
       const contentBytes = enc.encode(contentStream);
       xrefOffsets.push(offset);
@@ -6365,7 +7308,6 @@
       pushBytes(contentBytes);
       pushStr('endstream\nendobj\n');
 
-      // Cross-reference table
       const xrefStart = offset;
       pushStr(`xref\n0 ${xrefOffsets.length}\n`);
       pushStr('0000000000 65535 f \n');
@@ -6378,7 +7320,7 @@
       return new Blob(chunks, { type: 'application/pdf' });
     }
 
-    /* クローン内の入力欄（input/textarea）をSVG描画でも100%確実に印字されるテキスト要素へ変換 */
+    /* クローン内の標準inputおよびリッチテキスト欄をSVG描画用に確定化（太字・下線・部分色を維持） */
     function bakeFormValuesForRaster(originalRoot, clonedRoot) {
       const origFields = originalRoot.querySelectorAll('[data-field]');
       const cloneFields = clonedRoot.querySelectorAll('[data-field]');
@@ -6388,8 +7330,20 @@
         if (!cloneEl) return;
 
         const cs = window.getComputedStyle(origEl);
-        const val = origEl.value || '';
 
+        if (isRichElement(origEl)) {
+          cloneEl.removeAttribute('contenteditable');
+          cloneEl.style.color = currentInkColor;
+          cloneEl.style.fontFamily = cs.fontFamily;
+          cloneEl.style.fontSize = cs.fontSize;
+          cloneEl.style.lineHeight = cs.lineHeight;
+          cloneEl.style.background = 'transparent';
+          const isMulti = origEl.dataset.rich === 'multi';
+          cloneEl.innerHTML = sanitizeRichHtml(origEl.innerHTML, isMulti);
+          return;
+        }
+
+        const val = origEl.value || '';
         if (origEl.tagName === 'INPUT') {
           const span = document.createElement('span');
           span.textContent = val;
@@ -6411,26 +7365,10 @@
             span.style.width = '64px';
           }
           cloneEl.parentNode.replaceChild(span, cloneEl);
-        } else if (origEl.tagName === 'TEXTAREA') {
-          const div = document.createElement('div');
-          div.textContent = val;
-          div.style.cssText = cloneEl.style.cssText;
-          div.style.width = '100%';
-          div.style.color = currentInkColor;
-          div.style.fontFamily = cs.fontFamily;
-          div.style.fontSize = cs.fontSize;
-          div.style.lineHeight = cs.lineHeight;
-          div.style.background = 'transparent';
-          div.style.whiteSpace = 'pre-wrap';
-          div.style.overflowWrap = 'break-word';
-          div.style.wordBreak = 'break-word';
-          div.style.overflow = 'hidden';
-          cloneEl.parentNode.replaceChild(div, cloneEl);
         }
       });
     }
 
-    /* 方法A: SVG foreignObject経由での高精細ラスタライズ（data URI＋CDATA保護＋Taint検証付） */
     function renderSheetViaSvg(scale) {
       return new Promise((resolve, reject) => {
         const sheet = document.getElementById('a4-sheet');
@@ -6454,7 +7392,7 @@
         styleCss += `
           :root { --ink-color: ${currentInkColor} !important; }
           html, body { margin: 0 !important; padding: 0 !important; background: #ffffff !important; }
-          .sheet-input, .sheet-textarea, .textarea-wrap, .chk-toggle, .mark-opt, .mark-eval, .jump-highlight {
+          .sheet-input, .sheet-textarea, .singleline-wrap, .textarea-wrap, .chk-toggle, .mark-opt, .mark-eval, .jump-highlight {
             background: transparent !important;
             box-shadow: none !important;
           }
@@ -6477,7 +7415,6 @@
           `</foreignObject>` +
           `</svg>`;
 
-        // blob: URLではなく data: URI を使用し、iframeやローカル環境でのCanvas汚染を防止
         const dataUrl = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svgMarkup);
         const img = new Image();
         let settled = false;
@@ -6503,7 +7440,6 @@
             ctx.fillRect(0, 0, outW, outH);
             ctx.imageSmoothingEnabled = false;
             ctx.drawImage(img, 0, 0, outW, outH);
-            // Safari/iOS等でforeignObjectによるCanvas汚染が発生していないか即時検証
             ctx.getImageData(0, 0, 1, 1);
             resolve(canvas);
           } catch (err) {
@@ -6522,7 +7458,7 @@
       });
     }
 
-    /* 方法B: iOS/Safari・制限環境用の純粋Canvas 2D直接描画エンジン（Canvas汚染ゼロ・100%オフライン動作） */
+    /* iOS/Safariフォールバック用 Canvas 2D直接描画エンジン（1文字単位の太字・下線・部分色にも完全対応） */
     function renderSheetDirectToCanvas(scale) {
       const sheet = document.getElementById('a4-sheet');
       if (!sheet) throw new Error('Sheet not found');
@@ -6552,8 +7488,8 @@
         h: r.height / sy
       });
 
-      // 1. 各セルの背景色・罫線を描画（ガイド背景色は除外）
-      const skipBgSelector = '.sheet-input, .sheet-textarea, .textarea-wrap, .chk-toggle, .mark-opt, .mark-eval, .jump-highlight';
+      // 1. セル背景色・罫線を描画
+      const skipBgSelector = '.sheet-input, .sheet-textarea, .singleline-wrap, .textarea-wrap, .chk-toggle, .mark-opt, .mark-eval, .jump-highlight';
       const allEls = [sheet, ...sheet.querySelectorAll('*')];
       for (const el of allEls) {
         if (el.tagName === 'svg' || el.tagName === 'SVG' || el.closest('svg')) continue;
@@ -6608,7 +7544,7 @@
         }
       }
 
-      // 2. 中央スリットの緑矢印SVGをベクター描画
+      // 2. 中央スリットの緑矢印SVGを描画
       sheet.querySelectorAll('svg').forEach(svg => {
         const r = toLocal(svg.getBoundingClientRect());
         if (r.w <= 0 || r.h <= 0) return;
@@ -6633,7 +7569,7 @@
         ctx.restore();
       });
 
-      // 3. 印字テキストと下線を実測座標通りに描画
+      // 3. 印字テキストおよびリッチテキスト欄の装飾付き文字を実測座標通りに描画
       const range = document.createRange();
       const walker = document.createTreeWalker(sheet, NodeFilter.SHOW_TEXT, null);
       let tNode;
@@ -6643,12 +7579,26 @@
         const tag = parent.tagName;
         if (tag === 'TEXTAREA' || tag === 'SCRIPT' || tag === 'STYLE' || parent.closest('svg')) continue;
         const text = tNode.nodeValue || '';
-        if (!/\S/.test(text)) continue;
+        if (!text.replace(/\u200B/g, '').trim() && !parent.closest('u')) continue;
 
         const cs = window.getComputedStyle(parent);
         if (cs.display === 'none' || cs.visibility === 'hidden') continue;
+
+        const richRoot = parent.closest('.rich-editable');
+        const clipEl = richRoot ? (richRoot.closest('.singleline-wrap, .textarea-wrap') || richRoot) : null;
+        if (clipEl) {
+          const clipR = toLocal(clipEl.getBoundingClientRect());
+          ctx.save();
+          ctx.beginPath();
+          ctx.rect(clipR.x, clipR.y, clipR.w, clipR.h);
+          ctx.clip();
+        }
+
+        const colorVal = cs.color || '#000000';
+        const isUnderlined = !!parent.closest('u') || /underline/i.test(cs.textDecorationLine || cs.textDecoration || '');
+
         ctx.font = `${cs.fontStyle} ${cs.fontWeight} ${cs.fontSize} ${cs.fontFamily}`;
-        ctx.fillStyle = cs.color || '#000000';
+        ctx.fillStyle = colorVal;
         ctx.textAlign = 'left';
         ctx.textBaseline = 'middle';
 
@@ -6656,15 +7606,29 @@
           const cp = text.codePointAt(i);
           const step = cp > 0xFFFF ? 2 : 1;
           const ch = text.slice(i, i + step);
-          if (!/\s/.test(ch)) {
+          if (ch !== '\u200B') {
             range.setStart(tNode, i);
             range.setEnd(tNode, i + step);
             const cr = toLocal(range.getBoundingClientRect());
             if (cr.w > 0 && cr.h > 0) {
-              ctx.fillText(ch, cr.x, cr.y + cr.h / 2);
+              if (!/\s/.test(ch)) {
+                ctx.fillText(ch, cr.x, cr.y + cr.h / 2);
+              }
+              if (isUnderlined && richRoot) {
+                ctx.strokeStyle = colorVal;
+                ctx.lineWidth = Math.max(0.75, (parseFloat(cs.fontSize) || 10) * 0.075);
+                ctx.beginPath();
+                ctx.moveTo(cr.x, cr.y + cr.h - 1);
+                ctx.lineTo(cr.x + cr.w, cr.y + cr.h - 1);
+                ctx.stroke();
+              }
             }
           }
           i += step;
+        }
+
+        if (clipEl) {
+          ctx.restore();
         }
       }
 
@@ -6681,8 +7645,8 @@
         }
       });
 
-      // 4. 入力テキスト（input / textarea）を描画
-      sheet.querySelectorAll('[data-field]').forEach(el => {
+      // 4. 標準input欄（数値・日付）を描画（リッチテキスト欄は3で描画済）
+      sheet.querySelectorAll('input[data-field]').forEach(el => {
         const val = el.value;
         if (!val) return;
         const cs = window.getComputedStyle(el);
@@ -6693,57 +7657,23 @@
         ctx.font = `${cs.fontStyle} ${cs.fontWeight} ${cs.fontSize} ${cs.fontFamily}`;
         ctx.fillStyle = currentInkColor;
         ctx.textBaseline = 'middle';
-
-        if (el.tagName === 'INPUT') {
-          ctx.beginPath();
-          ctx.rect(r.x, r.y, r.w, r.h);
-          ctx.clip();
-          if (cs.textAlign === 'center') {
-            ctx.textAlign = 'center';
-            ctx.fillText(val, r.x + r.w / 2, r.y + r.h / 2);
-          } else if (cs.textAlign === 'right' || cs.textAlign === 'end') {
-            ctx.textAlign = 'right';
-            ctx.fillText(val, r.x + r.w - 1, r.y + r.h / 2);
-          } else {
-            ctx.textAlign = 'left';
-            ctx.fillText(val, r.x + 1, r.y + r.h / 2);
-          }
-        } else if (el.tagName === 'TEXTAREA') {
-          const wrapEl = el.parentElement || el;
-          const wr = toLocal(wrapEl.getBoundingClientRect());
-          ctx.beginPath();
-          ctx.rect(wr.x, wr.y, wr.w, wr.h);
-          ctx.clip();
+        ctx.beginPath();
+        ctx.rect(r.x, r.y, r.w, r.h);
+        ctx.clip();
+        if (cs.textAlign === 'center') {
+          ctx.textAlign = 'center';
+          ctx.fillText(val, r.x + r.w / 2, r.y + r.h / 2);
+        } else if (cs.textAlign === 'right' || cs.textAlign === 'end') {
+          ctx.textAlign = 'right';
+          ctx.fillText(val, r.x + r.w - 1, r.y + r.h / 2);
+        } else {
           ctx.textAlign = 'left';
-          const fs = parseFloat(cs.fontSize) || 10;
-          const lh = parseFloat(cs.lineHeight) || (fs * 1.22);
-          const maxW = Math.max(4, r.w);
-          const wrappedLines = [];
-          val.split(/\r?\n/).forEach(para => {
-            if (!para) {
-              wrappedLines.push('');
-              return;
-            }
-            let cur = '';
-            for (const ch of para) {
-              const next = cur + ch;
-              if (cur && ctx.measureText(next).width > maxW) {
-                wrappedLines.push(cur);
-                cur = ch;
-              } else {
-                cur = next;
-              }
-            }
-            if (cur) wrappedLines.push(cur);
-          });
-          wrappedLines.forEach((line, idx) => {
-            ctx.fillText(line, r.x, r.y + idx * lh + lh / 2);
-          });
+          ctx.fillText(val, r.x + 1, r.y + r.h / 2);
         }
         ctx.restore();
       });
 
-      // 5. チェックマーク（✓）および選択肢・評価記号の丸囲みを描画
+      // 5. チェックマーク（✓）および丸囲みを描画
       sheet.querySelectorAll('.chk-toggle.checked').forEach(el => {
         const r = toLocal(el.getBoundingClientRect());
         ctx.save();
@@ -6880,6 +7810,7 @@
        複数避難所 シート管理機能（完全オフライン・localStorage保存）
        ========================================================= */
     function openSheetsDrawer() {
+      hideFloatingRichBar();
       closeMobileMenu();
       closeStep4Drawer();
       closeHelpDrawer();
@@ -7167,33 +8098,16 @@
     }
 
     function collectSheetState() {
-      const state = {
-        version: 'saishi_2_1_step4_v1',
+      const payload = buildCurrentStatePayload();
+      return {
+        version: 'saishi_2_1_rich_b_v1',
         exportedAt: new Date().toISOString(),
-        inkColor: currentInkColor,
-        manualOverrides: { ...manualEvalOverrides },
-        fields: {},
-        checks: {},
-        groups: {},
-        multis: {}
+        ...payload
       };
-
-      document.querySelectorAll('[data-field]').forEach(el => {
-        if (el.value) state.fields[el.dataset.field] = el.value;
-      });
-      document.querySelectorAll('[data-chk]').forEach(el => {
-        if (el.classList.contains('checked')) state.checks[el.dataset.chk] = true;
-      });
-      document.querySelectorAll('[data-group].selected').forEach(el => {
-        state.groups[el.dataset.group] = el.dataset.val;
-      });
-      document.querySelectorAll('[data-multi].selected').forEach(el => {
-        state.multis[el.dataset.multi] = true;
-      });
-      return state;
     }
 
     function applySheetState(state) {
+      hideFloatingRichBar();
       if (state && state.inkColor) {
         applyInkColorUI(state.inkColor);
       }
@@ -7202,14 +8116,18 @@
         : {};
 
       document.querySelectorAll('[data-field]').forEach(el => {
-        const val = (state.fields && state.fields[el.dataset.field] !== undefined)
-          ? String(state.fields[el.dataset.field])
+        const key = el.dataset.field;
+        const plain = (state && state.fields && state.fields[key] !== undefined)
+          ? String(state.fields[key])
           : '';
-        el.value = val;
+        const rich = (state && state.richFields && state.richFields[key] !== undefined)
+          ? String(state.richFields[key])
+          : '';
+        setFieldContent(el, plain, rich);
       });
 
       document.querySelectorAll('[data-chk]').forEach(el => {
-        const on = !!(state.checks && state.checks[el.dataset.chk]);
+        const on = !!(state && state.checks && state.checks[el.dataset.chk]);
         el.classList.toggle('checked', on);
         el.setAttribute('aria-checked', on ? 'true' : 'false');
       });
@@ -7217,7 +8135,7 @@
       const appliedGroups = new Set();
       document.querySelectorAll('[data-group]').forEach(el => {
         const grp = el.dataset.group;
-        const match = !!(state.groups && !appliedGroups.has(grp) && state.groups[grp] === el.dataset.val);
+        const match = !!(state && state.groups && !appliedGroups.has(grp) && state.groups[grp] === el.dataset.val);
         if (match) appliedGroups.add(grp);
         el.classList.toggle('selected', match);
         if (el.getAttribute('role') === 'radio') {
@@ -7226,7 +8144,7 @@
       });
 
       document.querySelectorAll('[data-multi]').forEach(el => {
-        const on = !!(state.multis && state.multis[el.dataset.multi]);
+        const on = !!(state && state.multis && state.multis[el.dataset.multi]);
         el.classList.toggle('selected', on);
       });
 
@@ -7243,14 +8161,14 @@
           municipality: '〇〇市',
           eval_year: '2026',
           eval_month: '12',
-          eval_day: '4',
-          eval_weekday: '金',
+          eval_day: '21',
+          eval_weekday: '月',
           eval_hour: '2',
           eval_min: '30',
           shelter_contact: '090-1234-5678（担当：山田 太郎）',
           evacuee_total: '120',
           asof_month: '12',
-          asof_day: '4',
+          asof_day: '21',
           bd_a_num: '8',
           bd_b_num: '2',
           bd_c_num: '45',
@@ -7271,6 +8189,14 @@
           note_s5: '右下奥歯の咬合痛1名（鎮痛薬処方済）、上顎総義歯紛失1名・破折2名。硬い支援物資が噛めず食事量低下している高齢者あり。',
           other_issues: '誤嚥性肺炎予防のため、保健師チームと連携し要配慮者リストを共有済み。軟菜食・とろみ調整食品の確保を市対策本部へ要請予定。'
         },
+        richFields: {
+          shelter_name: '<b>〇〇市立中央小学校</b> 体育館',
+          note_s1: '近隣の〇〇歯科医院は<u>午前のみ診療再開</u>。巡回歯科チームは週2回訪問予定。',
+          note_s3: '<b><span style="color:#dc2626">義歯洗浄剤・義歯ケース各30個、乳幼児用歯ブラシ15本</span></b>、紙コップ200個が不足。本日<u>義歯洗浄剤10箱補充済</u>。',
+          note_s4: '<b>要介護高齢者の義歯清掃・口腔ケアが不十分</b>。夜間に義歯を外せない方が複数名あり。',
+          note_s5: '<b><span style="color:#dc2626">右下奥歯の咬合痛1名</span></b>（鎮痛薬処方済）、<u>上顎総義歯紛失1名・破折2名</u>。硬い支援物資が噛めず食事量低下している高齢者あり。',
+          other_issues: '<b><span style="color:#1d4ed8">誤嚥性肺炎予防</span></b>のため、保健師チームと連携し要配慮者リストを共有済み。<u>軟菜食・とろみ調整食品の確保</u>を市対策本部へ要請予定。'
+        },
         checks: {
           info_1: true,
           info_2: true,
@@ -7285,10 +8211,10 @@
           author_role: '1',
           q1: 'a',
           q2: 'a2',
-          eval_s1: '○',
+          eval_s1: '◎',
           q3: 'b',
           q4: 'c',
-          eval_s2: '○',
+          eval_s2: '△',
           q5: 'b',
           q6: 'd',
           q7: 'b',
@@ -7304,7 +8230,7 @@
           q15: 'a',
           q17: 'a',
           q19: 'a',
-          eval_s5: '△'
+          eval_s5: '○'
         },
         multis: {
           bd_a_label: true,
@@ -7315,7 +8241,7 @@
       };
 
       applySheetState(sampleState);
-      showToast('サンプルデータを入力しました');
+      showToast('サンプルデータ（部分装飾例つき）を入力しました');
     }
 
     function fillCurrentDateTime() {
@@ -7332,7 +8258,7 @@
 
       const setField = (name, val) => {
         const el = document.querySelector(`[data-field="${name}"]`);
-        if (el) el.value = val;
+        if (el) setFieldContent(el, val, '');
       };
 
       setField('eval_year', year);
@@ -7348,8 +8274,8 @@
 
       const asofM = document.querySelector('[data-field="asof_month"]');
       const asofD = document.querySelector('[data-field="asof_day"]');
-      if (asofM && !asofM.value.trim()) asofM.value = month;
-      if (asofD && !asofD.value.trim()) asofD.value = day;
+      if (asofM && !getFieldPlainText(asofM).trim()) setFieldContent(asofM, month, '');
+      if (asofD && !getFieldPlainText(asofD).trim()) setFieldContent(asofD, day, '');
 
       fitAllFields();
       saveSheetState();
@@ -7360,7 +8286,8 @@
 
     function buildExportFilename(ext) {
       const shelterEl = document.querySelector('[data-field="shelter_name"]');
-      const rawName = (shelterEl && shelterEl.value.trim()) ? shelterEl.value.trim() : '避難所';
+      const plainShelter = getFieldPlainText(shelterEl).trim();
+      const rawName = plainShelter ? plainShelter : '避難所';
       const safeName = rawName.replace(/[\\/:*?"<>|\r\n]+/g, '_').slice(0, 40) || '避難所';
       const now = new Date();
       const yyyymmdd = `${now.getFullYear()}${String(now.getMonth() + 1).padStart(2, '0')}${String(now.getDate()).padStart(2, '0')}`;
@@ -7405,7 +8332,7 @@
       reader.onload = (e) => {
         try {
           const parsed = JSON.parse(String(e.target.result || ''));
-          if (!parsed || typeof parsed !== 'object' || (!parsed.fields && !parsed.groups && !parsed.checks)) {
+          if (!parsed || typeof parsed !== 'object' || (!parsed.fields && !parsed.richFields && !parsed.groups && !parsed.checks)) {
             throw new Error('Invalid JSON structure');
           }
           applySheetState(parsed);
@@ -7663,6 +8590,7 @@
 
     window.addEventListener('keydown', (e) => {
       if (e.key === 'Escape') {
+        hideFloatingRichBar();
         closeMobileMenu();
         closeStep4Drawer();
         closeSheetsDrawer();
@@ -7673,11 +8601,13 @@
     });
 
     window.addEventListener('resize', () => {
+      hideFloatingRichBar();
       updateAutoFit();
       fitAllFields();
     });
 
     window.addEventListener('beforeprint', () => {
+      hideFloatingRichBar();
       syncMobilePrintClasses();
       fitAllFields();
     });
@@ -7687,11 +8617,13 @@
     });
 
     window.onload = function () {
+      hideFloatingRichBar();
       document.body.classList.toggle('show-guides', guidesEnabled);
       syncMobilePrintClasses();
       loadInkColorPreference();
       loadAutoEvalPreference();
       initFieldMetrics();
+      initRichTextSystem();
       initInteractiveSheet();
       initEasyFormFields();
       loadSheetState();
@@ -7704,12 +8636,7 @@
       fitAllFields();
       const isMobileInitial = (window.matchMedia && window.matchMedia('(max-width: 768px)').matches)
         || ((window.innerWidth || document.documentElement.clientWidth) <= 768);
-      if (isMobileInitial) {
-        setViewMode('form', true);
-      } else {
-        syncSheetToEasyForm(true);
-      }
+      setViewMode(isMobileInitial ? 'form' : 'sheet', true);
     };
   </script>
-</body>
-</html>
+</body></html>
